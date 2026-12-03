@@ -57,11 +57,11 @@ type RoutePathUnion = (typeof SERVER_ROUTE_MANIFEST)[number][1];
 type NotWidened = string extends RoutePathUnion ? never : true;
 
 describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
-  it('is derived from phlix-server master 262f01d3 (regen #39 GENERATOR regen — S-contracts-04 fixed phlix-contracts-005 (the const is emitted UN-annotated so `as const` carries the literal table; a separate ServerRouteManifest alias supplies the widened readonly-array view), -020 (parseTuple now REJECTS any route character outside [A-Za-z0-9{}/_.-] at the boundary — the old structural guards excluded quotes/backslash only by coincidence) and -021 (each source file is deduped BEFORE the shared subtraction, so `shared` is honestly |A ∩ B|). Both server ROUTE_MANIFEST files moved bytes since 413765b6, but the extracted 418-tuple set is UNCHANGED (zero added, zero removed) and carries ZERO intra-file duplicates, so sources 379/50 and shared 11 all hold — only the sha stamp rotates; this note is the record)', () => {
+  it('is derived from phlix-server master 8bd6a271 (regen #40 CONTENT regen — S-contracts-19 landed the scheduled route-currency gate; its live re-derivation caught the committed table lagging master by exactly one route: the server-side `GET /api/v1/admin/plugins/jobs/{id}` endpoint moves Application 380 + WebPortal 50 − 11 shared = 419. Prior regen #39 (S-contracts-04) was stamp-only @ 262f01d3 over the unchanged 418-tuple set; the gate that caught THIS drift is the one pinning this note — the defect class working)', () => {
     // Full sha, not a prefix: a prefix match against a different commit object
     // is exactly the self-adjusting drift this pin exists to catch.
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.serverSha).toBe(
-      '262f01d3785f9a674ab18293809f3462c64ea077',
+      '8bd6a271a1eef0287c42af228d2033cff8fbf553',
     );
   });
 
@@ -69,7 +69,7 @@ describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.sources).toEqual([
       {
         file: 'tests/Unit/Server/Core/ApplicationRouterWirePathGuardTest.php',
-        count: 379,
+        count: 380,
       },
       {
         file: 'tests/Unit/Server/WebPortal/WebPortalRouterWirePathGuardTest.php',
@@ -77,7 +77,7 @@ describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
       },
     ]);
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.shared).toBe(11);
-    expect(SERVER_ROUTE_MANIFEST.length).toBe(418);
+    expect(SERVER_ROUTE_MANIFEST.length).toBe(419);
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.total).toBe(SERVER_ROUTE_MANIFEST.length);
   });
 });
@@ -103,7 +103,7 @@ describe('SERVER_ROUTE_MANIFEST — literal HttpMethod typing (CTR-9)', () => {
     const literalTableIntact: NotWidened = true;
     expect(literalTableIntact).toBe(true);
     // The widened view is DELIBERATE — it exists, but as a separate alias so
-    // the const keeps its 418-member literal table.
+    // the const keeps its 419-member literal table.
     const view: ServerRouteManifest = SERVER_ROUTE_MANIFEST;
     expect(Array.isArray(view)).toBe(true);
   });
@@ -515,7 +515,14 @@ describe('the committed dist/server-route-manifest.json artifact', () => {
   // duplicates on disk — the plan's 'dedupe moves shared' premise was verified
   // FALSE-to-disk; the -021 fix keeps the arithmetic honest for future input).
   // Measured from the red at this commit (c2111cd3-era bytes → 626e475b-era).
-  const CS22_MANIFEST_MD5 = '626e475b3ad74a7b670d0554ae0c027e';
+  // Regen #40 rotation (S-contracts-19, CONTENT regen): live master added
+  // `GET /api/v1/admin/plugins/jobs/{id}` (Application 379→380; WebPortal 50 and
+  // shared 11 UNMOVED), so the payload moves 418→419, serverSha
+  // 262f01d3→8bd6a271 and generatedAt 2026-11-24T20:49:36Z→2026-12-03T21:48:27Z.
+  // The drift was CAUGHT BY THE GATE THIS STEP ADDS (route-currency live
+  // re-derivation) — the defect class working.
+  // Measured from the red at this commit (626e475b-era bytes → 2b218a7d-era).
+  const CS22_MANIFEST_MD5 = '2b218a7d2d4a94a0e6977ea2a93ecc37';
 
   it('is byte-frozen at the cs#22 cascade md5', () => {
     const bytes = createHash('md5').update(readFileSync(artifactPath)).digest('hex');

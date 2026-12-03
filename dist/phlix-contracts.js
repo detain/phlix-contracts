@@ -851,6 +851,7 @@ var pt = [
 	["GET", "/api/v1/admin/plugins/auto-update"],
 	["GET", "/api/v1/admin/plugins/catalog"],
 	["GET", "/api/v1/admin/plugins/catalog/channel"],
+	["GET", "/api/v1/admin/plugins/jobs/{id}"],
 	["GET", "/api/v1/admin/plugins/updates"],
 	["GET", "/api/v1/admin/plugins/{name}"],
 	["GET", "/api/v1/admin/profiles/{id}"],
@@ -1187,18 +1188,18 @@ var pt = [
 	["PUT", "/api/v1/profiles/{profileId}/stream-limits"],
 	["PUT", "/api/v1/users/me/settings"]
 ], It = {
-	serverSha: "262f01d3785f9a674ab18293809f3462c64ea077",
-	generatedAt: "2026-11-24T20:49:36Z",
+	serverSha: "8bd6a271a1eef0287c42af228d2033cff8fbf553",
+	generatedAt: "2026-12-03T21:48:27Z",
 	generator: "scripts/generate-server-route-manifest.mjs",
 	sources: [{
 		file: "tests/Unit/Server/Core/ApplicationRouterWirePathGuardTest.php",
-		count: 379
+		count: 380
 	}, {
 		file: "tests/Unit/Server/WebPortal/WebPortalRouterWirePathGuardTest.php",
 		count: 50
 	}],
 	shared: 11,
-	total: 418
+	total: 419
 }, Lt = /* @__PURE__ */ new Map();
 function Rt(e) {
 	let t = Lt.get(e);

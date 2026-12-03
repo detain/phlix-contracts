@@ -308,7 +308,7 @@ const lines = [
     ' * `as const` freezes — per-route lookups and the path union would degrade',
     ' * to `string` (phlix-contracts-005). The widened readonly-array view is',
     ' * the separate `ServerRouteManifest` alias below; the const itself keeps',
-    ' * its 418-member literal table.',
+    ' * its ' + tuples.length + '-member literal table.',
     ' */',
     'export const SERVER_ROUTE_MANIFEST = [',
     ...tuples.map(([verb, route]) => `    ['${verb}', '${route}'],`),

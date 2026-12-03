@@ -1,0 +1,103 @@
+# Scheduled cross-repo route-currency gate (S-contracts-19 / phlix-contracts-017).
+#
+# WHY A SCHEDULE: the three artifacts this repo ships from server bytes
+# (src/routeManifest.generated.ts, dist/server-route-manifest.json and every
+# downstream vendored copy) can only go stale when phlix-server or phlix-hub
+# moves — a check that runs only when THIS repo moves misses its defect
+# class entirely. Same doctrine as the hub's S181 snapshot-currency leg and
+# its '17 3 * * *' schedule; a weekly heartbeat plus manual dispatch.
+#
+# WHAT IT PROVES, in order (scripts/check-route-snapshot-currency.php owns
+# the ladder, exit-1 semantics and the SC19CURRCONTEX4V7 token):
+#   1. the committed snapshot is CONTENT-CURRENT against live server master
+#      (re-derived by the pinned Node generator, never overwriting src/);
+#   2. src == dist internally (provenance + tuple equality, arithmetic);
+#   3. the shipped JSON byte-freeze matches the md5 literal below;
+#   4. the estate's TWO independent derivations of the same server bytes —
+#      this repo's Node generator and the hub's PHP scanner (S492) — agree
+#      on one tree (parser-parity, lag-independent).
+#
+# The lane never writes sibling repos: both clones are read-only and
+# anonymous — phlix-server and phlix-hub are PUBLIC repos, so the fetch
+# needs no token, and a failed clone fails the job LOUD (nothing compared
+# must never read as green).
+name: contracts-route-currency
+
+on:
+  schedule:
+    # Mondays ~04:23 UTC — off the hub's 03:17 leg so the two cross-repo
+    # currency gates never race each other's server clone window.
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  route-currency:
+    runs-on: ubuntu-26.04
+    steps:
+      # Full-SHA pins, same decode-to-tag posture as ci.yml's supply-chain note.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # v2.40.0
+        with:
+          php-version: '8.3'
+      - run: npm ci
+
+      - name: Clone phlix-server master (read-only, anonymous)
+        run: |
+          git clone --depth 1 https://github.com/detain/phlix-server.git ../phlix-server \
+            || { echo "::error::could not fetch phlix-server master — nothing was compared"; exit 1; }
+
+      - name: Clone phlix-hub master (read-only, anonymous — hosts the second derivation)
+        run: |
+          git clone --depth 1 https://github.com/detain/phlix-hub.git ../phlix-hub \
+            || { echo "::error::could not fetch phlix-hub master — the PHP derivation was unavailable"; exit 1; }
+
+      - name: Re-derive the live manifest (pinned Node generator; committed src untouched)
+        run: node scripts/generate-server-route-manifest.mjs ../phlix-server --out "$RUNNER_TEMP/routeManifest.live.ts"
+
+      - name: Route-currency gate (content ladder + byte-freeze + parser parity)
+        # The md5 literal is the cs#22 cascade figure of record — downstream
+        # consumers key their own currency pins on it. Rotation lineage:
+        # c2111cd3 → 626e475b (regen #39, S-contracts-04 stamp-only) →
+        # 2b218a7d (regen #40, S-contracts-19 CONTENT regen @ server
+        # 8bd6a271 — the drift this very gate caught on its first rehearsal).
+        # An intentional re-vendor rotates THIS literal and
+        # CS22_MANIFEST_MD5 in test/routeManifest.test.ts IN THE SAME COMMIT.
+        run: |
+          php scripts/check-route-snapshot-currency.php \
+            --live "$RUNNER_TEMP/routeManifest.live.ts" \
+            --expected-md5 2b218a7d2d4a94a0e6977ea2a93ecc37 \
+            --server-root ../phlix-server \
+            --hub-root ../phlix-hub
+
+      - name: Wiring + gate-behavior pins (vitest; PHP present in this job)
+        # The serial-execution law: vitest never file-parallel in this repo.
+        run: npx vitest run test/routeCurrencyWiring.test.ts --no-file-parallelism
+
+  # phlix-contracts-037 optional half, SHIPPED BY REQUEST: the error-cite
+  # tripwire gets a SCHEDULED REPORT so drift becomes visible without a
+  # human remembering. It stays REPORT-ONLY (continue-on-error) by policy:
+  # ci.yml's 'verify:cites is deliberately NOT a step here' refers to the
+  # PUSH-GATED suite staying unblocked by sibling-tree cite movement, and
+  # that decision stands — this job never reddens a PR or a push.
+  cites-report:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Clone sibling checkouts (read-only, anonymous)
+        run: |
+          git clone --depth 1 https://github.com/detain/phlix-server.git ../phlix-server \
+            || { echo "::error::could not fetch phlix-server master"; exit 1; }
+          git clone --depth 1 https://github.com/detain/phlix-hub.git ../phlix-hub \
+            || { echo "::error::could not fetch phlix-hub master"; exit 1; }
+      - name: verify:cites (report-only)
+        continue-on-error: true
+        run: npm run verify:cites

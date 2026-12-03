@@ -79,10 +79,10 @@ const errorCodes = require('@phlix/contracts/dist/error-codes.json');
   `routeManifest.ts`, also importable as `@phlix/contracts/routeManifest`).
 - **`@phlix/contracts/routeManifest` ships the full bundle, not a standalone
   chunk.** Its `import`/`require` conditions resolve to the same whole-package
-  bundles the root export uses (`dist/phlix-contracts.js` — 38,653 B at this
+  bundles the root export uses (`dist/phlix-contracts.js` — 43,408 B at this
   writing — and `dist/phlix-contracts.umd.cjs`), because the build has one
   lib entry; an `isServedRoute` import therefore references the module graph
-  that carries the full 418-tuple table. Bundler consumers tree-shake the
+  that carries the full 419-tuple table. Bundler consumers tree-shake the
   unused exports away; unbundled Node/CJS and Metro consumers pay the real
   bytes. The layout is a deliberate watch item, not an oversight (CTR-16 note
   in `CHANGELOG.md`). If a consumer only needs the route data, read the

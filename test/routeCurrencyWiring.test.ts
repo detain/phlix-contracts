@@ -1,0 +1,331 @@
+/**
+ * routeCurrencyWiring.test — the S-contracts-19 scheduled route-currency
+ * gate pinned to death (phlix-contracts-017 + phlix-contracts-036).
+ *
+ * Two halves:
+ *
+ *  STATIC — pins .github/workflows/route-currency.yml itself: schedule +
+ *  dispatch-only triggers (a currency gate that only runs on push misses
+ *  its defect class), anonymous fail-loud sibling clones, the Node generator
+ *  writing ONLY to RUNNER_TEMP (never overwriting committed src), every
+ *  action full-SHA-pinned, the report-only cites job carrying
+ *  continue-on-error, and — the keystone — the workflow's --expected-md5
+ *  literal EQUALS the md5 of the real committed dist JSON, so the pin can
+ *  never rot silently (same computation as CS22 in routeManifest.test.ts).
+ *
+ *  BEHAVIORAL — executes scripts/check-route-snapshot-currency.php through
+ *  the real php CLI against synthetic trees: green happy path, route drift,
+ *  src/dist content split, md5 mismatch, hub-scanner relay red, zero-tuple
+ *  refusal, missing file, unknown flag. Disclosed venue fact: the contracts
+ *  push-CI test job has no PHP step, so the behavioral block skips there
+ *  and runs for real in (a) the route-currency job itself, which installs
+ *  php 8.3, and (b) any dev host with a php CLI — which includes every
+ *  sibling-lane machine in the estate. The skip is loud: the green case
+ *  doubles as the acceptance leg when php IS present.
+ * @copyright 2026 Joe Huss <detain@interserver.net>
+ */
+
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+
+const WORKFLOW_PATH = join(ROOT, '.github/workflows', 'route-currency.yml');
+const SCRIPT_PATH = join(ROOT, 'scripts', 'check-route-snapshot-currency.php');
+const SRC_TS_PATH = join(ROOT, 'src', 'routeManifest.generated.ts');
+const DIST_JSON_PATH = join(ROOT, 'dist', 'server-route-manifest.json');
+
+const GATE_TOKEN = 'SC19CURRCONTEX4V7';
+
+const workflow = readFileSync(WORKFLOW_PATH, 'utf8');
+const scriptText = readFileSync(SCRIPT_PATH, 'utf8');
+const srcText = readFileSync(SRC_TS_PATH, 'utf8');
+const distBytes = readFileSync(DIST_JSON_PATH);
+const distMd5 = createHash('md5').update(distBytes).digest('hex');
+
+const SRC_SHA = srcText.match(/serverSha: '([0-9a-f]{40})'/)?.[1] ?? '';
+
+/** Tuple lines of a generated manifest, exactly as the gate parses them. */
+const parseTuples = (text: string): Array<[string, string]> => {
+  const tuples: Array<[string, string]> = [];
+  for (const m of text.matchAll(/^ {4}\['([A-Z]+)', '([^']+)'\],$/gm)) {
+    tuples.push([m[1] ?? '', m[2] ?? '']);
+  }
+  return tuples;
+};
+
+/** Canonical sorted-unique 'METHOD path' corpus (the script's own form). */
+const corpusOf = (tuples: Array<[string, string]>): string[] =>
+  [...new Set(tuples.map(([method, path]) => `${method} ${path}`))].sort();
+
+const srcCorpus = corpusOf(parseTuples(srcText));
+
+describe('route-currency workflow wiring (static pins)', () => {
+  it('is a scheduled + dispatch-only workflow under the contract name', () => {
+    expect(workflow).toMatch(/^name: contracts-route-currency$/m);
+    expect(workflow).toMatch(/- cron: '23 4 \* \* 1'/);
+    expect(workflow).toMatch(/^ {2}workflow_dispatch:$/m);
+    // Push/PR triggers would duplicate ci.yml's scope and pretend a
+    // same-repo push proves cross-repo currency — it does not.
+    expect(workflow).not.toMatch(/^ {2}(push|pull_request):$/m);
+  });
+
+  it('clones both sibling repos anonymously and fails LOUD on a dead fetch', () => {
+    expect(workflow).toMatch(
+      /git clone --depth 1 https:\/\/github\.com\/detain\/phlix-server\.git \.\.\/phlix-server/,
+    );
+    expect(workflow).toMatch(
+      /git clone --depth 1 https:\/\/github\.com\/detain\/phlix-hub\.git \.\.\/phlix-hub/,
+    );
+    // Nothing-compared must never read as green: every clone leg guards.
+    const guards = workflow.match(/exit 1; \}/g) ?? [];
+    expect(guards.length).toBeGreaterThanOrEqual(4);
+    expect(workflow).toContain('nothing was compared');
+    expect(workflow).toContain('the PHP derivation was unavailable');
+  });
+
+  it('re-derives through the pinned generator WITHOUT touching committed src', () => {
+    expect(workflow).toMatch(
+      /node scripts\/generate-server-route-manifest\.mjs \.\.\/phlix-server --out "\$RUNNER_TEMP\/routeManifest\.live\.ts"/,
+    );
+    expect(workflow).toContain('scripts/check-route-snapshot-currency.php');
+  });
+
+  it('pins the byte-freeze literal to the REAL committed dist md5', () => {
+    // The keystone: if the workflow literal and the shipped JSON ever
+    // diverge, this test reddens in the push-CI suite (php NOT required),
+    // so the scheduled gate can never be quietly pointing at stale bytes.
+    const pinned = workflow.match(/--expected-md5 ([0-9a-f]{32})/)?.[1] ?? '';
+    expect(pinned).toMatch(/^[0-9a-f]{32}$/);
+    expect(pinned).toBe(distMd5);
+    // Rotation lineage stays told in the same place the literal lives.
+    expect(workflow).toContain('c2111cd3');
+    expect(workflow).toContain('626e475b');
+    expect(workflow).toContain('2b218a7d');
+  });
+
+  it('runs the wiring suite itself under the serial-execution law', () => {
+    expect(workflow).toMatch(
+      /npx vitest run test\/routeCurrencyWiring\.test\.ts --no-file-parallelism/,
+    );
+  });
+
+  it('carries ONLY full-SHA-pinned actions (supply-chain posture)', () => {
+    const usesLines = workflow.split('\n').filter((line) => line.includes('uses: '));
+    expect(usesLines.length).toBeGreaterThanOrEqual(4);
+    for (const line of usesLines) {
+      const ref = line.slice(line.indexOf('uses: ') + 'uses: '.length).split(' #')[0] ?? '';
+      expect(ref).toMatch(/^[A-Za-z0-9._/-]+@[0-9a-f]{40}$/);
+    }
+  });
+
+  it('keeps the cites job report-only and ci.yml doctrine intact', () => {
+    const section = workflow.slice(workflow.indexOf('cites-report:'));
+    expect(section.length).toBeGreaterThan(0);
+    expect(section).toContain('continue-on-error: true');
+    expect(section).toContain('npm run verify:cites');
+    // phlix-contracts-037 ships its scheduled REPORT half; the push-gated
+    // 'not a step here' decision in ci.yml explicitly STANDS.
+    const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
+    expect(ci).toContain('deliberately NOT a step here');
+  });
+
+  it('carries the anti-lookalike gate token in the script body', () => {
+    expect(scriptText).toContain(GATE_TOKEN);
+    expect(srcCorpus.length).toBeGreaterThan(400);
+    expect(SRC_SHA).toMatch(/^[0-9a-f]{40}$/);
+  });
+});
+
+/* ------------------------------------------------------------- behavioral */
+
+const PHP = process.env['PHLIX_PHP'] ?? 'php';
+const phpAvailable = spawnSync(PHP, ['-v'], { stdio: 'pipe' }).status === 0;
+
+/**
+ * Synthetic-tree harness: committed src stands in for a fresh re-derivation
+ * (green baseline), and each red case mutates exactly one leg so the gate
+ * conviction is specific, never incidental.
+ */
+describe.skipIf(!phpAvailable)('route-currency gate behavior (php CLI)', () => {
+  interface GateEnv {
+    readonly dir: string;
+    readonly live: string;
+    readonly serverRoot: string;
+    readonly scanner: string;
+    readonly fixture: string;
+  }
+
+  const makeEnv = (options: {
+    readonly liveText?: string;
+    readonly scannerExit?: number;
+  }): GateEnv => {
+    const dir = mkdtempSync(join(tmpdir(), 'sc19-wiring-'));
+    const live = join(dir, 'routeManifest.live.ts');
+    writeFileSync(live, options.liveText ?? srcText);
+    const serverRoot = join(dir, 'server-root');
+    mkdirSync(join(serverRoot, 'tests'), { recursive: true });
+    const scanner = join(dir, 'hub-scanner-stub.php');
+    writeFileSync(
+      scanner,
+      `<?php fwrite(STDOUT, "stub hub scanner\\n"); exit(${options.scannerExit ?? 0});\n`,
+    );
+    const fixture = join(dir, 'hub-fixture.json');
+    writeFileSync(
+      fixture,
+      JSON.stringify(
+        {
+          generator: 'sc19 wiring test synthetic',
+          source_repo: 'detain/phlix-server',
+          source_sha: SRC_SHA,
+          route_count: srcCorpus.length,
+          sha256: createHash('sha256').update(srcCorpus.join('\n')).digest('hex'),
+          routes: srcCorpus.map((line) => {
+            const sep = line.indexOf(' ');
+            return { method: line.slice(0, sep), path: line.slice(sep + 1) };
+          }),
+        },
+        null,
+        2,
+      ) + '\n',
+    );
+    return { dir, live, serverRoot, scanner, fixture };
+  };
+
+  const runGate = (
+    env: GateEnv,
+    overrides: { readonly expectedMd5?: string; readonly extraArgs?: readonly string[] } = {},
+  ): { status: number; stdout: string; stderr: string } => {
+    const args = [
+      SCRIPT_PATH,
+      '--live', env.live,
+      '--expected-md5', overrides.expectedMd5 ?? distMd5,
+      '--server-root', env.serverRoot,
+      '--hub-root', env.dir,
+      '--hub-scanner', env.scanner,
+      '--hub-fixture', env.fixture,
+      '--live-sha', SRC_SHA,
+      '--tmp', env.dir,
+      ...(overrides.extraArgs ?? []),
+    ];
+    const res = spawnSync(PHP, args, { stdio: 'pipe' });
+    return {
+      status: res.status ?? -1,
+      stdout: String(res.stdout ?? ''),
+      stderr: String(res.stderr ?? ''),
+    };
+  };
+
+  const withEnv = (
+    options: Parameters<typeof makeEnv>[0],
+    overrides?: Parameters<typeof runGate>[1],
+  ): ReturnType<typeof runGate> => {
+    const env = makeEnv(options);
+    try {
+      return runGate(env, overrides);
+    } finally {
+      rmSync(env.dir, { recursive: true, force: true });
+    }
+  };
+
+  it('passes GREEN when live, committed src, dist, and the hub scanner all agree', () => {
+    const res = withEnv({});
+    expect(res.stderr).toBe('');
+    expect(res.status).toBe(0);
+    expect(res.stdout).toContain(`OK SC19 route snapshot currency (${GATE_TOKEN})`);
+    expect(res.stdout).toContain(`== ${srcCorpus.length} routes`);
+    expect(res.stdout).toContain('hub PHP scanner AGREES with the Node generator');
+    expect(res.stdout).toContain('hub-copy: hub committed fixture matches the live corpus');
+  });
+
+  it('reddens ROUTE CONTENT DRIFT when the server master moved ahead', () => {
+    // A genuinely drifted live re-derivation carries its own arithmetic:
+    // +1 tuple, +1 first-source count, +1 total — the gate must compare
+    // CONTENT, not just counts.
+    const drifted = srcText
+      .replace(
+        /export const SERVER_ROUTE_MANIFEST = \[/,
+        "export const SERVER_ROUTE_MANIFEST = [\n    ['GET', '/api/v1/currency-test-extra'],",
+      )
+      .replace(/(file: '[^']*', count: )(\d+)/, (_all, head: string, count: string) =>
+        head + String(Number(count) + 1),
+      )
+      .replace(/^ {4}total: (\d+),$/m, (_all, total: string) => `    total: ${String(Number(total) + 1)},`);
+    const res = withEnv({ liveText: drifted });
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('ROUTE CONTENT DRIFT');
+    // json_encode escapes slashes — assert the unescaped route body.
+    expect(res.stderr).toContain('currency-test-extra');
+  });
+
+  it('reddens SRC/DIST CONTENT SPLIT when the shipped table diverges from src', () => {
+    const dist = JSON.parse(String(distBytes)) as { routes: Array<[string, string]> };
+    const last = dist.routes[dist.routes.length - 1] ?? ['GET', '/missing'];
+    dist.routes[dist.routes.length - 1] = [last[0], `${last[1]}-sc19-swapped`];
+    const mutatedDir = mkdtempSync(join(tmpdir(), 'sc19-split-'));
+    try {
+      const mutatedDist = join(mutatedDir, 'server-route-manifest.json');
+      const bytes = JSON.stringify(dist, null, 2) + '\n';
+      writeFileSync(mutatedDist, bytes);
+      const env = makeEnv({});
+      try {
+        const res = runGate(env, {
+          expectedMd5: createHash('md5').update(bytes).digest('hex'),
+          extraArgs: ['--dist', mutatedDist],
+        });
+        expect(res.status).toBe(1);
+        expect(res.stderr).toContain('SRC/DIST CONTENT SPLIT');
+        expect(res.stderr).toContain('-sc19-swapped');
+      } finally {
+        rmSync(env.dir, { recursive: true, force: true });
+      }
+    } finally {
+      rmSync(mutatedDir, { recursive: true, force: true });
+    }
+  });
+
+  it('reddens the byte-freeze when the workflow-pinned md5 does not match dist', () => {
+    const res = withEnv({}, { expectedMd5: '0'.repeat(32) });
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('md5');
+    expect(res.stderr).toContain('workflow-pinned');
+  });
+
+  it('reddens TWO DERIVATIONS DIVERGE when the hub scanner relays a refusal', () => {
+    const res = withEnv({ scannerExit: 1 });
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('TWO DERIVATIONS DIVERGE');
+    expect(res.stderr).toContain('stub hub scanner');
+  });
+
+  it('refuses a ZERO-tuple read instead of comparing vacuously', () => {
+    const res = withEnv({ liveText: 'export const SERVER_ROUTE_MANIFEST = [] as const;\n' });
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('ZERO tuples');
+  });
+
+  it('refuses an unreadable live file and an unknown flag', () => {
+    const missingDir = mkdtempSync(join(tmpdir(), 'sc19-missing-'));
+    try {
+      const env = makeEnv({});
+      try {
+        const missing = runGate(env, { extraArgs: ['--live', join(missingDir, 'nope.ts')] });
+        expect(missing.status).toBe(1);
+        expect(missing.stderr).toContain('cannot read the freshly generated TS');
+        const bogus = runGate(env, { extraArgs: ['--bogus-flag'] });
+        expect(bogus.status).toBe(1);
+        expect(bogus.stderr).toContain('unknown flag --bogus-flag');
+      } finally {
+        rmSync(env.dir, { recursive: true, force: true });
+      }
+    } finally {
+      rmSync(missingDir, { recursive: true, force: true });
+    }
+  });
+});
