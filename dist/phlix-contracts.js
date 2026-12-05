@@ -916,6 +916,13 @@ var pt = [
 	["GET", "/api/v1/libraries/{id}/scan-status"],
 	["GET", "/api/v1/libraries/{id}/theme-media"],
 	["GET", "/api/v1/libraries/{libraryId}/collections"],
+	["GET", "/api/v1/livetv/channels"],
+	["GET", "/api/v1/livetv/channels/{id}"],
+	["GET", "/api/v1/livetv/guide"],
+	["GET", "/api/v1/livetv/guide/programs/{id}"],
+	["GET", "/api/v1/livetv/recordings"],
+	["GET", "/api/v1/livetv/recordings/{id}"],
+	["GET", "/api/v1/livetv/recordings/{id}/play"],
 	["GET", "/api/v1/me/continue-watching"],
 	["GET", "/api/v1/me/history"],
 	["GET", "/api/v1/me/playback/preferences"],
@@ -962,10 +969,13 @@ var pt = [
 	["GET", "/api/v1/music/now-playing"],
 	["GET", "/api/v1/music/tracks"],
 	["GET", "/api/v1/music/tracks/{id}"],
+	["GET", "/api/v1/music/{id}/lyrics"],
 	["GET", "/api/v1/oauth/lastfm"],
 	["GET", "/api/v1/oauth/lastfm/callback"],
 	["GET", "/api/v1/oauth/trakt"],
 	["GET", "/api/v1/oauth/trakt/callback"],
+	["GET", "/api/v1/people"],
+	["GET", "/api/v1/people/{id}/items"],
 	["GET", "/api/v1/people/{personId}/photo"],
 	["GET", "/api/v1/photo/albums"],
 	["GET", "/api/v1/photo/albums/{id}"],
@@ -1019,6 +1029,7 @@ var pt = [
 	["GET", "/opds/v1.2/books/{id}/download"],
 	["GET", "/opds/v1.2/libraries"],
 	["GET", "/opds/v1.2/libraries/{id}"],
+	["GET", "/readiness"],
 	["GET", "/stream/theme-media/item/{mediaItemId}"],
 	["GET", "/stream/theme-media/{libraryId}/audio"],
 	["GET", "/stream/theme-media/{libraryId}/video"],
@@ -1092,11 +1103,13 @@ var pt = [
 	["POST", "/api/v1/auth/hub-token"],
 	["POST", "/api/v1/auth/login"],
 	["POST", "/api/v1/auth/logout"],
+	["POST", "/api/v1/auth/me/password"],
 	["POST", "/api/v1/auth/quick-connect/initiate"],
 	["POST", "/api/v1/auth/quick-connect/{code}/approve"],
 	["POST", "/api/v1/auth/quick-connect/{code}/token"],
 	["POST", "/api/v1/auth/refresh"],
 	["POST", "/api/v1/auth/register"],
+	["POST", "/api/v1/auth/reset-password"],
 	["POST", "/api/v1/auth/webauthn/login/options"],
 	["POST", "/api/v1/auth/webauthn/login/verify"],
 	["POST", "/api/v1/auth/webauthn/register/options"],
@@ -1136,6 +1149,8 @@ var pt = [
 	["POST", "/api/v1/media/{id}/watched"],
 	["POST", "/api/v1/music/scan"],
 	["POST", "/api/v1/playlists"],
+	["POST", "/api/v1/playlists/import"],
+	["POST", "/api/v1/playlists/{id}/export"],
 	["POST", "/api/v1/profiles"],
 	["POST", "/api/v1/profiles/{profileId}/avatar"],
 	["POST", "/api/v1/profiles/{profileId}/pin"],
@@ -1188,18 +1203,18 @@ var pt = [
 	["PUT", "/api/v1/profiles/{profileId}/stream-limits"],
 	["PUT", "/api/v1/users/me/settings"]
 ], It = {
-	serverSha: "8bd6a271a1eef0287c42af228d2033cff8fbf553",
-	generatedAt: "2026-12-03T21:48:27Z",
+	serverSha: "2c1614236c8762c0bb31eaf7dc84308267d7fa38",
+	generatedAt: "2026-12-05T04:49:42Z",
 	generator: "scripts/generate-server-route-manifest.mjs",
 	sources: [{
 		file: "tests/Unit/Server/Core/ApplicationRouterWirePathGuardTest.php",
-		count: 380
+		count: 393
 	}, {
 		file: "tests/Unit/Server/WebPortal/WebPortalRouterWirePathGuardTest.php",
-		count: 50
+		count: 43
 	}],
-	shared: 11,
-	total: 419
+	shared: 2,
+	total: 434
 }, Lt = /* @__PURE__ */ new Map();
 function Rt(e) {
 	let t = Lt.get(e);

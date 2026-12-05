@@ -108,6 +108,7 @@ describe('route-currency workflow wiring (static pins)', () => {
     expect(workflow).toContain('c2111cd3');
     expect(workflow).toContain('626e475b');
     expect(workflow).toContain('2b218a7d');
+    expect(workflow).toContain('7e8ab471');
   });
 
   it('runs the wiring suite itself under the serial-execution law', () => {

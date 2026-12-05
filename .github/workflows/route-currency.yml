@@ -63,13 +63,15 @@ jobs:
         # consumers key their own currency pins on it. Rotation lineage:
         # c2111cd3 → 626e475b (regen #39, S-contracts-04 stamp-only) →
         # 2b218a7d (regen #40, S-contracts-19 CONTENT regen @ server
-        # 8bd6a271 — the drift this very gate caught on its first rehearsal).
+        # 8bd6a271 — the drift this very gate caught on its first rehearsal) →
+        # 7e8ab471 (regen #41, CONTENT regen @ server 2c161423 — the gate's
+        # first scheduled-sweep conviction: 15 routes added, zero removed).
         # An intentional re-vendor rotates THIS literal and
         # CS22_MANIFEST_MD5 in test/routeManifest.test.ts IN THE SAME COMMIT.
         run: |
           php scripts/check-route-snapshot-currency.php \
             --live "$RUNNER_TEMP/routeManifest.live.ts" \
-            --expected-md5 2b218a7d2d4a94a0e6977ea2a93ecc37 \
+            --expected-md5 7e8ab471287089e6524ffde8ace349bd \
             --server-root ../phlix-server \
             --hub-root ../phlix-hub
 

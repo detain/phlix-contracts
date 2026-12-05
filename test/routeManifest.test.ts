@@ -57,11 +57,11 @@ type RoutePathUnion = (typeof SERVER_ROUTE_MANIFEST)[number][1];
 type NotWidened = string extends RoutePathUnion ? never : true;
 
 describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
-  it('is derived from phlix-server master 8bd6a271 (regen #40 CONTENT regen — S-contracts-19 landed the scheduled route-currency gate; its live re-derivation caught the committed table lagging master by exactly one route: the server-side `GET /api/v1/admin/plugins/jobs/{id}` endpoint moves Application 380 + WebPortal 50 − 11 shared = 419. Prior regen #39 (S-contracts-04) was stamp-only @ 262f01d3 over the unchanged 418-tuple set; the gate that caught THIS drift is the one pinning this note — the defect class working)', () => {
+  it('is derived from phlix-server master 2c161423 (regen #41 CONTENT regen — the S-contracts-19 scheduled route-currency gate convicted on its first post-landing sweep: server master moved 8bd6a271→2c161423 and live added exactly 15 routes with ZERO removals — the seven member LiveTV rails (channels/channels/{id}/guide/guide/programs/{id}/recordings/recordings/{id}/recordings/{id}/play), `GET /api/v1/people` + `GET /api/v1/people/{id}/items`, `GET /api/v1/music/{id}/lyrics`, `GET /readiness`, `POST /api/v1/auth/me/password`, `POST /api/v1/auth/reset-password`, `POST /api/v1/playlists/import`, `POST /api/v1/playlists/{id}/export` — union 419→434, per-source re-homing moving Application 380→393, WebPortal 50→43 and shared 11→2. Regen #40 (S-contracts-19) had caught a one-route drift at the gate itself, at its own rehearsal; the defect class keeps working. Prior regen #39 (S-contracts-04) was stamp-only @ 262f01d3 over the unchanged 418-tuple set)', () => {
     // Full sha, not a prefix: a prefix match against a different commit object
     // is exactly the self-adjusting drift this pin exists to catch.
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.serverSha).toBe(
-      '8bd6a271a1eef0287c42af228d2033cff8fbf553',
+      '2c1614236c8762c0bb31eaf7dc84308267d7fa38',
     );
   });
 
@@ -69,15 +69,15 @@ describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.sources).toEqual([
       {
         file: 'tests/Unit/Server/Core/ApplicationRouterWirePathGuardTest.php',
-        count: 380,
+        count: 393,
       },
       {
         file: 'tests/Unit/Server/WebPortal/WebPortalRouterWirePathGuardTest.php',
-        count: 50,
+        count: 43,
       },
     ]);
-    expect(SERVER_ROUTE_MANIFEST_PROVENANCE.shared).toBe(11);
-    expect(SERVER_ROUTE_MANIFEST.length).toBe(419);
+    expect(SERVER_ROUTE_MANIFEST_PROVENANCE.shared).toBe(2);
+    expect(SERVER_ROUTE_MANIFEST.length).toBe(434);
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.total).toBe(SERVER_ROUTE_MANIFEST.length);
   });
 });
@@ -103,7 +103,7 @@ describe('SERVER_ROUTE_MANIFEST — literal HttpMethod typing (CTR-9)', () => {
     const literalTableIntact: NotWidened = true;
     expect(literalTableIntact).toBe(true);
     // The widened view is DELIBERATE — it exists, but as a separate alias so
-    // the const keeps its 419-member literal table.
+    // the const keeps its 434-member literal table.
     const view: ServerRouteManifest = SERVER_ROUTE_MANIFEST;
     expect(Array.isArray(view)).toBe(true);
   });
@@ -522,7 +522,14 @@ describe('the committed dist/server-route-manifest.json artifact', () => {
   // The drift was CAUGHT BY THE GATE THIS STEP ADDS (route-currency live
   // re-derivation) — the defect class working.
   // Measured from the red at this commit (626e475b-era bytes → 2b218a7d-era).
-  const CS22_MANIFEST_MD5 = '2b218a7d2d4a94a0e6977ea2a93ecc37';
+  // Regen #41 rotation (route-currency gate conviction, CONTENT regen): the
+  // scheduled gate's first post-landing sweep caught master moving ahead by 15
+  // routes with ZERO removals (member LiveTV rails ×7, people ×2, lyrics,
+  // /readiness, auth password/reset ×2, playlists import/export ×2); re-homing
+  // across the two guard tables moved Application 380→393, WebPortal 50→43 and
+  // shared 11→2, union 419→434, serverSha 8bd6a271→2c161423.
+  // Measured from the red at this commit (2b218a7d-era bytes → 7e8ab471-era).
+  const CS22_MANIFEST_MD5 = '7e8ab471287089e6524ffde8ace349bd';
 
   it('is byte-frozen at the cs#22 cascade md5', () => {
     const bytes = createHash('md5').update(readFileSync(artifactPath)).digest('hex');
