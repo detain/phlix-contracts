@@ -923,6 +923,8 @@ var pt = [
 	["GET", "/api/v1/livetv/recordings"],
 	["GET", "/api/v1/livetv/recordings/{id}"],
 	["GET", "/api/v1/livetv/recordings/{id}/play"],
+	["GET", "/api/v1/livetv/series-rules"],
+	["GET", "/api/v1/livetv/series-rules/{id}"],
 	["GET", "/api/v1/me/continue-watching"],
 	["GET", "/api/v1/me/history"],
 	["GET", "/api/v1/me/playback/preferences"],
@@ -1203,18 +1205,18 @@ var pt = [
 	["PUT", "/api/v1/profiles/{profileId}/stream-limits"],
 	["PUT", "/api/v1/users/me/settings"]
 ], It = {
-	serverSha: "2c1614236c8762c0bb31eaf7dc84308267d7fa38",
-	generatedAt: "2026-12-05T04:49:42Z",
+	serverSha: "90b1dd4b45ab89906b8dbee6b7a24de075017708",
+	generatedAt: "2026-12-08T14:43:11Z",
 	generator: "scripts/generate-server-route-manifest.mjs",
 	sources: [{
 		file: "tests/Unit/Server/Core/ApplicationRouterWirePathGuardTest.php",
-		count: 393
+		count: 395
 	}, {
 		file: "tests/Unit/Server/WebPortal/WebPortalRouterWirePathGuardTest.php",
 		count: 43
 	}],
 	shared: 2,
-	total: 434
+	total: 436
 }, Lt = /* @__PURE__ */ new Map();
 function Rt(e) {
 	let t = Lt.get(e);

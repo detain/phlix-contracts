@@ -65,13 +65,16 @@ jobs:
         # 2b218a7d (regen #40, S-contracts-19 CONTENT regen @ server
         # 8bd6a271 — the drift this very gate caught on its first rehearsal) →
         # 7e8ab471 (regen #41, CONTENT regen @ server 2c161423 — the gate's
-        # first scheduled-sweep conviction: 15 routes added, zero removed).
+        # first scheduled-sweep conviction: 15 routes added, zero removed) →
+        # 8c1bc531 (regen #42, CONTENT regen @ server 90b1dd4b — the second
+        # sweep conviction: member livetv series-rules rails x2 added, zero
+        # removed; Application 393→395, union 434→436).
         # An intentional re-vendor rotates THIS literal and
         # CS22_MANIFEST_MD5 in test/routeManifest.test.ts IN THE SAME COMMIT.
         run: |
           php scripts/check-route-snapshot-currency.php \
             --live "$RUNNER_TEMP/routeManifest.live.ts" \
-            --expected-md5 7e8ab471287089e6524ffde8ace349bd \
+            --expected-md5 8c1bc53169a8bcb02766257ad460e02d \
             --server-root ../phlix-server \
             --hub-root ../phlix-hub
 

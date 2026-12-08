@@ -57,11 +57,11 @@ type RoutePathUnion = (typeof SERVER_ROUTE_MANIFEST)[number][1];
 type NotWidened = string extends RoutePathUnion ? never : true;
 
 describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
-  it('is derived from phlix-server master 2c161423 (regen #41 CONTENT regen — the S-contracts-19 scheduled route-currency gate convicted on its first post-landing sweep: server master moved 8bd6a271→2c161423 and live added exactly 15 routes with ZERO removals — the seven member LiveTV rails (channels/channels/{id}/guide/guide/programs/{id}/recordings/recordings/{id}/recordings/{id}/play), `GET /api/v1/people` + `GET /api/v1/people/{id}/items`, `GET /api/v1/music/{id}/lyrics`, `GET /readiness`, `POST /api/v1/auth/me/password`, `POST /api/v1/auth/reset-password`, `POST /api/v1/playlists/import`, `POST /api/v1/playlists/{id}/export` — union 419→434, per-source re-homing moving Application 380→393, WebPortal 50→43 and shared 11→2. Regen #40 (S-contracts-19) had caught a one-route drift at the gate itself, at its own rehearsal; the defect class keeps working. Prior regen #39 (S-contracts-04) was stamp-only @ 262f01d3 over the unchanged 418-tuple set)', () => {
+  it('is derived from phlix-server master 90b1dd4b (regen #42 CONTENT regen — the S-contracts-19 scheduled route-currency gate convicted again on its sweep past 2c161423: server master moved 2c161423→90b1dd4b and live added exactly 2 routes with ZERO removals — the member LiveTV series-rules rails `GET /api/v1/livetv/series-rules` + `GET /api/v1/livetv/series-rules/{id}` — union 434→436, per-source growth Application 393→395 with WebPortal 43 and shared 2 UNMOVED. Regen #41 was the gate\'s first post-landing sweep conviction (15 routes); this is the class recurring exactly as designed. Prior regen #40 (S-contracts-19) had caught a one-route drift at the gate itself, at its own rehearsal)', () => {
     // Full sha, not a prefix: a prefix match against a different commit object
     // is exactly the self-adjusting drift this pin exists to catch.
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.serverSha).toBe(
-      '2c1614236c8762c0bb31eaf7dc84308267d7fa38',
+      '90b1dd4b45ab89906b8dbee6b7a24de075017708',
     );
   });
 
@@ -69,7 +69,7 @@ describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.sources).toEqual([
       {
         file: 'tests/Unit/Server/Core/ApplicationRouterWirePathGuardTest.php',
-        count: 393,
+        count: 395,
       },
       {
         file: 'tests/Unit/Server/WebPortal/WebPortalRouterWirePathGuardTest.php',
@@ -77,7 +77,7 @@ describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
       },
     ]);
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.shared).toBe(2);
-    expect(SERVER_ROUTE_MANIFEST.length).toBe(434);
+    expect(SERVER_ROUTE_MANIFEST.length).toBe(436);
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.total).toBe(SERVER_ROUTE_MANIFEST.length);
   });
 });
@@ -103,7 +103,7 @@ describe('SERVER_ROUTE_MANIFEST — literal HttpMethod typing (CTR-9)', () => {
     const literalTableIntact: NotWidened = true;
     expect(literalTableIntact).toBe(true);
     // The widened view is DELIBERATE — it exists, but as a separate alias so
-    // the const keeps its 434-member literal table.
+    // the const keeps its 436-member literal table.
     const view: ServerRouteManifest = SERVER_ROUTE_MANIFEST;
     expect(Array.isArray(view)).toBe(true);
   });
@@ -529,7 +529,15 @@ describe('the committed dist/server-route-manifest.json artifact', () => {
   // across the two guard tables moved Application 380→393, WebPortal 50→43 and
   // shared 11→2, union 419→434, serverSha 8bd6a271→2c161423.
   // Measured from the red at this commit (2b218a7d-era bytes → 7e8ab471-era).
-  const CS22_MANIFEST_MD5 = '7e8ab471287089e6524ffde8ace349bd';
+  // Regen #42 rotation (route-currency gate conviction, CONTENT regen): the
+  // scheduled sweep caught server master moving 2c161423→90b1dd4b ahead by 2
+  // routes with ZERO removals — the member LiveTV series-rules rails
+  // `GET /api/v1/livetv/series-rules` + `GET /api/v1/livetv/series-rules/{id}`;
+  // Application grew 393→395 with WebPortal 43 and shared 2 UNMOVED,
+  // union 434→436. The gate's second conviction: the defect class recurring
+  // exactly as designed, caught by the sweep rather than a consumer.
+  // Measured from the red at this commit (7e8ab471-era bytes → 8c1bc531-era).
+  const CS22_MANIFEST_MD5 = '8c1bc53169a8bcb02766257ad460e02d';
 
   it('is byte-frozen at the cs#22 cascade md5', () => {
     const bytes = createHash('md5').update(readFileSync(artifactPath)).digest('hex');
