@@ -1205,8 +1205,8 @@ var pt = [
 	["PUT", "/api/v1/profiles/{profileId}/stream-limits"],
 	["PUT", "/api/v1/users/me/settings"]
 ], It = {
-	serverSha: "90b1dd4b45ab89906b8dbee6b7a24de075017708",
-	generatedAt: "2026-12-08T14:43:11Z",
+	serverSha: "7c78e57a4ffe3ac459ad3568df9fd718a20b2aab",
+	generatedAt: "2026-12-11T02:44:49Z",
 	generator: "scripts/generate-server-route-manifest.mjs",
 	sources: [{
 		file: "tests/Unit/Server/Core/ApplicationRouterWirePathGuardTest.php",

@@ -68,13 +68,19 @@ jobs:
         # first scheduled-sweep conviction: 15 routes added, zero removed) →
         # 8c1bc531 (regen #42, CONTENT regen @ server 90b1dd4b — the second
         # sweep conviction: member livetv series-rules rails x2 added, zero
-        # removed; Application 393→395, union 434→436).
+        # removed; Application 393→395, union 434→436) →
+        # a03f7dfd (regen #43, PROVENANCE-ONLY regen @ server 7c78e57a —
+        # S-ui-admin-28 follow-up: two zero-tuple server commits, the 436-tuple
+        # payload re-derives byte-ident, the SC19 gate warned (not gated) on the
+        # stamp lag and the orchestrator folded the banked duty into this
+        # scheduled provenance wave; md5 rotates on the stamp alone, disclosed —
+        # the regen #39 class).
         # An intentional re-vendor rotates THIS literal and
         # CS22_MANIFEST_MD5 in test/routeManifest.test.ts IN THE SAME COMMIT.
         run: |
           php scripts/check-route-snapshot-currency.php \
             --live "$RUNNER_TEMP/routeManifest.live.ts" \
-            --expected-md5 8c1bc53169a8bcb02766257ad460e02d \
+            --expected-md5 a03f7dfdf87cfa76df8a147ae8274d07 \
             --server-root ../phlix-server \
             --hub-root ../phlix-hub
 

@@ -57,11 +57,11 @@ type RoutePathUnion = (typeof SERVER_ROUTE_MANIFEST)[number][1];
 type NotWidened = string extends RoutePathUnion ? never : true;
 
 describe('SERVER_ROUTE_MANIFEST — derivation provenance', () => {
-  it('is derived from phlix-server master 90b1dd4b (regen #42 CONTENT regen — the S-contracts-19 scheduled route-currency gate convicted again on its sweep past 2c161423: server master moved 2c161423→90b1dd4b and live added exactly 2 routes with ZERO removals — the member LiveTV series-rules rails `GET /api/v1/livetv/series-rules` + `GET /api/v1/livetv/series-rules/{id}` — union 434→436, per-source growth Application 393→395 with WebPortal 43 and shared 2 UNMOVED. Regen #41 was the gate\'s first post-landing sweep conviction (15 routes); this is the class recurring exactly as designed. Prior regen #40 (S-contracts-19) had caught a one-route drift at the gate itself, at its own rehearsal)', () => {
+  it('is derived from phlix-server master 7c78e57a (regen #43 PROVENANCE-ONLY regen — server master moved 90b1dd4b→7c78e57a by two zero-tuple commits (S-server-devices-23 source-level posture pin + S-ui-admin-28 users-pagination: a query-parameter + response-schema amendment on the EXISTING GET /api/v1/admin/users, ZERO new route registrations); the SC19 gate ruled the 90b1dd4b stamp lag against tuple-identical content a non-gating ::warning:: ("the next CONTENT or provenance regen absorbs it"), and the orchestrator folded the register-banked duty into this scheduled provenance wave. Mirrors regen #39 (the stamp-only precedent): the 436-tuple payload is byte-ident, per-source 395 + 43 − shared 2 UNMOVED, and the cascade md5 rotates on the regen stamp alone, disclosed. Prior era (regen #42): the gate\'s second sweep conviction, member LiveTV series-rules rails x2, union 434→436; regen #41 the first (15 routes); regen #40 caught a one-route drift at the gate\'s own rehearsal)', () => {
     // Full sha, not a prefix: a prefix match against a different commit object
     // is exactly the self-adjusting drift this pin exists to catch.
     expect(SERVER_ROUTE_MANIFEST_PROVENANCE.serverSha).toBe(
-      '90b1dd4b45ab89906b8dbee6b7a24de075017708',
+      '7c78e57a4ffe3ac459ad3568df9fd718a20b2aab',
     );
   });
 
@@ -537,7 +537,15 @@ describe('the committed dist/server-route-manifest.json artifact', () => {
   // union 434→436. The gate's second conviction: the defect class recurring
   // exactly as designed, caught by the sweep rather than a consumer.
   // Measured from the red at this commit (7e8ab471-era bytes → 8c1bc531-era).
-  const CS22_MANIFEST_MD5 = '8c1bc53169a8bcb02766257ad460e02d';
+  // Regen #43 rotation (S-ui-admin-28 follow-up, PROVENANCE-ONLY regen):
+  // server master moved 90b1dd4b→7c78e57a on two zero-tuple commits (devices-23
+  // source-pin + users-pagination — a query-parameter/response-schema amendment
+  // on the EXISTING GET /api/v1/admin/users, zero registrations); the 436-tuple
+  // payload re-derives byte-ident and the SC19 gate warned-but-did-not-gate the
+  // stamp lag. Like regen #39, only serverSha + generatedAt move, so the bytes —
+  // and this figure — rotate on the regen stamp alone; disclosed.
+  // Measured from the red at this commit (8c1bc531-era bytes → a03f7dfd-era).
+  const CS22_MANIFEST_MD5 = 'a03f7dfdf87cfa76df8a147ae8274d07';
 
   it('is byte-frozen at the cs#22 cascade md5', () => {
     const bytes = createHash('md5').update(readFileSync(artifactPath)).digest('hex');
