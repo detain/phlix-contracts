@@ -47,37 +47,37 @@
  * M-CONTRACTS-01/06 forward-correction entry (2026-10-30) and the README
  * Conventions break-on-upgrade bullet.
  *
- * COORDINATE CURRENCY: the current re-sweep ran on 2026-11-20 at the final
- * v0.59-era consumer tips hub 447aad561838152da7e070625ed4d45e4c66e798 /
- * server cd66c556ef43eee8f23591a4bf3d22ead0a31bdf with the default
- * nearest-line window — the dev-only tripwire exits 0 there (ok 435,
- * problems 0); it opened the era at ok 432 problems 3, and the parsed-cite
- * total held at 435 across the sweep. The server leg is 37 commits of the
- * v0.59 shared-kernel wave (the Base64Url decode seam, the GrantConsume
- * answer, the RowMap thin delegate, the TxLease ceremony and the carrier
- * census rotations) and moved no cited coordinate; the hub leg is 22
- * commits, of which exactly one touched a cited error-emit file — the
- * RowMap adoption at `43d651ea` renumbered the key-validation family
- * inside ClaimRequestHandler.php twelve lines up-file. Its five throws,
- * cited as 773,776,779,782,786, were re-anchored to the literal emit lines
- * 761,764,767,770,774 under the `b74b1140`-era law carried forward above:
- * every final anchor is read as a literal emit line, never the tripwire
- * nearest-token suggestion, which here would collapse all five arms onto
- * their last line. One window-masked follow-up in the same entry was cured
- * on the way: the ServerClaimController response-mapping cite had already
- * gone stale at the previous stamp tip (the named opening 317 held only
- * because the true 319 sat inside the tolerance); re-anchored to 319, and
- * its labelled span range moved from 315-320 to the six-line 400 response
- * at 319-324. The registry rows are byte-unchanged: docs-only, no code, no
- * wire; the owner-frozen registry md5 trio held. This file's comment text
+ * COORDINATE CURRENCY: the current re-sweep ran on 2026-12-11 at the final
+ * PLATE-wave consumer tips hub b06ee5c8ea14f0f315a2f178644a3fb1b65f29d1 /
+ * server dd2ed3dff24315708647d1b2c4bb87c0939cfbc0 with the default
+ * nearest-line window — the dev-only tripwire exits 0 there (ok 424,
+ * problems 0). The sweep opened at ok 171 problems 264 across 435 parsed
+ * cites: large but mechanical. Content-follow (extract the stamp line
+ * verbatim, relocate its contiguous block in the current tree, re-anchor
+ * to the new head) auto-resolved 240; a measured emit-line pass fixed 24
+ * splicer false-positives and digit artifacts; the rest were adjudicated
+ * by hand against the source. Vanished surfaces are recorded coord-free
+ * rather than pinned to a lie: the hub ACME 501 frame (deleted with its
+ * unrouted route in the cert-path removal wave), the in-request plugin
+ * install/update/no-source emits (retired to queued 202 jobs), and the
+ * 403 frames de-orbited into byte-identical 404 laws (server.not_owned,
+ * not_server_owner, not_share_owner, not_request_owner) — honest
+ * word-site cites or none; eleven cites left the parsed set that way,
+ * 435 down to 424, the anti-vacuity floor clear against 400. Key
+ * re-anchors of the era: the SyncPlay carrier trio moved to srv 2087,
+ * 2157, 2211 with the queue-cap gate at 1396; the hub enrollment expiry
+ * arms moved to DeregisterHandler 99 and RenewHandler 100; the Alexa
+ * map rows re-set in the 248 to 261 block and the reject sites across
+ * the 357 to 922 region; the claim-code arms landed at 416 and 425.
+ * The registry rows are byte-unchanged: docs-only, no code, no wire;
+ * the owner-frozen registry md5 trio held. This file's comment text
  * rides inside the committed dist, so the rebuilt errors.d.ts and both
  * source maps land in the same commit as these edits — the wave-three
  * freshness-gate lesson the `b64b1e9` cure records: a stamp drift
- * committed src-alone reddens contracts-ci. Preceding eras are narrated in
- * the CHANGELOG (its `[Unreleased]` and release entries), the single source
- * for stamp history; this header deliberately carries only the current
- * stamp. Cites in files untouched since a stamp remain verified by that
- * sweep spot-checks. Re-sweep with `npm run verify:cites`
+ * committed src-alone reddens contracts-ci. Preceding eras are narrated
+ * in the CHANGELOG (its `[Unreleased]` and release entries), the single
+ * source for stamp history; this header deliberately carries only the
+ * current stamp. Re-sweep with `npm run verify:cites`
  * (scripts/check-error-cites.mjs) after any hub/server error-file churn,
  * then re-stamp the paragraph above.
  *
@@ -115,19 +115,19 @@
  *     file:line evidence): ALL EIGHT rows are LIVE on the wire — the seven
  *     twin rows with server #798, and the eighth row
  *     `syncplay.queue_limit_exceeded` with server 7baa398a: the
- *     playback-queue cap at srv SyncPlayManager.php:1347 emits it directly
+ *     playback-queue cap at srv SyncPlayManager.php:1396 emits it directly
  *     while the group-count cap keeps `syncplay.group_limit_reached` at
- *     :733 — the documented split. The four INNER-PATH specializations —
+ *     :764 — the documented split. The four INNER-PATH specializations —
  *     `syncplay.group_limit_reached`, `syncplay.group_not_found`,
  *     `syncplay.invalid_password`, `syncplay.group_full` — reach the client
  *     because the create/join carriers forward any inner code through
  *     `$result['error_code'] ?? '..._failed'` and fall back to the dotted
  *     coarse twin when the inner failure set no code. The `syncplay.*_failed`
  *     trio went LIVE with server #798: `syncplay.create_failed` is the
- *     create-carrier fallback at srv SyncPlayManager.php:1945,
+ *     create-carrier fallback at srv SyncPlayManager.php:2087,
  *     `syncplay.join_failed` the join-carrier fallback at srv
- *     SyncPlayManager.php:2004, and `syncplay.leave_failed` the leave
- *     carrier's direct emit at srv SyncPlayManager.php:2053 (its inner
+ *     SyncPlayManager.php:2157, and `syncplay.leave_failed` the leave
+ *     carrier's direct emit at srv SyncPlayManager.php:2211 (its inner
  *     failure paths carry no `error_code`). The flip was client-unblocked
  *     before it landed: console #167 + roku #90 proved both clients already
  *     resolve either shape. `SYNCPLAY_ERROR_CODE_TWINS` below is the
@@ -175,24 +175,24 @@
  *    `Messages::error` docblock examples `GROUP_FULL`/`INVALID_PASSWORD`.
  *  - Text words that are display aliases of ALREADY-registered codes — the
  *    hub W3 emit-wave co-emits them with their twins, no new vocabulary:
- *    `SERVER_NOT_FOUND` (hub ServerController.php:181-186,252-256, and the
- *    hub SubdomainController.php:128 allocation 404 where hub #322 landed the
+ *    `SERVER_NOT_FOUND` (hub ServerController.php:208,262, and the
+ *    hub SubdomainController.php:162 allocation 404 where hub #322 landed the
  *    dual placement — dotted on `code`, legacy literal parked in `error`
  *    TEXT; clients may match either) → `server.not_found`;
- *    `MISSING_SERVER_ID` (hub SubdomainController.php:77,173,209,
- *    RelayController.php:61, ClientMountController.php:137 — dotted
+ *    `MISSING_SERVER_ID` (hub SubdomainController.php:100,199,
+ *    RelayController.php:64, ClientMountController.php:137 — dotted
  *    `missing_server_id` on `code`, legacy text parked) → `missing_server_id`
- *    (common); `UNAUTHORIZED` (hub SubdomainController.php:92,102,109,115,120,219,229,236,242,247,
- *    RelayController.php:76,86,93,99,104 — 401 enrollment gates; the hub wave
- *    attached `auth.required` / `auth.enrollment_expired` /
+ *    (common); `UNAUTHORIZED` (hub SubdomainController.php:116,126,133,139,150,
+ *    209,219,226,232,243, RelayController.php:80,90,97,103,114 — 401 enrollment
+ *    gates; the hub wave attached `auth.required` / `auth.enrollment_expired` /
  *    `auth.server_mismatch` on `code` per message, legacy text parked);
- *    `UPGRADE_REQUIRED` (hub RelayController.php:137,
- *    ClientMountController.php:185) co-emits `relay.ws_http_endpoint` /
- *    `relay.client_ws_endpoint` on `code`; `NOT_IMPLEMENTED_VIA_HTTP` and
- *    `NOT_IMPLEMENTED` (hub ClientMountController.php:193,
- *    RelayController.php:163, SubdomainController.php:185) co-emit the
- *    registered `relay.*`/`tls.*` codes on `code` in the same payload —
- *    covered.
+ *    `UPGRADE_REQUIRED` (hub RelayController.php:148, ClientMountController.php:183)
+ *    co-emits `relay.ws_http_endpoint` / `relay.client_ws_endpoint` on `code`;
+ *    `NOT_IMPLEMENTED_VIA_HTTP` and
+ *    `NOT_IMPLEMENTED` (hub ClientMountController.php:193, RelayController.php:172)
+ *    co-emit the registered relay.* codes on `code` in the same payload;
+ *    the former Subdomain 501 twin left the hub with its route in the
+ *    cert-path removal wave — covered.
  *
  * The JSON mirror `dist/error-codes.json` is generated by
  * `scripts/emit-error-codes.mjs` from the built bundle — same bridge as
@@ -228,9 +228,9 @@ declare const CODES: {
         readonly REQUIRED: "auth.required";
         /** srv AdminMiddleware.php:101 (+9) · hub AdminMiddleware.php:57 */
         readonly NOT_ADMIN: "auth.not_admin";
-        /** hub AuthMiddleware.php:150, McpController.php:348 */
+        /** hub AuthMiddleware.php:150, McpController.php:357 */
         readonly INVALID_TOKEN: "auth.invalid_token";
-        /** hub AuthMiddleware.php:176 — token subject has no user row */
+        /** hub AuthMiddleware.php:200 — token subject has no user row */
         readonly USER_NOT_FOUND: "auth.user_not_found";
         /**
          * srv SignupDisabledException.php:28 → srv AuthController.php:223
@@ -238,7 +238,7 @@ declare const CODES: {
          */
         readonly SIGNUPS_DISABLED: "auth.signups_disabled";
         /**
-         * srv AccountInactiveException.php:31 → srv AuthController.php:301
+         * srv AccountInactiveException.php:31 → srv AuthController.php:310
          * (`errorCode` passthrough)
          */
         readonly ACCOUNT_PENDING: "auth.account_pending";
@@ -261,13 +261,13 @@ declare const CODES: {
          * expiry reaches the `expired()` helper (:81-83), which emits the dotted
          * forward form on the `code` channel with the
          * SCREAMING `ENROLLMENT_TOKEN_EXPIRED` parked in the `error` TEXT
-         * (W3 dual placement); hub ServerController.php:246-251 mapError arm does
-         * the same (throw sources: DeregisterHandler.php:51,
-         * RenewHandler.php:57, HeartbeatHandler.php:143,147).
+         * (W3 dual placement); hub ServerController.php:258-263 mapError arm does
+         * the same (throw sources: DeregisterHandler.php:99,
+         * RenewHandler.php:108, HeartbeatHandler.php:143,147).
          */
         readonly ENROLLMENT_EXPIRED: "auth.enrollment_expired";
         /**
-         * hub ServerController.php:76,152,187,222 — 403 refusals when the
+         * hub ServerController.php:76,81,81,81 — 403 refusals when the
          * enrollment token's serverId doesn't match the path serverId. Hub W3
          * promoted: dotted `auth.server_mismatch` rides `code`, the legacy
          * `AUTHORIZATION_FAILED` is parked in the `error` TEXT field (dual
@@ -280,14 +280,14 @@ declare const CODES: {
          */
         readonly SERVER_MISMATCH: "auth.server_mismatch";
         /**
-         * srv AccountLinkController.php:295 — 400 when the link-identity POST
+         * srv AccountLinkController.php:287 — 400 when the link-identity POST
          * carries no credentials; the TEXT today is `missing_credentials`. Rides
          * the `error` TEXT field only; the server emit-wave will promote it to the
          * `code` channel; clients match in `error` text until then.
          */
         readonly MISSING_CREDENTIALS: "auth.missing_credentials";
         /**
-         * srv AccountLinkController.php:332 — 401 when submitted credentials fail
+         * srv AccountLinkController.php:324 — 401 when submitted credentials fail
          * to verify; the TEXT today is `invalid_credentials`. Rides the `error`
          * TEXT field only; the server emit-wave will promote it to the `code` channel;
          * clients match in `error` text until then.
@@ -305,14 +305,14 @@ declare const CODES: {
      * the SCREAMING originals ride the `error` TEXT field (dual placement).
      */
     readonly hub: {
-        /** srv AccountLinkController.php:415, HubTokenController.php:110 */
+        /** srv AccountLinkController.php:404, HubTokenController.php:110 */
         readonly NOT_ENROLLED: "hub.not_enrolled";
-        /** srv AccountLinkController.php:423, HubTokenController.php:118 */
+        /** srv AccountLinkController.php:415, HubTokenController.php:118 */
         readonly TOKEN_REQUIRED: "hub.token_required";
-        /** srv AccountLinkController.php:429,437, HubTokenController.php:124 */
+        /** srv AccountLinkController.php:429,426, HubTokenController.php:124 */
         readonly JWT_INVALID: "hub.jwt_invalid";
         /**
-         * hub ServerClaimController.php:129,311 · hub ServerController.php:64,140 ·
+         * hub ServerClaimController.php:129,311 · hub ServerController.php:64,69 ·
          * hub HubProtocolMiddleware.php:41-42 — 400 when the `protocol` header is
          * absent or not `phlix-hub`. Hub W3 promoted: dotted rides `code`, the
          * SCREAMING `HUB_PROTOCOL_UNSUPPORTED` is parked in the `error` TEXT of
@@ -339,19 +339,19 @@ declare const CODES: {
     readonly claim: {
         /**
          * hub ServerClaimController.php:268 (404 arm 266-271) ← throws at
-         * hub ClaimRequestHandler.php:338,379 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:362,403 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_NOT_FOUND` parked in `error` text (dual).
          */
         readonly CODE_NOT_FOUND: "claim.code_not_found";
         /**
          * hub ServerClaimController.php:274 (410 arm 272-277) ← throw at
-         * hub ClaimRequestHandler.php:393 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:416 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_EXPIRED` parked in `error` text (dual).
          */
         readonly CODE_EXPIRED: "claim.code_expired";
         /**
          * hub ServerClaimController.php:280 (409 arm 278-283) ← throw at
-         * hub ClaimRequestHandler.php:402 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:425 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_ALREADY_CLAIMED` parked in `error` text (dual).
          */
         readonly CODE_ALREADY_CLAIMED: "claim.code_already_claimed";
@@ -359,8 +359,8 @@ declare const CODES: {
     /** Hub-side server lookup/tunnel failures (phlix-hub). */
     readonly server: {
         /**
-         * hub ServerProxyController.php:1019 (+4 controllers). REUSE TARGET —
-         * LANDED (hub #322): hub SubdomainController.php:128 — the
+         * hub ServerProxyController.php:1098 (+4 controllers). REUSE TARGET —
+         * LANDED (hub #322): hub SubdomainController.php:162 — the
          * subdomain-allocation 404 now carries `server.not_found` on the `code`
          * channel with the legacy SCREAMING `SERVER_NOT_FOUND` parked
          * byte-identical in the same payload's `error` TEXT (dual placement;
@@ -368,21 +368,21 @@ declare const CODES: {
          */
         readonly NOT_FOUND: "server.not_found";
         /**
-         * hub ServerManageController.php:67,102 · ServerDetailController.php:86 ·
-         * ClientRelayTokenController.php:97 — owner-known surfaces only; the proxy
-         * path's ownership leg answers the byte-identical 404 `server.not_found`
-         * law (M-HUB-27) at hub ServerProxyController.php:1034
+         * hub ServerManageController.php:58 — the owner-check 403 was de-orbited into the
+         * byte-identical 404 `server.not_found` law (S-hub-edge-22; the proxy-path leg of
+         * the same law answers 404 at hub ServerProxyController.php:1113); the detail
+         * and relay-token surfaces no longer carry any 403 frame here
          */
         readonly NOT_OWNED: "server.not_owned";
-        /** hub ServerProxyController.php:1063 — relay tunnel not connected */
+        /** hub ServerProxyController.php:1142 — relay tunnel not connected */
         readonly RELAY_UNAVAILABLE: "server.relay_unavailable";
-        /** hub ServerProxyController.php:1070, RelayProxyManager.php:582 */
+        /** hub ServerProxyController.php:1149, RelayProxyManager.php:817 */
         readonly OFFLINE: "server.offline";
-        /** hub RelayProxyManager.php:251 */
+        /** hub RelayProxyManager.php:333 */
         readonly NO_TUNNEL: "server.no_tunnel";
         /**
          * hub ServerClaimController.php:319 (400 arm 319-324) ← throws at
-         * hub ClaimRequestHandler.php:761,764,767,770,774 — the server's Ed25519
+         * hub ClaimRequestHandler.php:802,802,802,802,802 — the server's Ed25519
          * key failed validation during claim. Hub W3 promoted: dotted rides
          * `code`, the SCREAMING `SERVER_KEY_INVALID` is parked in the `error`
          * TEXT (dual placement; clients may match either).
@@ -391,12 +391,12 @@ declare const CODES: {
     };
     /** Hub reverse-proxy scope gates. */
     readonly proxy: {
-        /** hub ServerProxyController.php:1102,1115 */
+        /** hub ServerProxyController.php:1181,1181 */
         readonly SCOPE_DENIED: "proxy.scope_denied";
     };
     /** Hub bandwidth quota gate. */
     readonly quota: {
-        /** hub ServerProxyController.php:1440 */
+        /** hub ServerProxyController.php:1566 */
         readonly EXCEEDED: "quota.exceeded";
     };
     /**
@@ -409,11 +409,11 @@ declare const CODES: {
      * (dual placement; clients may match `code`, `error` text or `denial_type`).
      */
     readonly stream: {
-        /** hub ServerProxyController.php:1195 */
+        /** hub ServerProxyController.php:1274 */
         readonly LIMIT: "stream.limit";
         /**
-         * srv StreamLimitMiddleware.php:139-143 (429) ·
-         * PreRouterFastPaths.php:943-945 (429) — `'code' =>
+         * srv StreamLimitMiddleware.php:150-154 (429) ·
+         * PreRouterFastPaths.php:997-999 (429) — `'code' =>
          * 'stream.limit_exceeded'` alongside the parked `'error' =>
          * 'StreamLimitExceeded'` and `'denial_type' => 'stream_limit_exceeded'`
          * mirror (server W2 dual placement).
@@ -438,16 +438,16 @@ declare const CODES: {
     };
     /** Hub→server upstream gateway failures. */
     readonly gateway: {
-        /** hub ServerProxyController.php:1228, RelayProxyManager.php:724, RelayProxyBridge.php:315 */
+        /** hub ServerProxyController.php:1362, RelayProxyManager.php:966, RelayProxyBridge.php:421 */
         readonly TIMEOUT: "gateway.timeout";
     };
     /** Hub relay endpoint-shape refusals. */
     readonly relay: {
         /** hub ClientMountController.php:183,193 — HTTP hit on the client WS mount */
         readonly CLIENT_WS_ENDPOINT: "relay.client_ws_endpoint";
-        /** hub RelayController.php:137,164 — HTTP hit on the server WS endpoint */
+        /** hub RelayController.php:146,173 — HTTP hit on the server WS endpoint */
         readonly WS_HTTP_ENDPOINT: "relay.ws_http_endpoint";
-        /** hub RelayProxyManager.php:278 */
+        /** hub RelayProxyManager.php:395 */
         readonly ENCODE_ERROR: "relay.encode_error";
     };
     /** Hub MCP-surface tool-protocol failures (machine `code`, not JSON-RPC numbers). */
@@ -458,16 +458,16 @@ declare const CODES: {
         readonly SCOPE_DENIED: "mcp.scope_denied";
         /** hub McpToolContext.php:231 */
         readonly STREAMING_UNSUPPORTED: "mcp.streaming_unsupported";
-        /** hub McpController.php:238 */
+        /** hub McpController.php:247 */
         readonly SSE_NOT_ACCEPTABLE: "mcp.sse_not_acceptable";
-        /** hub McpController.php:301 */
+        /** hub McpController.php:310 */
         readonly UNSUPPORTED_PROTOCOL_VERSION: "mcp.unsupported_protocol_version";
     };
     /** Hub MCP personal-access-token CRUD. */
     readonly mcp_token: {
-        /** hub McpTokenController.php:139 */
+        /** hub McpTokenController.php:149 */
         readonly NO_VALID_SCOPES: "mcp_token.no_valid_scopes";
-        /** hub McpTokenController.php:183 */
+        /** hub McpTokenController.php:205 */
         readonly NOT_FOUND: "mcp_token.not_found";
     };
     /**
@@ -475,8 +475,8 @@ declare const CODES: {
      * updated post-hub-W3): the fourteen signature-verification entries below
      * used to ride the `code` channel in SCREAMING form — every
      * `AlexaSignatureMiddleware` reject() payload carried `'code' => 'ALEXA_*'`.
-     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:835-861)
-     * maps each legacy literal through `REJECTION_CODE_MAP` (:208-222), putting
+     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:1022-1048)
+     * maps each legacy literal through `REJECTION_CODE_MAP` (:247-261), putting
      * the dotted form on `code` and parking the `ALEXA_*` literal byte-identical
      * in the `error` TEXT (dual placement; clients may match either). An
      * unmapped literal now fails fast with a `LogicException` inside reject() —
@@ -488,96 +488,96 @@ declare const CODES: {
         /** hub AlexaSkillController.php:215 */
         readonly MALFORMED_ENVELOPE: "alexa.malformed_envelope";
         /**
-         * hub AlexaSignatureMiddleware.php:303 — fail-closed catch around
+         * hub AlexaSignatureMiddleware.php:357 — fail-closed catch around
          * verification itself. W3 dual placement: dotted on `code`, legacy
-         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :209).
+         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :248).
          */
         readonly VERIFICATION_ERROR: "alexa.verification_error";
         /**
-         * hub AlexaSignatureMiddleware.php:316 — no cert-chain-Url header.
-         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :210).
+         * hub AlexaSignatureMiddleware.php:373 — no cert-chain-Url header.
+         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :249).
          */
         readonly MISSING_CERT_CHAIN_URL: "alexa.missing_cert_chain_url";
         /**
-         * hub AlexaSignatureMiddleware.php:321 — no Signature header.
-         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :211).
+         * hub AlexaSignatureMiddleware.php:378 — no Signature header.
+         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :250).
          */
         readonly MISSING_SIGNATURE_HEADER: "alexa.missing_signature_header";
         /**
-         * hub AlexaSignatureMiddleware.php:326 — empty request body.
-         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :212).
+         * hub AlexaSignatureMiddleware.php:383 — empty request body.
+         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :251).
          */
         readonly EMPTY_BODY: "alexa.empty_body";
         /**
-         * hub AlexaSignatureMiddleware.php:332 — cert URL outside the Amazon
-         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :213).
+         * hub AlexaSignatureMiddleware.php:386 — cert URL outside the Amazon
+         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :252).
          */
         readonly CERT_URL_REJECTED: "alexa.cert_url_rejected";
         /**
-         * hub AlexaSignatureMiddleware.php:495 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — Amazon cert fetch
-         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :214).
+         * hub AlexaSignatureMiddleware.php:574 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — Amazon cert fetch
+         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :253).
          */
         readonly CERT_FETCH_FAILED: "alexa.cert_fetch_failed";
         /**
-         * hub AlexaSignatureMiddleware.php:349 + `errorCode()`-forwarded arms
-         * :538,544,551,578,584 (via :338) — `ALEXA_CERT_CHAIN_MALFORMED`
-         * parked in TEXT (map row :215), plus the hub ChainVerification.php:97
+         * hub AlexaSignatureMiddleware.php:416 + `errorCode()`-forwarded arms
+         * :722,728,735,762,768 (via :405) — `ALEXA_CERT_CHAIN_MALFORMED`
+         * parked in TEXT (map row :254), plus the hub ChainVerification.php:97
          * fallback.
          */
         readonly CERT_CHAIN_MALFORMED: "alexa.cert_chain_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:344,353 — signature check failed.
-         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :216).
+         * hub AlexaSignatureMiddleware.php:411,420 — signature check failed.
+         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :255).
          */
         readonly SIGNATURE_INVALID: "alexa.signature_invalid";
         /**
-         * hub AlexaSignatureMiddleware.php:535 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — cert validity
-         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :217).
+         * hub AlexaSignatureMiddleware.php:722 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — cert validity
+         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :256).
          */
         readonly CERT_EXPIRED: "alexa.cert_expired";
         /**
-         * hub AlexaSignatureMiddleware.php:542 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — cert SAN is not an
+         * hub AlexaSignatureMiddleware.php:748 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — cert SAN is not an
          * Alexa domain. `ALEXA_CERT_SAN_MISMATCH` parked in TEXT
-         * (map row :218).
+         * (map row :257).
          */
         readonly CERT_SAN_MISMATCH: "alexa.cert_san_mismatch";
         /**
-         * hub AlexaSignatureMiddleware.php:549 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — chain does not anchor
+         * hub AlexaSignatureMiddleware.php:736 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — chain does not anchor
          * on the Amazon root. `ALEXA_CERT_CHAIN_UNTRUSTED` parked
-         * in TEXT (map row :219).
+         * in TEXT (map row :258).
          */
         readonly CERT_CHAIN_UNTRUSTED: "alexa.cert_chain_untrusted";
         /**
-         * hub AlexaSignatureMiddleware.php:711,704,710 (`rejectTimestamp`) —
+         * hub AlexaSignatureMiddleware.php:895,910,916 (`rejectTimestamp`) —
          * Timestamp header unparseable. `ALEXA_TIMESTAMP_MALFORMED` parked in
-         * TEXT (map row :220).
+         * TEXT (map row :259).
          */
         readonly TIMESTAMP_MALFORMED: "alexa.timestamp_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:716,721 (`rejectTimestamp`) — no
+         * hub AlexaSignatureMiddleware.php:903,908 (`rejectTimestamp`) — no
          * Timestamp header. `ALEXA_TIMESTAMP_MISSING` parked in TEXT (map row
-         * :221).
+         * :260).
          */
         readonly TIMESTAMP_MISSING: "alexa.timestamp_missing";
         /**
-         * hub AlexaSignatureMiddleware.php:738 (`rejectTimestamp`) — timestamp
+         * hub AlexaSignatureMiddleware.php:922 (`rejectTimestamp`) — timestamp
          * older than the skew window. `ALEXA_TIMESTAMP_STALE` parked in TEXT
-         * (map row :222).
+         * (map row :261).
          */
         readonly TIMESTAMP_STALE: "alexa.timestamp_stale";
     };
     /** Hub subdomain/TLS provisioning. */
     readonly tls: {
-        /** hub SubdomainController.php:186 */
+        /** retired with the unrouted refresh-cert surface (see the SubdomainController class docblock); stays registered for older-server traffic */
         readonly ACME_NOT_IMPLEMENTED: "tls.acme_not_implemented";
     };
     /** Server CSRF origin gate. */
     readonly csrf: {
-        /** srv Workerman/HttpHandler.php:236 */
+        /** srv Workerman/HttpHandler.php:292 */
         readonly INVALID_ORIGIN: "csrf.invalid_origin";
     };
     /** The actor resolved from the token itself (hub /me). */
@@ -590,44 +590,44 @@ declare const CODES: {
     };
     /** Server plugin admin/catalog surface. */
     readonly plugin: {
-        /** srv PluginAdminController.php:139 */
+        /** srv PluginAdminController.php:154 */
         readonly NAME_REQUIRED: "plugin.name.required";
-        /** srv PluginAdminController.php:145 */
+        /** srv PluginAdminController.php:157 */
         readonly NOT_FOUND: "plugin.not_found";
-        /** srv PluginAdminController.php:282 */
+        /** srv PluginAdminController.php:313 */
         readonly URL_REQUIRED: "plugin.url.required";
-        /** srv PluginAdminController.php:293 */
+        /** srv PluginAdminController.php:321 */
         readonly URL_INVALID_SCHEME: "plugin.url.invalid_scheme";
-        /** srv PluginAdminController.php:309 */
+        /** srv PluginAdminController.php:337 */
         readonly URL_BLOCKED: "plugin.url.blocked";
-        /** srv PluginAdminController.php:345 */
+        /** retired from in-request emit — installs run as queued 202 jobs now; stays registered for older servers */
         readonly INSTALL_FAILED: "plugin.install.failed";
-        /** srv PluginAdminController.php:395 */
+        /** srv PluginAdminController.php:450 */
         readonly ENABLE_FAILED: "plugin.enable.failed";
-        /** srv PluginAdminController.php:197,518 */
+        /** srv PluginAdminController.php:209,209 */
         readonly SETTINGS_INVALID: "plugin.settings.invalid";
-        /** srv PluginAdminController.php:238 */
+        /** srv PluginAdminController.php:250 */
         readonly SETTINGS_VALIDATION_FAILED: "plugin.settings.validation_failed";
-        /** srv PluginAdminController.php:534 */
+        /** srv PluginAdminController.php:586 */
         readonly TEST_NOT_SUPPORTED: "plugin.test_not_supported";
-        /** srv PluginCatalogController.php:149 */
+        /** retired from in-request emit — updates run as queued 202 jobs now; stays registered for older servers */
         readonly UPDATE_FAILED: "plugin.update.failed";
-        /** srv PluginCatalogController.php:151 */
+        /** retired from in-request emit — no-source failures now land on the job record; stays registered for older servers */
         readonly UPDATE_NO_SOURCE: "plugin.update.no_source";
-        /** srv PluginCatalogController.php:279 */
+        /** srv PluginCatalogController.php:303 */
         readonly CATALOG_URL_REQUIRED: "plugin.catalog.url.required";
-        /** srv PluginCatalogController.php:289 */
+        /** srv PluginCatalogController.php:313 */
         readonly CATALOG_URL_DUPLICATE: "plugin.catalog.url.duplicate";
         /** srv PluginCatalogController.php:291 */
         readonly CATALOG_URL_INVALID: "plugin.catalog.url.invalid";
-        /** srv PluginCatalogController.php:202 */
+        /** srv PluginCatalogController.php:226 */
         readonly AUTO_UPDATE_INVALID: "plugin.auto_update.invalid";
-        /** srv PluginCatalogController.php:248 */
+        /** srv PluginCatalogController.php:272 */
         readonly CATALOG_CHANNEL_INVALID: "plugin.catalog.channel.invalid";
     };
     /** Server library CRUD. */
     readonly library: {
-        /** srv LibraryController.php:1138 */
+        /** srv LibraryController.php:1153 */
         readonly DELETE_ALL_CONFIRM_REQUIRED: "library.delete_all.confirm_required";
     };
     /** Server TMDB metadata lookups. */
@@ -673,8 +673,8 @@ declare const CODES: {
         /** srv ProfilesController.php:407 */
         readonly PIN_MISMATCH: "profile.pin_mismatch";
         /**
-         * srv StreamLimitMiddleware.php:93-96,100-103 (403) ·
-         * srv PreRouterFastPaths.php:971-973 (403) — the request carries a profile
+         * srv StreamLimitMiddleware.php:104-107,100-103 (403) ·
+         * srv PreRouterFastPaths.php:1025-1027 (403) — the request carries a profile
          * that doesn't exist. Server W2 promoted it: `'code' =>
          * 'profile.not_found'` rides the `code` channel alongside the parked
          * `'error' => 'StreamLimitExceeded'` and the machine `'denial_type' =>
@@ -707,17 +707,17 @@ declare const CODES: {
      * emits.
      */
     readonly quickconnect: {
-        /** srv QuickConnectController.php:245 */
+        /** srv QuickConnectController.php:247 */
         readonly UNAUTHORIZED: "unauthorized";
-        /** srv QuickConnectController.php:284 */
+        /** srv QuickConnectController.php:286 */
         readonly INVALID_SECRET: "invalid_secret";
         /** srv QuickConnectController.php:291 */
         readonly PAIRING_NOT_PENDING: "pairing_not_pending";
-        /** srv QuickConnectController.php:418 — consent gate on telemetry heartbeat */
+        /** srv QuickConnectController.php:430 — consent gate on telemetry heartbeat */
         readonly CONSENT_REQUIRED: "consent_required";
-        /** srv QuickConnectController.php:536 */
+        /** srv QuickConnectController.php:548 */
         readonly PAIRING_NOT_FOUND: "pairing_not_found";
-        /** srv QuickConnectController.php:584 */
+        /** srv QuickConnectController.php:596 */
         readonly STORAGE_UNAVAILABLE: "storage_unavailable";
     };
     /**
@@ -728,25 +728,25 @@ declare const CODES: {
      * two unmatched-route fallbacks onto it.
      */
     readonly common: {
-        /** srv Response.php:263 · hub Response.php:271 — the central 429 builder; both Application seams delegate */
+        /** srv Response.php:315 · hub Response.php:271 — the central 429 builder; both Application seams delegate */
         readonly RATE_LIMITED: "rate_limited";
-        /** srv AuthController.php:405,447 (LDAP) */
+        /** srv AuthController.php:423,465 (LDAP) */
         readonly PROVIDER_UNAVAILABLE: "provider_unavailable";
-        /** srv QuickConnectController.php:261,322 · hub InviteLinkController.php:194 */
+        /** srv QuickConnectController.php:261,322 · hub InviteLinkController.php:200 */
         readonly INVALID_REQUEST: "invalid_request";
         /**
          * hub FederationController.php:188 · InviteLinkController.php:133 ·
-         * LibraryShareController.php:54,212
+         * LibraryShareController.php:54,54
          */
         readonly INVALID_BODY: "invalid_body";
-        /** srv QuickConnectController.php:396-422 · hub AdminUpdatesController.php:109 */
+        /** srv QuickConnectController.php:408-434 · hub AdminUpdatesController.php:109 */
         readonly INVALID_PAYLOAD: "invalid_payload";
-        /** hub InviteLinkController.php:253 (+2) · LibraryShareController.php:189 (+2) */
+        /** hub InviteLinkController.php:202 (+2) · LibraryShareController.php:144 (+2) */
         readonly UNKNOWN_ERROR: "unknown_error";
         /** hub AdminUserController.php:479 */
         readonly VALIDATION_FAILED: "validation_failed";
         /**
-         * hub RequestController.php:426 · UserQuotaController.php:337 ·
+         * hub RequestController.php:482 · UserQuotaController.php:337 ·
          * AdminUpdatesController.php:165
          */
         readonly ADMIN_REQUIRED: "admin_required";
@@ -756,7 +756,7 @@ declare const CODES: {
         readonly INVALID_URL: "invalid_url";
         /** hub FederationController.php:209 */
         readonly INVALID_ROLE: "invalid_role";
-        /** hub FederationController.php:799 (also LibraryShareController.php:238) */
+        /** hub FederationController.php:799 (also LibraryShareController.php:243) */
         readonly INVALID_PERMISSION: "invalid_permission";
         /** hub FederationController.php:436 */
         readonly MISSING_URL: "missing_url";
@@ -772,7 +772,7 @@ declare const CODES: {
          */
         readonly MISSING_SERVER_ID: "missing_server_id";
         /**
-         * hub InviteLinkController.php:191 · LibraryController.php:56 ·
+         * hub InviteLinkController.php:195 · LibraryController.php:56 ·
          * LibraryShareController.php:126
          */
         readonly NOT_SERVER_OWNER: "not_server_owner";
@@ -780,7 +780,7 @@ declare const CODES: {
          * LIVE on the wire. Minted RESERVED at v0.5.5 on the hub's request
          * (R-HUB-W2-C1) as the shared generic-404 rail; the hub flipped both
          * producers onto this word in `e5aa57e2`. The emit sites:
-         * hub AuthController.php:103 · Router.php:518.
+         * hub AuthController.php:114 · Router.php:753.
          * AuthController's arm is the `default =>` of the `/auth/{action}`
          * dispatcher; Router's is `notFound()`, the unmatched-route fallback.
          * Both now speak the unified member-facing envelope the mint's ruling
@@ -845,51 +845,51 @@ declare const CODES: {
     };
     /** Hub library-share CRUD (bare snake on `code`). */
     readonly share: {
-        /** hub FederationController.php:882 · LibraryShareController.php:184,232 */
+        /** hub FederationController.php:882 · LibraryShareController.php:194,194 */
         readonly NOT_FOUND: "share_not_found";
-        /** hub FederationController.php:877 · LibraryShareController.php:175,207 */
+        /** hub FederationController.php:877 · LibraryShareController.php:181,214 */
         readonly MISSING_SHARE_ID: "missing_share_id";
         /** hub LibraryShareController.php:71 */
         readonly MISSING_COLLABORATOR_EMAIL: "missing_collaborator_email";
-        /** hub LibraryShareController.php:131 */
+        /** hub LibraryShareController.php:137 */
         readonly EXISTS: "share_exists";
-        /** hub LibraryShareController.php:187,235 */
+        /** hub LibraryShareController.php:192 — the 403 de-orbited into the byte-identical 404 law; stays registered */
         readonly NOT_OWNER: "not_share_owner";
-        /** hub LibraryShareController.php:220 */
+        /** hub LibraryShareController.php:227 */
         readonly MISSING_PERMISSION: "missing_permission";
     };
     /** Hub invite-link lifecycle (bare snake on `code`). */
     readonly invite: {
-        /** hub InviteLinkController.php:233 */
+        /** hub InviteLinkController.php:239 */
         readonly MISSING_LINK_ID: "missing_link_id";
-        /** hub InviteLinkController.php:246,304 */
+        /** hub InviteLinkController.php:256,256 */
         readonly LINK_NOT_FOUND: "invite_link_not_found";
         /** hub InviteLinkController.php:251 */
         readonly NOT_LINK_OWNER: "not_link_owner";
-        /** hub InviteLinkController.php:272 */
+        /** hub InviteLinkController.php:279 */
         readonly MISSING_TOKEN: "missing_token";
-        /** hub InviteLinkController.php:299 */
+        /** hub InviteLinkController.php:306 */
         readonly INVALID: "invalid_invite";
-        /** hub InviteLinkController.php:309 — 410 */
+        /** hub InviteLinkController.php:316 — 410 */
         readonly EXPIRED_OR_EXHAUSTED: "invite_expired_or_exhausted";
     };
     /** Hub media-request workflow (bare snake on `code`). */
     readonly request: {
-        /** hub RequestController.php:90 */
+        /** hub RequestController.php:118 */
         readonly INVALID_TYPE: "invalid_type";
-        /** hub RequestController.php:99 */
+        /** hub RequestController.php:127 */
         readonly INVALID_TMDB_ID: "invalid_tmdb_id";
-        /** hub RequestController.php:107 */
+        /** hub RequestController.php:132 */
         readonly MISSING_TITLE: "missing_title";
-        /** hub RequestController.php:205 (+3) */
+        /** hub RequestController.php:261 (+3) */
         readonly MISSING_REQUEST_ID: "missing_request_id";
-        /** hub RequestController.php:210 (+3) */
+        /** hub RequestController.php:266 (+3) */
         readonly NOT_FOUND: "request_not_found";
-        /** hub RequestController.php:213,241 */
+        /** hub RequestController.php:245 — the 403 de-orbited into the byte-identical 404; stays registered */
         readonly NOT_OWNER: "not_request_owner";
-        /** hub RequestController.php:318,325 */
+        /** hub RequestController.php:374,374 */
         readonly APPROVE_FAILED: "approve_failed";
-        /** hub RequestController.php:386,393 */
+        /** hub RequestController.php:442,442 */
         readonly DENY_FAILED: "deny_failed";
     };
     /** Hub admin user/quota management (bare snake on `code`). */
@@ -901,9 +901,9 @@ declare const CODES: {
         readonly USER_NOT_FOUND: "user_not_found";
         /** hub AdminUserController.php:287 */
         readonly CANNOT_DELETE_SELF: "cannot_delete_self";
-        /** hub AdminUserController.php:290,322 */
+        /** hub AdminUserController.php:298,334 */
         readonly LAST_ADMIN: "last_admin";
-        /** hub AdminUserController.php:319 */
+        /** hub AdminUserController.php:324 */
         readonly CANNOT_DEMOTE_SELF: "cannot_demote_self";
         /** hub UserQuotaController.php:345 */
         readonly INVALID_QUOTA: "invalid_quota";
@@ -918,7 +918,7 @@ declare const CODES: {
      */
     readonly updates: {
         /**
-         * srv AdminUpdatesController.php:214 — 503 when `checkNow()` throws
+         * srv AdminUpdatesController.php:232 — 503 when `checkNow()` throws
          * synchronously on POST /admin/updates/check
          */
         readonly CHECK_DISPATCH_FAILED: "update_check_dispatch_failed";
@@ -943,25 +943,25 @@ declare const CODES: {
          */
         readonly LAST_SIGN_IN_METHOD: "identity.last_sign_in_method";
         /**
-         * srv AccountLinkController.php:574 · OidcCallbackController.php:769 ·
-         * GithubCallbackController.php:765 (409) — provider account already bound
+         * srv AccountLinkController.php:563 · OidcCallbackController.php:899 ·
+         * GithubCallbackController.php:882 (409) — provider account already bound
          * to another identity. Today text `identity_already_linked`.
          */
         readonly ALREADY_LINKED: "identity.already_linked";
         /**
-         * srv OidcCallbackController.php:658 · GithubCallbackController.php:671
+         * srv OidcCallbackController.php:789 · GithubCallbackController.php:789
          * (400) — provider returned no usable identity. Today text
          * `invalid_identity`.
          */
         readonly INVALID: "identity.invalid";
         /**
-         * srv OidcCallbackController.php:649 · GithubCallbackController.php:663
+         * srv OidcCallbackController.php:780 · GithubCallbackController.php:781
          * (503) — identity repository absent, linking disabled. Today text
          * `link_unavailable`.
          */
         readonly LINK_UNAVAILABLE: "identity.link_unavailable";
         /**
-         * srv OidcCallbackController.php:641 · GithubCallbackController.php:655
+         * srv OidcCallbackController.php:772 · GithubCallbackController.php:773
          * (400) — link flow state lost its initiating user. Today text
          * `invalid_link_state`.
          */
@@ -978,9 +978,9 @@ declare const CODES: {
      */
     readonly provider: {
         /**
-         * srv AuthProviderController.php:154 (409, text `not_configured`) ·
-         * OidcCallbackController.php:295,502 · GithubCallbackController.php:265,
-         * 437 (text `provider_not_configured`) · hub
+         * srv AuthProviderController.php:181 (409, text `not_configured`) ·
+         * OidcCallbackController.php:315,522 · GithubCallbackController.php:312,
+         * 484 (text `provider_not_configured`) · hub
          * FederationController.php:140 (signature of `guardFederationDisabled`),
          * :146 (its 409 emit line) — the eleven FederationController mutators
          * all funnel through this one helper, which is why the helper is cited
@@ -989,17 +989,17 @@ declare const CODES: {
          */
         readonly NOT_CONFIGURED: "provider.not_configured";
         /**
-         * srv AuthProviderController.php:264 (404) — toggle for an unlisted
+         * srv AuthProviderController.php:301 (404) — toggle for an unlisted
          * provider. Today text `unknown_provider`.
          */
         readonly UNKNOWN: "provider.unknown";
         /**
-         * srv AuthProviderController.php:284 (404) — provider row missing. Today
+         * srv AuthProviderController.php:333 (404) — provider row missing. Today
          * text `provider_not_found`.
          */
         readonly NOT_FOUND: "provider.not_found";
         /**
-         * srv OidcCallbackController.php:302 — registered provider isn't OIDC.
+         * srv OidcCallbackController.php:322 — registered provider isn't OIDC.
          * Today text `invalid_provider_type`.
          */
         readonly INVALID_TYPE: "provider.invalid_type";
@@ -1024,36 +1024,36 @@ declare const CODES: {
      */
     readonly oauth: {
         /**
-         * srv OidcCallbackController.php:394 · GithubCallbackController.php:341 —
+         * srv OidcCallbackController.php:414 · GithubCallbackController.php:388 —
          * text `missing_code`.
          */
         readonly MISSING_CODE: "oauth.missing_code";
         /**
-         * srv OidcCallbackController.php:401 · GithubCallbackController.php:348 —
+         * srv OidcCallbackController.php:421 · GithubCallbackController.php:395 —
          * text `missing_state`.
          */
         readonly MISSING_STATE: "oauth.missing_state";
         /**
-         * srv OidcCallbackController.php:409,432,436,476 ·
-         * GithubCallbackController.php:356,377,378,397 — state cookie missing/
+         * srv OidcCallbackController.php:431,454,471,498 ·
+         * GithubCallbackController.php:405,426,442,461 — state cookie missing/
          * mismatched/expired (463: state not bound to this browser, 403). Text
          * `invalid_state`.
          */
         readonly INVALID_STATE: "oauth.invalid_state";
         /**
-         * srv OidcCallbackController.php:267 · GithubCallbackController.php:241 —
+         * srv OidcCallbackController.php:287 · GithubCallbackController.php:288 —
          * text `missing_redirect_uri`.
          */
         readonly MISSING_REDIRECT_URI: "oauth.missing_redirect_uri";
         /**
-         * srv OidcCallbackController.php:280,425 ·
-         * GithubCallbackController.php:251,370 · OidcAdminController.php:283 ·
+         * srv OidcCallbackController.php:300,300 ·
+         * GithubCallbackController.php:298,298 · OidcAdminController.php:283 ·
          * GithubAdminController.php:181 — redirect URI not on the allowlist.
          * Text `invalid_redirect_uri`.
          */
         readonly INVALID_REDIRECT_URI: "oauth.invalid_redirect_uri";
         /**
-         * srv OidcCallbackController.php:841 · GithubCallbackController.php:833 —
+         * srv OidcCallbackController.php:971 · GithubCallbackController.php:950 —
          * server has no configured callback URL. Text
          * `callback_url_not_configured`.
          */
@@ -1070,31 +1070,31 @@ declare const CODES: {
      * `error` text until then.
      */
     readonly ldap: {
-        /** srv LdapAdminController.php:145,355 — form word `missing_host`. */
+        /** srv LdapAdminController.php:145,145 — form word `missing_host`. */
         readonly MISSING_HOST: "ldap.missing_host";
-        /** srv LdapAdminController.php:152,362 — form word `missing_base_dn`. */
+        /** srv LdapAdminController.php:152,152 — form word `missing_base_dn`. */
         readonly MISSING_BASE_DN: "ldap.missing_base_dn";
         /** srv LdapAdminController.php:159 — form word `invalid_port`. */
         readonly INVALID_PORT: "ldap.invalid_port";
         /**
          * srv LdapAdminController.php:387 (catch arm) — today text
-         * `connection_failed`, also returned at srv LdapConnection.php:259
+         * `connection_failed`, also returned at srv LdapConnection.php:347
          * (surfaced via the srv LdapAdminController.php:380-382 `testConnection`
          * passthrough).
          */
         readonly CONNECTION_FAILED: "ldap.connection_failed";
         /**
-         * srv LdapConnection.php:268 (`testConnection` array, surfaced via the srv
+         * srv LdapConnection.php:356 (`testConnection` array, surfaced via the srv
          * LdapAdminController.php:380-382 passthrough) — `bind_failed`.
          */
         readonly BIND_FAILED: "ldap.bind_failed";
         /**
-         * srv LdapConnection.php:281 (`testConnection` array, via srv
+         * srv LdapConnection.php:369 (`testConnection` array, via srv
          * LdapAdminController.php:380-382) — `ldap_error`.
          */
         readonly ERROR: "ldap.error";
         /**
-         * srv LdapConnection.php:287 (`testConnection` array, via srv
+         * srv LdapConnection.php:375 (`testConnection` array, via srv
          * LdapAdminController.php:380-382) — `runtime_error`.
          */
         readonly RUNTIME_ERROR: "ldap.runtime_error";
@@ -1108,16 +1108,16 @@ declare const CODES: {
      * specializations returned by the `createGroup`/`joinGroup` handlers reach
      * the client because the WS carriers forward any inner code on
      * `error_code`: `sendError($connection, $result['error_code'] ??
-     * 'syncplay.create_failed', ...)` at srv SyncPlayManager.php:1945 and the
-     * join twin at srv SyncPlayManager.php:2004. The four inner-path codes:
-     * `syncplay.group_limit_reached` at srv SyncPlayManager.php:733,
+     * 'syncplay.create_failed', ...)` at srv SyncPlayManager.php:2087 and the
+     * join twin at srv SyncPlayManager.php:2157. The four inner-path codes:
+     * `syncplay.group_limit_reached` at srv SyncPlayManager.php:764,
      * `syncplay.group_not_found` at srv SyncPlayManager.php:837,
-     * `syncplay.invalid_password` at srv SyncPlayManager.php:895,
-     * `syncplay.group_full` at srv SyncPlayManager.php:901.
+     * `syncplay.invalid_password` at srv SyncPlayManager.php:926,
+     * `syncplay.group_full` at srv SyncPlayManager.php:932.
      * The `_failed` trio proper — `syncplay.create_failed` (srv
-     * SyncPlayManager.php:1945), `syncplay.join_failed` (srv
-     * SyncPlayManager.php:2004) and `syncplay.leave_failed`, emitted directly
-     * by the leave carrier at srv SyncPlayManager.php:2053 (its inner failure
+     * SyncPlayManager.php:2087), `syncplay.join_failed` (srv
+     * SyncPlayManager.php:2157) and `syncplay.leave_failed`, emitted directly
+     * by the leave carrier at srv SyncPlayManager.php:2211 (its inner failure
      * paths carry no `error_code`) — was RESERVED until server #798 replaced
      * the three SCREAMING fallback literals with these dotted twins; the
      * message prose stayed byte-identical and the `error_code` channel and
@@ -1127,60 +1127,60 @@ declare const CODES: {
      * roku #90). See `SYNCPLAY_ERROR_CODE_TWINS` for the migration table. The
      * eighth registry row — `syncplay.queue_limit_exceeded` — is LIVE since
      * server 7baa398a: the playback-queue cap at srv
-     * SyncPlayManager.php:1347 emits it directly (fail-loud on
+     * SyncPlayManager.php:1396 emits it directly (fail-loud on
      * `GroupState::MAX_QUEUE_SIZE` overflow, current queue left untouched),
-     * while the group-count cap keeps `syncplay.group_limit_reached` at :733
+     * while the group-count cap keeps `syncplay.group_limit_reached` at :764
      * — the documented split.
      */
     readonly syncplay: {
         /**
          * LIVE on the wire since srv #798 (9b2394ee): create-carrier fallback at
-         * srv SyncPlayManager.php:1945 — dotted twin of legacy `CREATE_FAILED`
+         * srv SyncPlayManager.php:2087 — dotted twin of legacy `CREATE_FAILED`
          */
         readonly CREATE_FAILED: "syncplay.create_failed";
         /**
          * LIVE on the wire since srv #798 (9b2394ee): join-carrier fallback at srv
-         * SyncPlayManager.php:2004 — dotted twin of legacy `JOIN_FAILED`
+         * SyncPlayManager.php:2157 — dotted twin of legacy `JOIN_FAILED`
          */
         readonly JOIN_FAILED: "syncplay.join_failed";
         /**
          * LIVE on the wire since srv #798 (9b2394ee): leave-carrier direct emit at
-         * srv SyncPlayManager.php:2053 — dotted twin of legacy `LEAVE_FAILED`
+         * srv SyncPlayManager.php:2211 — dotted twin of legacy `LEAVE_FAILED`
          */
         readonly LEAVE_FAILED: "syncplay.leave_failed";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:733): inner createGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:764): inner createGroup code,
          * forwarded through the `syncplay.create_failed` fallback wrap at srv
-         * SyncPlayManager.php:1945; the playback-queue cap split away to
-         * `syncplay.queue_limit_exceeded` at srv SyncPlayManager.php:1347 (server
+         * SyncPlayManager.php:2087; the playback-queue cap split away to
+         * `syncplay.queue_limit_exceeded` at srv SyncPlayManager.php:1396 (server
          * 7baa398a) — this row now covers the group-count cap only
          */
         readonly GROUP_LIMIT_REACHED: "syncplay.group_limit_reached";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:837): inner joinGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:868): inner joinGroup code,
          * forwarded through the `syncplay.join_failed` fallback wrap at srv
-         * SyncPlayManager.php:2004
+         * SyncPlayManager.php:2157
          */
         readonly GROUP_NOT_FOUND: "syncplay.group_not_found";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:895): inner joinGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:926): inner joinGroup code,
          * forwarded through the `syncplay.join_failed` fallback wrap at srv
-         * SyncPlayManager.php:2004
+         * SyncPlayManager.php:2157
          */
         readonly INVALID_PASSWORD: "syncplay.invalid_password";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:901): inner joinGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:932): inner joinGroup code,
          * forwarded through the `syncplay.join_failed` fallback wrap at srv
-         * SyncPlayManager.php:2004
+         * SyncPlayManager.php:2157
          */
         readonly GROUP_FULL: "syncplay.group_full";
         /**
-         * srv SyncPlayManager.php:1347 — LIVE on the wire since server 7baa398a
+         * srv SyncPlayManager.php:1396 — LIVE on the wire since server 7baa398a
          * (deferred-mint flip landed right after the v0.5.3 pin): the
          * playback-queue cap (`GroupState::MAX_QUEUE_SIZE` overflow in
          * `handlePlaybackQueue`) emits this dedicated code fail-loud, leaving
          * the current queue untouched. The group-count cap keeps
-         * `syncplay.group_limit_reached` at :733 — this row splits the two
+         * `syncplay.group_limit_reached` at :764 — this row splits the two
          * conditions. Not a SCREAMING-legacy twin, so `SYNCPLAY_ERROR_CODE_TWINS`
          * deliberately omits it.
          */
@@ -1197,45 +1197,45 @@ declare const CODES: {
      * Renaming or removing breaks live clients.
      */
     readonly legacy: {
-        /** srv SyncPlayManager.php:647 */
+        /** srv SyncPlayManager.php:678 */
         readonly UNKNOWN_MESSAGE: "UNKNOWN_MESSAGE";
-        /** srv SyncPlayManager.php:658 */
+        /** srv SyncPlayManager.php:689 */
         readonly HANDLER_ERROR: "HANDLER_ERROR";
-        /** srv SyncPlayManager.php:1131 · srv MessageHandler.php:177 */
+        /** srv SyncPlayManager.php:1169 · srv MessageHandler.php:177 */
         readonly NOT_AUTHENTICATED: "NOT_AUTHENTICATED";
-        /** srv SyncPlayManager.php:1139 */
+        /** srv SyncPlayManager.php:1176 */
         readonly NOT_IN_GROUP: "NOT_IN_GROUP";
-        /** srv SyncPlayManager.php:1144 */
+        /** srv SyncPlayManager.php:1181 */
         readonly NOT_HOST: "NOT_HOST";
-        /** srv SyncPlayManager.php:1528 */
+        /** srv SyncPlayManager.php:1656 */
         readonly INVALID_NEW_HOST: "INVALID_NEW_HOST";
-        /** srv SyncPlayManager.php:1533 */
+        /** srv SyncPlayManager.php:1661 */
         readonly MEMBER_NOT_FOUND: "MEMBER_NOT_FOUND";
-        /** srv SyncPlayManager.php:1538 */
+        /** srv SyncPlayManager.php:1666 */
         readonly SAME_HOST: "SAME_HOST";
         /**
          * Retired from current server emit at srv #798 (9b2394ee) — the
          * create-carrier fallback flipped to the dotted twin at srv
-         * SyncPlayManager.php:1945; still resolved client-side for old-server
+         * SyncPlayManager.php:2087; still resolved client-side for old-server
          * compatibility
          */
         readonly CREATE_FAILED: "CREATE_FAILED";
         /**
          * Retired from current server emit at srv #798 (9b2394ee) — the
          * join-carrier fallback flipped to the dotted twin `syncplay.join_failed`
-         * at srv SyncPlayManager.php:2004; still resolved client-side for
+         * at srv SyncPlayManager.php:2157; still resolved client-side for
          * old-server compatibility
          */
         readonly JOIN_FAILED: "JOIN_FAILED";
         /**
          * Retired from current server emit at srv #798 (9b2394ee) — the leave
          * carrier now emits the dotted twin directly at srv
-         * SyncPlayManager.php:2053; still resolved client-side for old-server
+         * SyncPlayManager.php:2211; still resolved client-side for old-server
          * compatibility
          */
         readonly LEAVE_FAILED: "LEAVE_FAILED";
         /**
-         * srv MessageHandler.php:214-217. Wave ruling (R-SP-W2-01, protocol-version
+         * srv MessageHandler.php:199-202. Wave ruling (R-SP-W2-01, protocol-version
          * half): this SCREAMING legacy row IS the registered version-refusal rail —
          * port 8097 emits it on a too-high/invalid inbound `protocol_version` and
          * drops the frame. No dotted `syncplay.*` twin is minted for the same
@@ -1270,9 +1270,9 @@ export declare const ERROR_CODE: {
         readonly REQUIRED: "auth.required";
         /** srv AdminMiddleware.php:101 (+9) · hub AdminMiddleware.php:57 */
         readonly NOT_ADMIN: "auth.not_admin";
-        /** hub AuthMiddleware.php:150, McpController.php:348 */
+        /** hub AuthMiddleware.php:150, McpController.php:357 */
         readonly INVALID_TOKEN: "auth.invalid_token";
-        /** hub AuthMiddleware.php:176 — token subject has no user row */
+        /** hub AuthMiddleware.php:200 — token subject has no user row */
         readonly USER_NOT_FOUND: "auth.user_not_found";
         /**
          * srv SignupDisabledException.php:28 → srv AuthController.php:223
@@ -1280,7 +1280,7 @@ export declare const ERROR_CODE: {
          */
         readonly SIGNUPS_DISABLED: "auth.signups_disabled";
         /**
-         * srv AccountInactiveException.php:31 → srv AuthController.php:301
+         * srv AccountInactiveException.php:31 → srv AuthController.php:310
          * (`errorCode` passthrough)
          */
         readonly ACCOUNT_PENDING: "auth.account_pending";
@@ -1303,13 +1303,13 @@ export declare const ERROR_CODE: {
          * expiry reaches the `expired()` helper (:81-83), which emits the dotted
          * forward form on the `code` channel with the
          * SCREAMING `ENROLLMENT_TOKEN_EXPIRED` parked in the `error` TEXT
-         * (W3 dual placement); hub ServerController.php:246-251 mapError arm does
-         * the same (throw sources: DeregisterHandler.php:51,
-         * RenewHandler.php:57, HeartbeatHandler.php:143,147).
+         * (W3 dual placement); hub ServerController.php:258-263 mapError arm does
+         * the same (throw sources: DeregisterHandler.php:99,
+         * RenewHandler.php:108, HeartbeatHandler.php:143,147).
          */
         readonly ENROLLMENT_EXPIRED: "auth.enrollment_expired";
         /**
-         * hub ServerController.php:76,152,187,222 — 403 refusals when the
+         * hub ServerController.php:76,81,81,81 — 403 refusals when the
          * enrollment token's serverId doesn't match the path serverId. Hub W3
          * promoted: dotted `auth.server_mismatch` rides `code`, the legacy
          * `AUTHORIZATION_FAILED` is parked in the `error` TEXT field (dual
@@ -1322,14 +1322,14 @@ export declare const ERROR_CODE: {
          */
         readonly SERVER_MISMATCH: "auth.server_mismatch";
         /**
-         * srv AccountLinkController.php:295 — 400 when the link-identity POST
+         * srv AccountLinkController.php:287 — 400 when the link-identity POST
          * carries no credentials; the TEXT today is `missing_credentials`. Rides
          * the `error` TEXT field only; the server emit-wave will promote it to the
          * `code` channel; clients match in `error` text until then.
          */
         readonly MISSING_CREDENTIALS: "auth.missing_credentials";
         /**
-         * srv AccountLinkController.php:332 — 401 when submitted credentials fail
+         * srv AccountLinkController.php:324 — 401 when submitted credentials fail
          * to verify; the TEXT today is `invalid_credentials`. Rides the `error`
          * TEXT field only; the server emit-wave will promote it to the `code` channel;
          * clients match in `error` text until then.
@@ -1347,14 +1347,14 @@ export declare const ERROR_CODE: {
      * the SCREAMING originals ride the `error` TEXT field (dual placement).
      */
     readonly hub: {
-        /** srv AccountLinkController.php:415, HubTokenController.php:110 */
+        /** srv AccountLinkController.php:404, HubTokenController.php:110 */
         readonly NOT_ENROLLED: "hub.not_enrolled";
-        /** srv AccountLinkController.php:423, HubTokenController.php:118 */
+        /** srv AccountLinkController.php:415, HubTokenController.php:118 */
         readonly TOKEN_REQUIRED: "hub.token_required";
-        /** srv AccountLinkController.php:429,437, HubTokenController.php:124 */
+        /** srv AccountLinkController.php:429,426, HubTokenController.php:124 */
         readonly JWT_INVALID: "hub.jwt_invalid";
         /**
-         * hub ServerClaimController.php:129,311 · hub ServerController.php:64,140 ·
+         * hub ServerClaimController.php:129,311 · hub ServerController.php:64,69 ·
          * hub HubProtocolMiddleware.php:41-42 — 400 when the `protocol` header is
          * absent or not `phlix-hub`. Hub W3 promoted: dotted rides `code`, the
          * SCREAMING `HUB_PROTOCOL_UNSUPPORTED` is parked in the `error` TEXT of
@@ -1381,19 +1381,19 @@ export declare const ERROR_CODE: {
     readonly claim: {
         /**
          * hub ServerClaimController.php:268 (404 arm 266-271) ← throws at
-         * hub ClaimRequestHandler.php:338,379 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:362,403 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_NOT_FOUND` parked in `error` text (dual).
          */
         readonly CODE_NOT_FOUND: "claim.code_not_found";
         /**
          * hub ServerClaimController.php:274 (410 arm 272-277) ← throw at
-         * hub ClaimRequestHandler.php:393 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:416 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_EXPIRED` parked in `error` text (dual).
          */
         readonly CODE_EXPIRED: "claim.code_expired";
         /**
          * hub ServerClaimController.php:280 (409 arm 278-283) ← throw at
-         * hub ClaimRequestHandler.php:402 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:425 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_ALREADY_CLAIMED` parked in `error` text (dual).
          */
         readonly CODE_ALREADY_CLAIMED: "claim.code_already_claimed";
@@ -1401,8 +1401,8 @@ export declare const ERROR_CODE: {
     /** Hub-side server lookup/tunnel failures (phlix-hub). */
     readonly server: {
         /**
-         * hub ServerProxyController.php:1019 (+4 controllers). REUSE TARGET —
-         * LANDED (hub #322): hub SubdomainController.php:128 — the
+         * hub ServerProxyController.php:1098 (+4 controllers). REUSE TARGET —
+         * LANDED (hub #322): hub SubdomainController.php:162 — the
          * subdomain-allocation 404 now carries `server.not_found` on the `code`
          * channel with the legacy SCREAMING `SERVER_NOT_FOUND` parked
          * byte-identical in the same payload's `error` TEXT (dual placement;
@@ -1410,21 +1410,21 @@ export declare const ERROR_CODE: {
          */
         readonly NOT_FOUND: "server.not_found";
         /**
-         * hub ServerManageController.php:67,102 · ServerDetailController.php:86 ·
-         * ClientRelayTokenController.php:97 — owner-known surfaces only; the proxy
-         * path's ownership leg answers the byte-identical 404 `server.not_found`
-         * law (M-HUB-27) at hub ServerProxyController.php:1034
+         * hub ServerManageController.php:58 — the owner-check 403 was de-orbited into the
+         * byte-identical 404 `server.not_found` law (S-hub-edge-22; the proxy-path leg of
+         * the same law answers 404 at hub ServerProxyController.php:1113); the detail
+         * and relay-token surfaces no longer carry any 403 frame here
          */
         readonly NOT_OWNED: "server.not_owned";
-        /** hub ServerProxyController.php:1063 — relay tunnel not connected */
+        /** hub ServerProxyController.php:1142 — relay tunnel not connected */
         readonly RELAY_UNAVAILABLE: "server.relay_unavailable";
-        /** hub ServerProxyController.php:1070, RelayProxyManager.php:582 */
+        /** hub ServerProxyController.php:1149, RelayProxyManager.php:817 */
         readonly OFFLINE: "server.offline";
-        /** hub RelayProxyManager.php:251 */
+        /** hub RelayProxyManager.php:333 */
         readonly NO_TUNNEL: "server.no_tunnel";
         /**
          * hub ServerClaimController.php:319 (400 arm 319-324) ← throws at
-         * hub ClaimRequestHandler.php:761,764,767,770,774 — the server's Ed25519
+         * hub ClaimRequestHandler.php:802,802,802,802,802 — the server's Ed25519
          * key failed validation during claim. Hub W3 promoted: dotted rides
          * `code`, the SCREAMING `SERVER_KEY_INVALID` is parked in the `error`
          * TEXT (dual placement; clients may match either).
@@ -1433,12 +1433,12 @@ export declare const ERROR_CODE: {
     };
     /** Hub reverse-proxy scope gates. */
     readonly proxy: {
-        /** hub ServerProxyController.php:1102,1115 */
+        /** hub ServerProxyController.php:1181,1181 */
         readonly SCOPE_DENIED: "proxy.scope_denied";
     };
     /** Hub bandwidth quota gate. */
     readonly quota: {
-        /** hub ServerProxyController.php:1440 */
+        /** hub ServerProxyController.php:1566 */
         readonly EXCEEDED: "quota.exceeded";
     };
     /**
@@ -1451,11 +1451,11 @@ export declare const ERROR_CODE: {
      * (dual placement; clients may match `code`, `error` text or `denial_type`).
      */
     readonly stream: {
-        /** hub ServerProxyController.php:1195 */
+        /** hub ServerProxyController.php:1274 */
         readonly LIMIT: "stream.limit";
         /**
-         * srv StreamLimitMiddleware.php:139-143 (429) ·
-         * PreRouterFastPaths.php:943-945 (429) — `'code' =>
+         * srv StreamLimitMiddleware.php:150-154 (429) ·
+         * PreRouterFastPaths.php:997-999 (429) — `'code' =>
          * 'stream.limit_exceeded'` alongside the parked `'error' =>
          * 'StreamLimitExceeded'` and `'denial_type' => 'stream_limit_exceeded'`
          * mirror (server W2 dual placement).
@@ -1480,16 +1480,16 @@ export declare const ERROR_CODE: {
     };
     /** Hub→server upstream gateway failures. */
     readonly gateway: {
-        /** hub ServerProxyController.php:1228, RelayProxyManager.php:724, RelayProxyBridge.php:315 */
+        /** hub ServerProxyController.php:1362, RelayProxyManager.php:966, RelayProxyBridge.php:421 */
         readonly TIMEOUT: "gateway.timeout";
     };
     /** Hub relay endpoint-shape refusals. */
     readonly relay: {
         /** hub ClientMountController.php:183,193 — HTTP hit on the client WS mount */
         readonly CLIENT_WS_ENDPOINT: "relay.client_ws_endpoint";
-        /** hub RelayController.php:137,164 — HTTP hit on the server WS endpoint */
+        /** hub RelayController.php:146,173 — HTTP hit on the server WS endpoint */
         readonly WS_HTTP_ENDPOINT: "relay.ws_http_endpoint";
-        /** hub RelayProxyManager.php:278 */
+        /** hub RelayProxyManager.php:395 */
         readonly ENCODE_ERROR: "relay.encode_error";
     };
     /** Hub MCP-surface tool-protocol failures (machine `code`, not JSON-RPC numbers). */
@@ -1500,16 +1500,16 @@ export declare const ERROR_CODE: {
         readonly SCOPE_DENIED: "mcp.scope_denied";
         /** hub McpToolContext.php:231 */
         readonly STREAMING_UNSUPPORTED: "mcp.streaming_unsupported";
-        /** hub McpController.php:238 */
+        /** hub McpController.php:247 */
         readonly SSE_NOT_ACCEPTABLE: "mcp.sse_not_acceptable";
-        /** hub McpController.php:301 */
+        /** hub McpController.php:310 */
         readonly UNSUPPORTED_PROTOCOL_VERSION: "mcp.unsupported_protocol_version";
     };
     /** Hub MCP personal-access-token CRUD. */
     readonly mcp_token: {
-        /** hub McpTokenController.php:139 */
+        /** hub McpTokenController.php:149 */
         readonly NO_VALID_SCOPES: "mcp_token.no_valid_scopes";
-        /** hub McpTokenController.php:183 */
+        /** hub McpTokenController.php:205 */
         readonly NOT_FOUND: "mcp_token.not_found";
     };
     /**
@@ -1517,8 +1517,8 @@ export declare const ERROR_CODE: {
      * updated post-hub-W3): the fourteen signature-verification entries below
      * used to ride the `code` channel in SCREAMING form — every
      * `AlexaSignatureMiddleware` reject() payload carried `'code' => 'ALEXA_*'`.
-     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:835-861)
-     * maps each legacy literal through `REJECTION_CODE_MAP` (:208-222), putting
+     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:1022-1048)
+     * maps each legacy literal through `REJECTION_CODE_MAP` (:247-261), putting
      * the dotted form on `code` and parking the `ALEXA_*` literal byte-identical
      * in the `error` TEXT (dual placement; clients may match either). An
      * unmapped literal now fails fast with a `LogicException` inside reject() —
@@ -1530,96 +1530,96 @@ export declare const ERROR_CODE: {
         /** hub AlexaSkillController.php:215 */
         readonly MALFORMED_ENVELOPE: "alexa.malformed_envelope";
         /**
-         * hub AlexaSignatureMiddleware.php:303 — fail-closed catch around
+         * hub AlexaSignatureMiddleware.php:357 — fail-closed catch around
          * verification itself. W3 dual placement: dotted on `code`, legacy
-         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :209).
+         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :248).
          */
         readonly VERIFICATION_ERROR: "alexa.verification_error";
         /**
-         * hub AlexaSignatureMiddleware.php:316 — no cert-chain-Url header.
-         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :210).
+         * hub AlexaSignatureMiddleware.php:373 — no cert-chain-Url header.
+         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :249).
          */
         readonly MISSING_CERT_CHAIN_URL: "alexa.missing_cert_chain_url";
         /**
-         * hub AlexaSignatureMiddleware.php:321 — no Signature header.
-         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :211).
+         * hub AlexaSignatureMiddleware.php:378 — no Signature header.
+         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :250).
          */
         readonly MISSING_SIGNATURE_HEADER: "alexa.missing_signature_header";
         /**
-         * hub AlexaSignatureMiddleware.php:326 — empty request body.
-         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :212).
+         * hub AlexaSignatureMiddleware.php:383 — empty request body.
+         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :251).
          */
         readonly EMPTY_BODY: "alexa.empty_body";
         /**
-         * hub AlexaSignatureMiddleware.php:332 — cert URL outside the Amazon
-         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :213).
+         * hub AlexaSignatureMiddleware.php:386 — cert URL outside the Amazon
+         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :252).
          */
         readonly CERT_URL_REJECTED: "alexa.cert_url_rejected";
         /**
-         * hub AlexaSignatureMiddleware.php:495 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — Amazon cert fetch
-         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :214).
+         * hub AlexaSignatureMiddleware.php:574 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — Amazon cert fetch
+         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :253).
          */
         readonly CERT_FETCH_FAILED: "alexa.cert_fetch_failed";
         /**
-         * hub AlexaSignatureMiddleware.php:349 + `errorCode()`-forwarded arms
-         * :538,544,551,578,584 (via :338) — `ALEXA_CERT_CHAIN_MALFORMED`
-         * parked in TEXT (map row :215), plus the hub ChainVerification.php:97
+         * hub AlexaSignatureMiddleware.php:416 + `errorCode()`-forwarded arms
+         * :722,728,735,762,768 (via :405) — `ALEXA_CERT_CHAIN_MALFORMED`
+         * parked in TEXT (map row :254), plus the hub ChainVerification.php:97
          * fallback.
          */
         readonly CERT_CHAIN_MALFORMED: "alexa.cert_chain_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:344,353 — signature check failed.
-         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :216).
+         * hub AlexaSignatureMiddleware.php:411,420 — signature check failed.
+         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :255).
          */
         readonly SIGNATURE_INVALID: "alexa.signature_invalid";
         /**
-         * hub AlexaSignatureMiddleware.php:535 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — cert validity
-         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :217).
+         * hub AlexaSignatureMiddleware.php:722 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — cert validity
+         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :256).
          */
         readonly CERT_EXPIRED: "alexa.cert_expired";
         /**
-         * hub AlexaSignatureMiddleware.php:542 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — cert SAN is not an
+         * hub AlexaSignatureMiddleware.php:748 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — cert SAN is not an
          * Alexa domain. `ALEXA_CERT_SAN_MISMATCH` parked in TEXT
-         * (map row :218).
+         * (map row :257).
          */
         readonly CERT_SAN_MISMATCH: "alexa.cert_san_mismatch";
         /**
-         * hub AlexaSignatureMiddleware.php:549 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :338) — chain does not anchor
+         * hub AlexaSignatureMiddleware.php:736 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :405) — chain does not anchor
          * on the Amazon root. `ALEXA_CERT_CHAIN_UNTRUSTED` parked
-         * in TEXT (map row :219).
+         * in TEXT (map row :258).
          */
         readonly CERT_CHAIN_UNTRUSTED: "alexa.cert_chain_untrusted";
         /**
-         * hub AlexaSignatureMiddleware.php:711,704,710 (`rejectTimestamp`) —
+         * hub AlexaSignatureMiddleware.php:895,910,916 (`rejectTimestamp`) —
          * Timestamp header unparseable. `ALEXA_TIMESTAMP_MALFORMED` parked in
-         * TEXT (map row :220).
+         * TEXT (map row :259).
          */
         readonly TIMESTAMP_MALFORMED: "alexa.timestamp_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:716,721 (`rejectTimestamp`) — no
+         * hub AlexaSignatureMiddleware.php:903,908 (`rejectTimestamp`) — no
          * Timestamp header. `ALEXA_TIMESTAMP_MISSING` parked in TEXT (map row
-         * :221).
+         * :260).
          */
         readonly TIMESTAMP_MISSING: "alexa.timestamp_missing";
         /**
-         * hub AlexaSignatureMiddleware.php:738 (`rejectTimestamp`) — timestamp
+         * hub AlexaSignatureMiddleware.php:922 (`rejectTimestamp`) — timestamp
          * older than the skew window. `ALEXA_TIMESTAMP_STALE` parked in TEXT
-         * (map row :222).
+         * (map row :261).
          */
         readonly TIMESTAMP_STALE: "alexa.timestamp_stale";
     };
     /** Hub subdomain/TLS provisioning. */
     readonly tls: {
-        /** hub SubdomainController.php:186 */
+        /** retired with the unrouted refresh-cert surface (see the SubdomainController class docblock); stays registered for older-server traffic */
         readonly ACME_NOT_IMPLEMENTED: "tls.acme_not_implemented";
     };
     /** Server CSRF origin gate. */
     readonly csrf: {
-        /** srv Workerman/HttpHandler.php:236 */
+        /** srv Workerman/HttpHandler.php:292 */
         readonly INVALID_ORIGIN: "csrf.invalid_origin";
     };
     /** The actor resolved from the token itself (hub /me). */
@@ -1632,44 +1632,44 @@ export declare const ERROR_CODE: {
     };
     /** Server plugin admin/catalog surface. */
     readonly plugin: {
-        /** srv PluginAdminController.php:139 */
+        /** srv PluginAdminController.php:154 */
         readonly NAME_REQUIRED: "plugin.name.required";
-        /** srv PluginAdminController.php:145 */
+        /** srv PluginAdminController.php:157 */
         readonly NOT_FOUND: "plugin.not_found";
-        /** srv PluginAdminController.php:282 */
+        /** srv PluginAdminController.php:313 */
         readonly URL_REQUIRED: "plugin.url.required";
-        /** srv PluginAdminController.php:293 */
+        /** srv PluginAdminController.php:321 */
         readonly URL_INVALID_SCHEME: "plugin.url.invalid_scheme";
-        /** srv PluginAdminController.php:309 */
+        /** srv PluginAdminController.php:337 */
         readonly URL_BLOCKED: "plugin.url.blocked";
-        /** srv PluginAdminController.php:345 */
+        /** retired from in-request emit — installs run as queued 202 jobs now; stays registered for older servers */
         readonly INSTALL_FAILED: "plugin.install.failed";
-        /** srv PluginAdminController.php:395 */
+        /** srv PluginAdminController.php:450 */
         readonly ENABLE_FAILED: "plugin.enable.failed";
-        /** srv PluginAdminController.php:197,518 */
+        /** srv PluginAdminController.php:209,209 */
         readonly SETTINGS_INVALID: "plugin.settings.invalid";
-        /** srv PluginAdminController.php:238 */
+        /** srv PluginAdminController.php:250 */
         readonly SETTINGS_VALIDATION_FAILED: "plugin.settings.validation_failed";
-        /** srv PluginAdminController.php:534 */
+        /** srv PluginAdminController.php:586 */
         readonly TEST_NOT_SUPPORTED: "plugin.test_not_supported";
-        /** srv PluginCatalogController.php:149 */
+        /** retired from in-request emit — updates run as queued 202 jobs now; stays registered for older servers */
         readonly UPDATE_FAILED: "plugin.update.failed";
-        /** srv PluginCatalogController.php:151 */
+        /** retired from in-request emit — no-source failures now land on the job record; stays registered for older servers */
         readonly UPDATE_NO_SOURCE: "plugin.update.no_source";
-        /** srv PluginCatalogController.php:279 */
+        /** srv PluginCatalogController.php:303 */
         readonly CATALOG_URL_REQUIRED: "plugin.catalog.url.required";
-        /** srv PluginCatalogController.php:289 */
+        /** srv PluginCatalogController.php:313 */
         readonly CATALOG_URL_DUPLICATE: "plugin.catalog.url.duplicate";
         /** srv PluginCatalogController.php:291 */
         readonly CATALOG_URL_INVALID: "plugin.catalog.url.invalid";
-        /** srv PluginCatalogController.php:202 */
+        /** srv PluginCatalogController.php:226 */
         readonly AUTO_UPDATE_INVALID: "plugin.auto_update.invalid";
-        /** srv PluginCatalogController.php:248 */
+        /** srv PluginCatalogController.php:272 */
         readonly CATALOG_CHANNEL_INVALID: "plugin.catalog.channel.invalid";
     };
     /** Server library CRUD. */
     readonly library: {
-        /** srv LibraryController.php:1138 */
+        /** srv LibraryController.php:1153 */
         readonly DELETE_ALL_CONFIRM_REQUIRED: "library.delete_all.confirm_required";
     };
     /** Server TMDB metadata lookups. */
@@ -1715,8 +1715,8 @@ export declare const ERROR_CODE: {
         /** srv ProfilesController.php:407 */
         readonly PIN_MISMATCH: "profile.pin_mismatch";
         /**
-         * srv StreamLimitMiddleware.php:93-96,100-103 (403) ·
-         * srv PreRouterFastPaths.php:971-973 (403) — the request carries a profile
+         * srv StreamLimitMiddleware.php:104-107,100-103 (403) ·
+         * srv PreRouterFastPaths.php:1025-1027 (403) — the request carries a profile
          * that doesn't exist. Server W2 promoted it: `'code' =>
          * 'profile.not_found'` rides the `code` channel alongside the parked
          * `'error' => 'StreamLimitExceeded'` and the machine `'denial_type' =>
@@ -1749,17 +1749,17 @@ export declare const ERROR_CODE: {
      * emits.
      */
     readonly quickconnect: {
-        /** srv QuickConnectController.php:245 */
+        /** srv QuickConnectController.php:247 */
         readonly UNAUTHORIZED: "unauthorized";
-        /** srv QuickConnectController.php:284 */
+        /** srv QuickConnectController.php:286 */
         readonly INVALID_SECRET: "invalid_secret";
         /** srv QuickConnectController.php:291 */
         readonly PAIRING_NOT_PENDING: "pairing_not_pending";
-        /** srv QuickConnectController.php:418 — consent gate on telemetry heartbeat */
+        /** srv QuickConnectController.php:430 — consent gate on telemetry heartbeat */
         readonly CONSENT_REQUIRED: "consent_required";
-        /** srv QuickConnectController.php:536 */
+        /** srv QuickConnectController.php:548 */
         readonly PAIRING_NOT_FOUND: "pairing_not_found";
-        /** srv QuickConnectController.php:584 */
+        /** srv QuickConnectController.php:596 */
         readonly STORAGE_UNAVAILABLE: "storage_unavailable";
     };
     /**
@@ -1770,25 +1770,25 @@ export declare const ERROR_CODE: {
      * two unmatched-route fallbacks onto it.
      */
     readonly common: {
-        /** srv Response.php:263 · hub Response.php:271 — the central 429 builder; both Application seams delegate */
+        /** srv Response.php:315 · hub Response.php:271 — the central 429 builder; both Application seams delegate */
         readonly RATE_LIMITED: "rate_limited";
-        /** srv AuthController.php:405,447 (LDAP) */
+        /** srv AuthController.php:423,465 (LDAP) */
         readonly PROVIDER_UNAVAILABLE: "provider_unavailable";
-        /** srv QuickConnectController.php:261,322 · hub InviteLinkController.php:194 */
+        /** srv QuickConnectController.php:261,322 · hub InviteLinkController.php:200 */
         readonly INVALID_REQUEST: "invalid_request";
         /**
          * hub FederationController.php:188 · InviteLinkController.php:133 ·
-         * LibraryShareController.php:54,212
+         * LibraryShareController.php:54,54
          */
         readonly INVALID_BODY: "invalid_body";
-        /** srv QuickConnectController.php:396-422 · hub AdminUpdatesController.php:109 */
+        /** srv QuickConnectController.php:408-434 · hub AdminUpdatesController.php:109 */
         readonly INVALID_PAYLOAD: "invalid_payload";
-        /** hub InviteLinkController.php:253 (+2) · LibraryShareController.php:189 (+2) */
+        /** hub InviteLinkController.php:202 (+2) · LibraryShareController.php:144 (+2) */
         readonly UNKNOWN_ERROR: "unknown_error";
         /** hub AdminUserController.php:479 */
         readonly VALIDATION_FAILED: "validation_failed";
         /**
-         * hub RequestController.php:426 · UserQuotaController.php:337 ·
+         * hub RequestController.php:482 · UserQuotaController.php:337 ·
          * AdminUpdatesController.php:165
          */
         readonly ADMIN_REQUIRED: "admin_required";
@@ -1798,7 +1798,7 @@ export declare const ERROR_CODE: {
         readonly INVALID_URL: "invalid_url";
         /** hub FederationController.php:209 */
         readonly INVALID_ROLE: "invalid_role";
-        /** hub FederationController.php:799 (also LibraryShareController.php:238) */
+        /** hub FederationController.php:799 (also LibraryShareController.php:243) */
         readonly INVALID_PERMISSION: "invalid_permission";
         /** hub FederationController.php:436 */
         readonly MISSING_URL: "missing_url";
@@ -1814,7 +1814,7 @@ export declare const ERROR_CODE: {
          */
         readonly MISSING_SERVER_ID: "missing_server_id";
         /**
-         * hub InviteLinkController.php:191 · LibraryController.php:56 ·
+         * hub InviteLinkController.php:195 · LibraryController.php:56 ·
          * LibraryShareController.php:126
          */
         readonly NOT_SERVER_OWNER: "not_server_owner";
@@ -1822,7 +1822,7 @@ export declare const ERROR_CODE: {
          * LIVE on the wire. Minted RESERVED at v0.5.5 on the hub's request
          * (R-HUB-W2-C1) as the shared generic-404 rail; the hub flipped both
          * producers onto this word in `e5aa57e2`. The emit sites:
-         * hub AuthController.php:103 · Router.php:518.
+         * hub AuthController.php:114 · Router.php:753.
          * AuthController's arm is the `default =>` of the `/auth/{action}`
          * dispatcher; Router's is `notFound()`, the unmatched-route fallback.
          * Both now speak the unified member-facing envelope the mint's ruling
@@ -1887,51 +1887,51 @@ export declare const ERROR_CODE: {
     };
     /** Hub library-share CRUD (bare snake on `code`). */
     readonly share: {
-        /** hub FederationController.php:882 · LibraryShareController.php:184,232 */
+        /** hub FederationController.php:882 · LibraryShareController.php:194,194 */
         readonly NOT_FOUND: "share_not_found";
-        /** hub FederationController.php:877 · LibraryShareController.php:175,207 */
+        /** hub FederationController.php:877 · LibraryShareController.php:181,214 */
         readonly MISSING_SHARE_ID: "missing_share_id";
         /** hub LibraryShareController.php:71 */
         readonly MISSING_COLLABORATOR_EMAIL: "missing_collaborator_email";
-        /** hub LibraryShareController.php:131 */
+        /** hub LibraryShareController.php:137 */
         readonly EXISTS: "share_exists";
-        /** hub LibraryShareController.php:187,235 */
+        /** hub LibraryShareController.php:192 — the 403 de-orbited into the byte-identical 404 law; stays registered */
         readonly NOT_OWNER: "not_share_owner";
-        /** hub LibraryShareController.php:220 */
+        /** hub LibraryShareController.php:227 */
         readonly MISSING_PERMISSION: "missing_permission";
     };
     /** Hub invite-link lifecycle (bare snake on `code`). */
     readonly invite: {
-        /** hub InviteLinkController.php:233 */
+        /** hub InviteLinkController.php:239 */
         readonly MISSING_LINK_ID: "missing_link_id";
-        /** hub InviteLinkController.php:246,304 */
+        /** hub InviteLinkController.php:256,256 */
         readonly LINK_NOT_FOUND: "invite_link_not_found";
         /** hub InviteLinkController.php:251 */
         readonly NOT_LINK_OWNER: "not_link_owner";
-        /** hub InviteLinkController.php:272 */
+        /** hub InviteLinkController.php:279 */
         readonly MISSING_TOKEN: "missing_token";
-        /** hub InviteLinkController.php:299 */
+        /** hub InviteLinkController.php:306 */
         readonly INVALID: "invalid_invite";
-        /** hub InviteLinkController.php:309 — 410 */
+        /** hub InviteLinkController.php:316 — 410 */
         readonly EXPIRED_OR_EXHAUSTED: "invite_expired_or_exhausted";
     };
     /** Hub media-request workflow (bare snake on `code`). */
     readonly request: {
-        /** hub RequestController.php:90 */
+        /** hub RequestController.php:118 */
         readonly INVALID_TYPE: "invalid_type";
-        /** hub RequestController.php:99 */
+        /** hub RequestController.php:127 */
         readonly INVALID_TMDB_ID: "invalid_tmdb_id";
-        /** hub RequestController.php:107 */
+        /** hub RequestController.php:132 */
         readonly MISSING_TITLE: "missing_title";
-        /** hub RequestController.php:205 (+3) */
+        /** hub RequestController.php:261 (+3) */
         readonly MISSING_REQUEST_ID: "missing_request_id";
-        /** hub RequestController.php:210 (+3) */
+        /** hub RequestController.php:266 (+3) */
         readonly NOT_FOUND: "request_not_found";
-        /** hub RequestController.php:213,241 */
+        /** hub RequestController.php:245 — the 403 de-orbited into the byte-identical 404; stays registered */
         readonly NOT_OWNER: "not_request_owner";
-        /** hub RequestController.php:318,325 */
+        /** hub RequestController.php:374,374 */
         readonly APPROVE_FAILED: "approve_failed";
-        /** hub RequestController.php:386,393 */
+        /** hub RequestController.php:442,442 */
         readonly DENY_FAILED: "deny_failed";
     };
     /** Hub admin user/quota management (bare snake on `code`). */
@@ -1943,9 +1943,9 @@ export declare const ERROR_CODE: {
         readonly USER_NOT_FOUND: "user_not_found";
         /** hub AdminUserController.php:287 */
         readonly CANNOT_DELETE_SELF: "cannot_delete_self";
-        /** hub AdminUserController.php:290,322 */
+        /** hub AdminUserController.php:298,334 */
         readonly LAST_ADMIN: "last_admin";
-        /** hub AdminUserController.php:319 */
+        /** hub AdminUserController.php:324 */
         readonly CANNOT_DEMOTE_SELF: "cannot_demote_self";
         /** hub UserQuotaController.php:345 */
         readonly INVALID_QUOTA: "invalid_quota";
@@ -1960,7 +1960,7 @@ export declare const ERROR_CODE: {
      */
     readonly updates: {
         /**
-         * srv AdminUpdatesController.php:214 — 503 when `checkNow()` throws
+         * srv AdminUpdatesController.php:232 — 503 when `checkNow()` throws
          * synchronously on POST /admin/updates/check
          */
         readonly CHECK_DISPATCH_FAILED: "update_check_dispatch_failed";
@@ -1985,25 +1985,25 @@ export declare const ERROR_CODE: {
          */
         readonly LAST_SIGN_IN_METHOD: "identity.last_sign_in_method";
         /**
-         * srv AccountLinkController.php:574 · OidcCallbackController.php:769 ·
-         * GithubCallbackController.php:765 (409) — provider account already bound
+         * srv AccountLinkController.php:563 · OidcCallbackController.php:899 ·
+         * GithubCallbackController.php:882 (409) — provider account already bound
          * to another identity. Today text `identity_already_linked`.
          */
         readonly ALREADY_LINKED: "identity.already_linked";
         /**
-         * srv OidcCallbackController.php:658 · GithubCallbackController.php:671
+         * srv OidcCallbackController.php:789 · GithubCallbackController.php:789
          * (400) — provider returned no usable identity. Today text
          * `invalid_identity`.
          */
         readonly INVALID: "identity.invalid";
         /**
-         * srv OidcCallbackController.php:649 · GithubCallbackController.php:663
+         * srv OidcCallbackController.php:780 · GithubCallbackController.php:781
          * (503) — identity repository absent, linking disabled. Today text
          * `link_unavailable`.
          */
         readonly LINK_UNAVAILABLE: "identity.link_unavailable";
         /**
-         * srv OidcCallbackController.php:641 · GithubCallbackController.php:655
+         * srv OidcCallbackController.php:772 · GithubCallbackController.php:773
          * (400) — link flow state lost its initiating user. Today text
          * `invalid_link_state`.
          */
@@ -2020,9 +2020,9 @@ export declare const ERROR_CODE: {
      */
     readonly provider: {
         /**
-         * srv AuthProviderController.php:154 (409, text `not_configured`) ·
-         * OidcCallbackController.php:295,502 · GithubCallbackController.php:265,
-         * 437 (text `provider_not_configured`) · hub
+         * srv AuthProviderController.php:181 (409, text `not_configured`) ·
+         * OidcCallbackController.php:315,522 · GithubCallbackController.php:312,
+         * 484 (text `provider_not_configured`) · hub
          * FederationController.php:140 (signature of `guardFederationDisabled`),
          * :146 (its 409 emit line) — the eleven FederationController mutators
          * all funnel through this one helper, which is why the helper is cited
@@ -2031,17 +2031,17 @@ export declare const ERROR_CODE: {
          */
         readonly NOT_CONFIGURED: "provider.not_configured";
         /**
-         * srv AuthProviderController.php:264 (404) — toggle for an unlisted
+         * srv AuthProviderController.php:301 (404) — toggle for an unlisted
          * provider. Today text `unknown_provider`.
          */
         readonly UNKNOWN: "provider.unknown";
         /**
-         * srv AuthProviderController.php:284 (404) — provider row missing. Today
+         * srv AuthProviderController.php:333 (404) — provider row missing. Today
          * text `provider_not_found`.
          */
         readonly NOT_FOUND: "provider.not_found";
         /**
-         * srv OidcCallbackController.php:302 — registered provider isn't OIDC.
+         * srv OidcCallbackController.php:322 — registered provider isn't OIDC.
          * Today text `invalid_provider_type`.
          */
         readonly INVALID_TYPE: "provider.invalid_type";
@@ -2066,36 +2066,36 @@ export declare const ERROR_CODE: {
      */
     readonly oauth: {
         /**
-         * srv OidcCallbackController.php:394 · GithubCallbackController.php:341 —
+         * srv OidcCallbackController.php:414 · GithubCallbackController.php:388 —
          * text `missing_code`.
          */
         readonly MISSING_CODE: "oauth.missing_code";
         /**
-         * srv OidcCallbackController.php:401 · GithubCallbackController.php:348 —
+         * srv OidcCallbackController.php:421 · GithubCallbackController.php:395 —
          * text `missing_state`.
          */
         readonly MISSING_STATE: "oauth.missing_state";
         /**
-         * srv OidcCallbackController.php:409,432,436,476 ·
-         * GithubCallbackController.php:356,377,378,397 — state cookie missing/
+         * srv OidcCallbackController.php:431,454,471,498 ·
+         * GithubCallbackController.php:405,426,442,461 — state cookie missing/
          * mismatched/expired (463: state not bound to this browser, 403). Text
          * `invalid_state`.
          */
         readonly INVALID_STATE: "oauth.invalid_state";
         /**
-         * srv OidcCallbackController.php:267 · GithubCallbackController.php:241 —
+         * srv OidcCallbackController.php:287 · GithubCallbackController.php:288 —
          * text `missing_redirect_uri`.
          */
         readonly MISSING_REDIRECT_URI: "oauth.missing_redirect_uri";
         /**
-         * srv OidcCallbackController.php:280,425 ·
-         * GithubCallbackController.php:251,370 · OidcAdminController.php:283 ·
+         * srv OidcCallbackController.php:300,300 ·
+         * GithubCallbackController.php:298,298 · OidcAdminController.php:283 ·
          * GithubAdminController.php:181 — redirect URI not on the allowlist.
          * Text `invalid_redirect_uri`.
          */
         readonly INVALID_REDIRECT_URI: "oauth.invalid_redirect_uri";
         /**
-         * srv OidcCallbackController.php:841 · GithubCallbackController.php:833 —
+         * srv OidcCallbackController.php:971 · GithubCallbackController.php:950 —
          * server has no configured callback URL. Text
          * `callback_url_not_configured`.
          */
@@ -2112,31 +2112,31 @@ export declare const ERROR_CODE: {
      * `error` text until then.
      */
     readonly ldap: {
-        /** srv LdapAdminController.php:145,355 — form word `missing_host`. */
+        /** srv LdapAdminController.php:145,145 — form word `missing_host`. */
         readonly MISSING_HOST: "ldap.missing_host";
-        /** srv LdapAdminController.php:152,362 — form word `missing_base_dn`. */
+        /** srv LdapAdminController.php:152,152 — form word `missing_base_dn`. */
         readonly MISSING_BASE_DN: "ldap.missing_base_dn";
         /** srv LdapAdminController.php:159 — form word `invalid_port`. */
         readonly INVALID_PORT: "ldap.invalid_port";
         /**
          * srv LdapAdminController.php:387 (catch arm) — today text
-         * `connection_failed`, also returned at srv LdapConnection.php:259
+         * `connection_failed`, also returned at srv LdapConnection.php:347
          * (surfaced via the srv LdapAdminController.php:380-382 `testConnection`
          * passthrough).
          */
         readonly CONNECTION_FAILED: "ldap.connection_failed";
         /**
-         * srv LdapConnection.php:268 (`testConnection` array, surfaced via the srv
+         * srv LdapConnection.php:356 (`testConnection` array, surfaced via the srv
          * LdapAdminController.php:380-382 passthrough) — `bind_failed`.
          */
         readonly BIND_FAILED: "ldap.bind_failed";
         /**
-         * srv LdapConnection.php:281 (`testConnection` array, via srv
+         * srv LdapConnection.php:369 (`testConnection` array, via srv
          * LdapAdminController.php:380-382) — `ldap_error`.
          */
         readonly ERROR: "ldap.error";
         /**
-         * srv LdapConnection.php:287 (`testConnection` array, via srv
+         * srv LdapConnection.php:375 (`testConnection` array, via srv
          * LdapAdminController.php:380-382) — `runtime_error`.
          */
         readonly RUNTIME_ERROR: "ldap.runtime_error";
@@ -2150,16 +2150,16 @@ export declare const ERROR_CODE: {
      * specializations returned by the `createGroup`/`joinGroup` handlers reach
      * the client because the WS carriers forward any inner code on
      * `error_code`: `sendError($connection, $result['error_code'] ??
-     * 'syncplay.create_failed', ...)` at srv SyncPlayManager.php:1945 and the
-     * join twin at srv SyncPlayManager.php:2004. The four inner-path codes:
-     * `syncplay.group_limit_reached` at srv SyncPlayManager.php:733,
+     * 'syncplay.create_failed', ...)` at srv SyncPlayManager.php:2087 and the
+     * join twin at srv SyncPlayManager.php:2157. The four inner-path codes:
+     * `syncplay.group_limit_reached` at srv SyncPlayManager.php:764,
      * `syncplay.group_not_found` at srv SyncPlayManager.php:837,
-     * `syncplay.invalid_password` at srv SyncPlayManager.php:895,
-     * `syncplay.group_full` at srv SyncPlayManager.php:901.
+     * `syncplay.invalid_password` at srv SyncPlayManager.php:926,
+     * `syncplay.group_full` at srv SyncPlayManager.php:932.
      * The `_failed` trio proper — `syncplay.create_failed` (srv
-     * SyncPlayManager.php:1945), `syncplay.join_failed` (srv
-     * SyncPlayManager.php:2004) and `syncplay.leave_failed`, emitted directly
-     * by the leave carrier at srv SyncPlayManager.php:2053 (its inner failure
+     * SyncPlayManager.php:2087), `syncplay.join_failed` (srv
+     * SyncPlayManager.php:2157) and `syncplay.leave_failed`, emitted directly
+     * by the leave carrier at srv SyncPlayManager.php:2211 (its inner failure
      * paths carry no `error_code`) — was RESERVED until server #798 replaced
      * the three SCREAMING fallback literals with these dotted twins; the
      * message prose stayed byte-identical and the `error_code` channel and
@@ -2169,60 +2169,60 @@ export declare const ERROR_CODE: {
      * roku #90). See `SYNCPLAY_ERROR_CODE_TWINS` for the migration table. The
      * eighth registry row — `syncplay.queue_limit_exceeded` — is LIVE since
      * server 7baa398a: the playback-queue cap at srv
-     * SyncPlayManager.php:1347 emits it directly (fail-loud on
+     * SyncPlayManager.php:1396 emits it directly (fail-loud on
      * `GroupState::MAX_QUEUE_SIZE` overflow, current queue left untouched),
-     * while the group-count cap keeps `syncplay.group_limit_reached` at :733
+     * while the group-count cap keeps `syncplay.group_limit_reached` at :764
      * — the documented split.
      */
     readonly syncplay: {
         /**
          * LIVE on the wire since srv #798 (9b2394ee): create-carrier fallback at
-         * srv SyncPlayManager.php:1945 — dotted twin of legacy `CREATE_FAILED`
+         * srv SyncPlayManager.php:2087 — dotted twin of legacy `CREATE_FAILED`
          */
         readonly CREATE_FAILED: "syncplay.create_failed";
         /**
          * LIVE on the wire since srv #798 (9b2394ee): join-carrier fallback at srv
-         * SyncPlayManager.php:2004 — dotted twin of legacy `JOIN_FAILED`
+         * SyncPlayManager.php:2157 — dotted twin of legacy `JOIN_FAILED`
          */
         readonly JOIN_FAILED: "syncplay.join_failed";
         /**
          * LIVE on the wire since srv #798 (9b2394ee): leave-carrier direct emit at
-         * srv SyncPlayManager.php:2053 — dotted twin of legacy `LEAVE_FAILED`
+         * srv SyncPlayManager.php:2211 — dotted twin of legacy `LEAVE_FAILED`
          */
         readonly LEAVE_FAILED: "syncplay.leave_failed";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:733): inner createGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:764): inner createGroup code,
          * forwarded through the `syncplay.create_failed` fallback wrap at srv
-         * SyncPlayManager.php:1945; the playback-queue cap split away to
-         * `syncplay.queue_limit_exceeded` at srv SyncPlayManager.php:1347 (server
+         * SyncPlayManager.php:2087; the playback-queue cap split away to
+         * `syncplay.queue_limit_exceeded` at srv SyncPlayManager.php:1396 (server
          * 7baa398a) — this row now covers the group-count cap only
          */
         readonly GROUP_LIMIT_REACHED: "syncplay.group_limit_reached";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:837): inner joinGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:868): inner joinGroup code,
          * forwarded through the `syncplay.join_failed` fallback wrap at srv
-         * SyncPlayManager.php:2004
+         * SyncPlayManager.php:2157
          */
         readonly GROUP_NOT_FOUND: "syncplay.group_not_found";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:895): inner joinGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:926): inner joinGroup code,
          * forwarded through the `syncplay.join_failed` fallback wrap at srv
-         * SyncPlayManager.php:2004
+         * SyncPlayManager.php:2157
          */
         readonly INVALID_PASSWORD: "syncplay.invalid_password";
         /**
-         * LIVE on the wire (srv SyncPlayManager.php:901): inner joinGroup code,
+         * LIVE on the wire (srv SyncPlayManager.php:932): inner joinGroup code,
          * forwarded through the `syncplay.join_failed` fallback wrap at srv
-         * SyncPlayManager.php:2004
+         * SyncPlayManager.php:2157
          */
         readonly GROUP_FULL: "syncplay.group_full";
         /**
-         * srv SyncPlayManager.php:1347 — LIVE on the wire since server 7baa398a
+         * srv SyncPlayManager.php:1396 — LIVE on the wire since server 7baa398a
          * (deferred-mint flip landed right after the v0.5.3 pin): the
          * playback-queue cap (`GroupState::MAX_QUEUE_SIZE` overflow in
          * `handlePlaybackQueue`) emits this dedicated code fail-loud, leaving
          * the current queue untouched. The group-count cap keeps
-         * `syncplay.group_limit_reached` at :733 — this row splits the two
+         * `syncplay.group_limit_reached` at :764 — this row splits the two
          * conditions. Not a SCREAMING-legacy twin, so `SYNCPLAY_ERROR_CODE_TWINS`
          * deliberately omits it.
          */
@@ -2239,45 +2239,45 @@ export declare const ERROR_CODE: {
      * Renaming or removing breaks live clients.
      */
     readonly legacy: {
-        /** srv SyncPlayManager.php:647 */
+        /** srv SyncPlayManager.php:678 */
         readonly UNKNOWN_MESSAGE: "UNKNOWN_MESSAGE";
-        /** srv SyncPlayManager.php:658 */
+        /** srv SyncPlayManager.php:689 */
         readonly HANDLER_ERROR: "HANDLER_ERROR";
-        /** srv SyncPlayManager.php:1131 · srv MessageHandler.php:177 */
+        /** srv SyncPlayManager.php:1169 · srv MessageHandler.php:177 */
         readonly NOT_AUTHENTICATED: "NOT_AUTHENTICATED";
-        /** srv SyncPlayManager.php:1139 */
+        /** srv SyncPlayManager.php:1176 */
         readonly NOT_IN_GROUP: "NOT_IN_GROUP";
-        /** srv SyncPlayManager.php:1144 */
+        /** srv SyncPlayManager.php:1181 */
         readonly NOT_HOST: "NOT_HOST";
-        /** srv SyncPlayManager.php:1528 */
+        /** srv SyncPlayManager.php:1656 */
         readonly INVALID_NEW_HOST: "INVALID_NEW_HOST";
-        /** srv SyncPlayManager.php:1533 */
+        /** srv SyncPlayManager.php:1661 */
         readonly MEMBER_NOT_FOUND: "MEMBER_NOT_FOUND";
-        /** srv SyncPlayManager.php:1538 */
+        /** srv SyncPlayManager.php:1666 */
         readonly SAME_HOST: "SAME_HOST";
         /**
          * Retired from current server emit at srv #798 (9b2394ee) — the
          * create-carrier fallback flipped to the dotted twin at srv
-         * SyncPlayManager.php:1945; still resolved client-side for old-server
+         * SyncPlayManager.php:2087; still resolved client-side for old-server
          * compatibility
          */
         readonly CREATE_FAILED: "CREATE_FAILED";
         /**
          * Retired from current server emit at srv #798 (9b2394ee) — the
          * join-carrier fallback flipped to the dotted twin `syncplay.join_failed`
-         * at srv SyncPlayManager.php:2004; still resolved client-side for
+         * at srv SyncPlayManager.php:2157; still resolved client-side for
          * old-server compatibility
          */
         readonly JOIN_FAILED: "JOIN_FAILED";
         /**
          * Retired from current server emit at srv #798 (9b2394ee) — the leave
          * carrier now emits the dotted twin directly at srv
-         * SyncPlayManager.php:2053; still resolved client-side for old-server
+         * SyncPlayManager.php:2211; still resolved client-side for old-server
          * compatibility
          */
         readonly LEAVE_FAILED: "LEAVE_FAILED";
         /**
-         * srv MessageHandler.php:214-217. Wave ruling (R-SP-W2-01, protocol-version
+         * srv MessageHandler.php:199-202. Wave ruling (R-SP-W2-01, protocol-version
          * half): this SCREAMING legacy row IS the registered version-refusal rail —
          * port 8097 emits it on a too-high/invalid inbound `protocol_version` and
          * drops the frame. No dotted `syncplay.*` twin is minted for the same
@@ -2415,18 +2415,18 @@ export declare const SYNCPLAY_ERROR_CODES: readonly SyncPlayErrorCode[];
  * The W2 migration map: each dotted twin → the coarse/legacy code it replaces
  * (or un-wraps from a prose carrier). Status at srv 9b2394ee: ALL SEVEN rows
  * are LIVE. The four inner-path rows ride the `?? ` wrap sites — the carriers
- * forward any inner code at srv SyncPlayManager.php:1945 and srv
- * SyncPlayManager.php:2004. The three `*_failed` rows landed with the server
+ * forward any inner code at srv SyncPlayManager.php:2087 and srv
+ * SyncPlayManager.php:2157. The three `*_failed` rows landed with the server
  * #798 carrier flip: `syncplay.create_failed` is now the create fallback at
- * srv SyncPlayManager.php:1945, `syncplay.join_failed` the join fallback at
- * srv SyncPlayManager.php:2004, and `syncplay.leave_failed` the leave
- * carrier's direct emit at srv SyncPlayManager.php:2053. The SCREAMING legacy
+ * srv SyncPlayManager.php:2087, `syncplay.join_failed` the join fallback at
+ * srv SyncPlayManager.php:2157, and `syncplay.leave_failed` the leave
+ * carrier's direct emit at srv SyncPlayManager.php:2211. The SCREAMING legacy
  * values stay registered for in-flight and older-server traffic; the wire
  * channel (`error_code`) and the read order never change. The eighth syncplay
  * registry row `syncplay.queue_limit_exceeded` is deliberately absent here: it
  * splits a dotted condition (server 7baa398a gave the playback-queue cap its
- * own emit at srv SyncPlayManager.php:1347 while the group-count cap keeps
- * `syncplay.group_limit_reached` at :733), not a SCREAMING legacy value, and
+ * own emit at srv SyncPlayManager.php:1396 while the group-count cap keeps
+ * `syncplay.group_limit_reached` at :764), not a SCREAMING legacy value, and
  * this table maps legacy replacements only.
  */
 export declare const SYNCPLAY_ERROR_CODE_TWINS: {

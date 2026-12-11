@@ -42,13 +42,15 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = join(repoRoot, 'scripts', 'check-error-cites.mjs');
 const SRC = readFileSync(join(repoRoot, 'src', 'errors.ts'), 'utf8');
 
-// Sweep-scale truth stamped at S-contracts-16 (2026-11-24): `npm run
-// verify:cites` reported ok=435 problems=0 against hub @ a77a9c78 / srv @
-// 262f01d3, and the parser alone counts 435 cites across 211 cited comments
-// with zero ORPHAN-BARE / NO-PREFIX / UNVERIFIABLE substrates. Rotates only
-// with a LEGITIMATE cite add/removal (the same law as MIN_VERIFIED_CITES).
-const REGISTRY_CITES = 435;
-const REGISTRY_CITED_COMMENTS = 211;
+// Sweep-scale truth re-stamped at the PLATE-6 cite-currency wave (2026-12-11):
+// `npm run verify:cites` reports ok=424 problems=0 against hub @ b06ee5c8 /
+// srv @ dd2ed3dff, and the parser counts 424 cites across 207 cited comments
+// with zero ORPHAN-BARE / NO-PREFIX / UNVERIFIABLE substrates. (Was 435/211
+// at the a77a9c78-era stamp; eleven cites left with the coord-free vanished-
+// surface rewrites.) Rotates only with a LEGITIMATE cite add/removal (the
+// same law as MIN_VERIFIED_CITES).
+const REGISTRY_CITES = 424;
+const REGISTRY_CITED_COMMENTS = 207;
 
 const siblingsPresent =
   existsSync(join(repoRoot, '..', 'phlix-hub', 'src')) &&
@@ -267,7 +269,7 @@ describe('real-registry golden — the sweep substrate itself', () => {
     // The tripwire's anti-vacuity property, measured: the parser sees every
     // cite of the registry. If CITE_RE or normalizeComment silently broke,
     // this count drops — long before MIN_VERIFIED_CITES could catch a
-    // PARTIAL break (435→200 still clears a floor of 400? no — but 435→301
+    // PARTIAL break (424→200 still clears a floor of 400? no — but 424→301
     // does, and would; this exact-count pin is the grammar's real teeth).
     let citedComments = 0;
     let cites = 0;
@@ -283,7 +285,7 @@ describe('real-registry golden — the sweep substrate itself', () => {
 
   it('every registry cite carries a file, a prefix, and an anchor token', () => {
     // ORPHAN-BARE / NO-PREFIX / UNVERIFIABLE are the sweep's problem classes;
-    // at the stamp errors.ts is clean of all three (ok=435 problems=0). A new
+    // at the stamp errors.ts is clean of all three (ok=424 problems=0). A new
     // entry violating the grammar reddens this pin at the parser level, even
     // on machines without the sibling checkouts.
     for (const c of extractComments(SRC)) {
@@ -344,7 +346,7 @@ describe('CLI contract (spawned — entry guard + exits)', () => {
   const itWithSiblings = siblingsPresent ? it : it.skip;
   itWithSiblings('with both checkouts it verifies the stamped totals (dev-only sweep runs)', () => {
     const r = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8' });
-    // exit 0/1 are verdicts; 2 is setup. At the stamp: ok=435 problems=0.
+    // exit 0/1 are verdicts; 2 is setup. At the stamp: ok=424 problems=0.
     expect(r.status === 0 || r.status === 1).toBe(true);
     expect(r.stdout).toContain(`ok=${REGISTRY_CITES} `);
   });

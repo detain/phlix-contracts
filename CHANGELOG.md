@@ -18,6 +18,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Cite currency (PLATE row 6, 2026-12-11)**: re-anchored every drifted
+  `src/errors.ts` source coordinate against hub `b06ee5c8` and server
+  `dd2ed3dff` — `npm run verify:cites` now reports ok=424 problems=0 (from
+  264 drift problems at wave start, all measured against the working
+  trees). Coordinate-free honest docblocks replace vanished emit surfaces:
+  the hub `tls.acme_not_implemented` 501 (removed with the unrouted
+  refresh-cert path) and the server plugin `install.failed` /
+  `update.failed` / `update.no_source` trio (202 queued-job wave); the
+  folded-into-404 ownership codes (`server.not_owned`, `not_server_owner`,
+  `not_share_owner`, `not_request_owner`) each keep one live word-site
+  coordinate; the SyncPlay fallback trio re-anchors to 2157, 2087 and
+  2211. The frozen trio is unmoved (error-codes `5d1783a7`, mcp-scopes
+  `8c92c070`, route-manifest `8c1bc531`); `dist/errors.d.ts` and both
+  source maps rebuilt in the same commit (freshness-gate law); the
+  tripwire stamp rotates 435 of 211 to 424 of 207 cited comments.
+
 ## [0.5.9] - 2026-11-25
 
 Release cut (S-contracts-10) over the v0.5.8 base: absorbs the full untagged
