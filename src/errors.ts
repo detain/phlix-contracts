@@ -47,28 +47,22 @@
  * M-CONTRACTS-01/06 forward-correction entry (2026-10-30) and the README
  * Conventions break-on-upgrade bullet.
  *
- * COORDINATE CURRENCY: the current re-sweep ran on 2026-12-11 at the final
- * PLATE-wave consumer tips hub b06ee5c8ea14f0f315a2f178644a3fb1b65f29d1 /
- * server dd2ed3dff24315708647d1b2c4bb87c0939cfbc0 with the default
+ * COORDINATE CURRENCY: the current re-sweep ran on 2026-12-16 at the
+ * dep-wave final consumer tips hub cc1dc9daae61b7fc37c62c195a05d467bf7e1a4e /
+ * server 735dba9b3a05c901864abe093df5d83d8a89175e with the default
  * nearest-line window — the dev-only tripwire exits 0 there (ok 424,
- * problems 0). The sweep opened at ok 171 problems 264 across 435 parsed
- * cites: large but mechanical. Content-follow (extract the stamp line
- * verbatim, relocate its contiguous block in the current tree, re-anchor
- * to the new head) auto-resolved 240; a measured emit-line pass fixed 24
- * splicer false-positives and digit artifacts; the rest were adjudicated
- * by hand against the source. Vanished surfaces are recorded coord-free
- * rather than pinned to a lie: the hub ACME 501 frame (deleted with its
- * unrouted route in the cert-path removal wave), the in-request plugin
- * install/update/no-source emits (retired to queued 202 jobs), and the
- * 403 frames de-orbited into byte-identical 404 laws (server.not_owned,
- * not_server_owner, not_share_owner, not_request_owner) — honest
- * word-site cites or none; eleven cites left the parsed set that way,
- * 435 down to 424, the anti-vacuity floor clear against 400. Key
- * re-anchors of the era: the SyncPlay carrier trio moved to srv 2087,
- * 2157, 2211 with the queue-cap gate at 1396; the hub enrollment expiry
- * arms moved to DeregisterHandler 99 and RenewHandler 100; the Alexa
- * map rows re-set in the 248 to 261 block and the reject sites across
- * the 357 to 922 region; the claim-code arms landed at 416 and 425.
+ * problems 0) with ZERO re-anchors: every coordinate the 2026-12-11
+ * PLATE-wave sweep settled held through the whole dep-wave chain (the
+ * hub psalm-absorb and vite regen, the server logger-routing, S120 and
+ * action-seat eras — none moved an emit line a parsed cite reads). The
+ * parsed set stays 424 of the historical 435: the eleven vanished
+ * surfaces remain recorded coord-free rather than pinned to a lie —
+ * the hub ACME 501 frame (deleted with its unrouted route in the
+ * cert-path removal wave), the in-request plugin install/update/no-source
+ * emits (retired to queued 202 jobs), and the 403 frames de-orbited into
+ * byte-identical 404 laws (server.not_owned, not_server_owner,
+ * not_share_owner, not_request_owner) — honest word-site cites or none,
+ * the anti-vacuity floor clear against 400.
  * The registry rows are byte-unchanged: docs-only, no code, no wire;
  * the owner-frozen registry md5 trio held. This file's comment text
  * rides inside the committed dist, so the rebuilt errors.d.ts and both

@@ -22,8 +22,11 @@
  * legs below still run everywhere. Set `PHLIX_CONTRACTS_SRV_REPO` to point
  * at a non-default checkout (same convention as scripts/check-error-cites.mjs).
  *
- * Authority measured at gate-cut time: phlix-server
- * `262f01d3785f9a674ab18293809f3462c64ea077`. The gate deliberately does NOT
+ * Authority measured at pin-rotation time (dep-wave closeout 2026-12-16):
+ * phlix-server `735dba9b3a05c901864abe093df5d83d8a89175e` — the web-portal
+ * router legs re-anchored to 705, 722, 734 (uniform ~85-line lift) after the
+ * dep-wave server src churn; the controller legs at 250/257 stay inside the
+ * window. The gate deliberately does NOT
  * hard-pin that SHA (the server moves under its own program); it pins the
  * key SETS exactly and the line anchors within a small drift window.
  *
@@ -300,9 +303,9 @@ describe('media wire-parity — server source oracle', () => {
     () => {
       expect(near(lineOf(controllerLines, /MediaItemShaper::shapeDetail\(/), 247)).toBe(true);
       expect(near(lineOf(controllerLines, /\$shaped\['stream_url'\]\s*=/), 254)).toBe(true);
-      expect(near(lineOf(routerLines, /MediaItemShaper::shapeDetail\(/), 790)).toBe(true);
-      expect(near(lineOf(routerLines, /\$shaped\['stream_url'\]\s*=/), 807)).toBe(true);
-      expect(near(lineOf(routerLines, /\$shaped\['user_data'\]\s*=/), 819)).toBe(true);
+      expect(near(lineOf(routerLines, /MediaItemShaper::shapeDetail\(/), 705)).toBe(true);
+      expect(near(lineOf(routerLines, /\$shaped\['stream_url'\]\s*=/), 722)).toBe(true);
+      expect(near(lineOf(routerLines, /\$shaped\['user_data'\]\s*=/), 734)).toBe(true);
     },
   );
 

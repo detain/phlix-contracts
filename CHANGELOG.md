@@ -18,6 +18,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Cite currency (dep-wave closeout, 2026-12-16)**: re-verified every
+  `src/errors.ts` source coordinate against the wave-final consumer tips
+  hub `cc1dc9d` and server `735dba9b` — `npm run verify:cites` reports
+  ok=424 problems=0 with ZERO re-anchors: the PLATE-wave set held intact
+  through the hub psalm-absorb/vite-regen and server
+  logger-routing/S120/action-seat eras. The companion server-source oracle
+  `test/mediaShapeParity.test.ts` measured genuine drift: its
+  web-portal router legs rotated 790/807/819 to 705/722/734 (uniform
+  ~85-line lift from the dep-wave server src churn; controller legs held
+  within the ±5 window; authority stamp re-voiced, pre-existence proven
+  by a clean-base probe at `795efc64`). The header stamp re-voiced to
+  the current-tips-only posture; the 2026-12-11 era ledger it retired
+  is recorded here: SyncPlay carrier trio at srv 2087, 2157 and 2211
+  with the queue-cap gate at 1396, hub enrollment expiry arms at
+  DeregisterHandler 99 and RenewHandler 100, Alexa map rows in the 248
+  to 261 block with reject sites across the 357 to 922 region,
+  claim-code arms at 416 and 425. The frozen trio is unmoved
+  (error-codes `5d1783a7`, mcp-scopes `8c92c070`, route-manifest
+  `a03f7dfd`); `dist/errors.d.ts` and both source maps rebuilt in the
+  same commit (freshness-gate law).
+
 - **Cite currency (PLATE row 6, 2026-12-11)**: re-anchored every drifted
   `src/errors.ts` source coordinate against hub `b06ee5c8` and server
   `dd2ed3dff` — `npm run verify:cites` now reports ok=424 problems=0 (from
