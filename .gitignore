@@ -2,4 +2,5 @@ node_modules
 coverage
 *.tsbuildinfo
 .caliber/
+.opencode/
 .claude/
