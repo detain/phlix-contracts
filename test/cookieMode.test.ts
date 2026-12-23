@@ -62,7 +62,17 @@ describe('dual-emit envelope law (§3): REST auth shapes unchanged', () => {
     // alias field instead of honoring the byte-ident envelope law.
     const drift: AuthResult = { token: 't', session_id: 's', sessionId: 'x', user: { id: 'u', name: 'n' } };
     void drift;
-    expect(true).toBe(true);
+    // Runtime arm (estate review contracts-025): tsc is the only executor of
+    // the compile guard above, so this test used to carry a placeholder
+    // claiming a coverage vitest never had. The casing law now runs: the keys
+    // a caller actually reads are exactly the snake_case wire trio.
+    const wire: AuthResult = { token: 't', session_id: 's', user: { id: 'u', name: 'n' } };
+    expect(Object.keys(wire).sort()).toEqual(['session_id', 'token', 'user']);
+    // Mutation teeth: `wire` is typed `AuthResult`, so camelCasing a field in
+    // src/auth.ts breaks the typecheck AND, once the literal follows the
+    // rename, reddens this pin — the casing law can only move by an explicit
+    // edit of the expected list below, never silently.
+    expect(Object.keys(wire).filter((key) => /[A-Z]/.test(key))).toEqual([]);
   });
 });
 
