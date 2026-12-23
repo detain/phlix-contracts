@@ -3,4 +3,9 @@ coverage
 *.tsbuildinfo
 .caliber/
 .opencode/
-.claude/
+# Narrowed (phlix-contracts-006): the blanket `.claude/` ignored the whole
+# directory while committed docs treat .claude/rules/*.md as part of the
+# move-set, so the wire-parity law file was un-honor-able on a fresh clone.
+# Only the rules/ directory is estate content; the rest stays ignored.
+.claude/*
+!.claude/rules/
