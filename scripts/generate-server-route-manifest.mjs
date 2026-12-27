@@ -72,6 +72,23 @@ const MANIFEST_SOURCES = [
 const HTTP_VERBS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 
 /**
+ * The entry parser's verb column, BUILT FROM `HTTP_VERBS` (phlix-contracts-030).
+ *
+ * Before this, the parser matched its own inline copy of the verb set while
+ * `HTTP_VERBS` drove the boundary whitelist below and the emitted `HttpMethod`
+ * union: a verb added to the single source was rejected by the parser's stale
+ * copy first, with a misattributed "unparseable manifest entry" naming a shape
+ * problem the entry did not have. Deriving the alternation from the array makes
+ * one list govern parse, validation and emit, so a new verb now reaches the
+ * validation layer that actually decides verbs.
+ *
+ * `join('|')` over bare uppercase words is a literal alternation — none of them
+ * carries a regex metacharacter — and the alternation order is the array order,
+ * so the derived pattern matches exactly what the inline one did.
+ */
+const ENTRY_VERB_RE = new RegExp('^(' + HTTP_VERBS.join('|') + ') (\\S+)');
+
+/**
  * Extract one `private const ROUTE_MANIFEST = [ ... ];` block.
  *
  * Entries are PHP string-literal expressions, possibly concatenated across
@@ -124,7 +141,7 @@ function extractManifest(phpSource, fileLabel) {
     }
 
     return entries.map((entry) => {
-        const match = entry.match(/^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) (\S+)/);
+        const match = entry.match(ENTRY_VERB_RE);
         if (!match) {
             throw new Error(`${fileLabel}: unparseable manifest entry: ${entry}`);
         }
