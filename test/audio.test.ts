@@ -104,6 +104,53 @@ describe('pickDefaultAudio', () => {
     expect(result).toBe(0);
   });
 
+  // ---- contracts-012 discriminating pins (primary-subtag equality) ----
+
+  it('discriminates an "enx" row from a real "en" row: preference "en" picks the en row (contracts-012)', () => {
+    // Arrange - the prefix hazard: startsWith('en') matched 'enx' first,
+    // so an 'enx' (English sign language) row stole a real 'en' row.
+    const tracks: AudioTrack[] = [
+      track('t1', 'enx', 0),
+      track('t2', 'en', 1),
+    ];
+
+    // Act
+    const result = pickDefaultAudio(tracks, ['en']);
+
+    // Assert - the real 'en' row at index 1, not the 'enx' row at 0
+    expect(result).toBe(1);
+  });
+
+  it('matches a full-tag track by primary subtag: "en-US" track satisfies preference "en" (contracts-012)', () => {
+    // Arrange - the arm a naive `tag === pref` equality would break: the
+    // track carries the region subtag, the preference does not.
+    const tracks: AudioTrack[] = [
+      track('t1', 'fr-FR', 0),
+      track('t2', 'en-US', 1),
+    ];
+
+    // Act
+    const result = pickDefaultAudio(tracks, ['en']);
+
+    // Assert - primary subtag of 'en-US' equals 'en'
+    expect(result).toBe(1);
+  });
+
+  it('selects the "enx" row when the preference itself is "enx" (contracts-012)', () => {
+    // Arrange - same pair as the first pin, preference flipped: the cure is
+    // equality, not a ban on 'enx'.
+    const tracks: AudioTrack[] = [
+      track('t1', 'enx', 0),
+      track('t2', 'en', 1),
+    ];
+
+    // Act
+    const result = pickDefaultAudio(tracks, ['enx']);
+
+    // Assert - the enx row is selected by its own primary subtag
+    expect(result).toBe(0);
+  });
+
   // ---- Negative tests (failure/edge cases) ----
 
   it('returns 0 when tracks array is empty', () => {

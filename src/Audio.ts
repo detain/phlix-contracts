@@ -11,8 +11,11 @@ import type { AudioTrack } from './playback.js';
  *
  * Iterates through the user's preferred languages in order and returns the
  * index of the first audio track whose language matches. Language matching
- * is case-insensitive and uses the primary language subtag (e.g., "en-US"
- * matches "en"). Falls back to the first track (index 0) if no match is found.
+ * is case-insensitive and compares the PRIMARY language subtag of the track
+ * tag against the preference's primary subtag by EQUALITY (e.g., "en-US"
+ * matches "en", and "enx" never matches "en" — a prefix test would let an
+ * "enx" row steal a real "en" row, contracts-012). Falls back to the first
+ * track (index 0) if no match is found.
  *
  * S404: retyped from the `StreamAudioTrack` DB mirror to the playback-info
  * WIRE `AudioTrack` (playback.ts) — the documented input ("tracks from
@@ -40,8 +43,14 @@ export function pickDefaultAudio(
     // least one segment — a language invariant, asserted rather than given a
     // runtime `??` arm the emitted JS could never take (keeps the bundle byte-identical).
     const normalizedPref = prefLang.toLowerCase().split('-')[0]!; // 'en-US' -> 'en'
+    // contracts-012: compare PRIMARY SUBTAGS for equality. The previous
+    // `startsWith(normalizedPref)` tested the preference against the track's
+    // FULL tag, so preference 'en' selected a track tagged 'enx' (English sign
+    // language) and first-match-wins let an 'enx' row steal a real 'en' row.
+    // The `?.` stays: a hand-built array can carry a language-less hole, and
+    // `undefined === normalizedPref` is false, so such a row is skipped.
     const idx = tracks.findIndex(t =>
-      t.language?.toLowerCase().startsWith(normalizedPref)
+      t.language?.toLowerCase().split('-')[0] === normalizedPref
     );
     if (idx !== -1) return idx;
   }

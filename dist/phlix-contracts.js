@@ -669,7 +669,7 @@ function sa(e, t) {
 	for (let n of t) {
 		let t = n.toLowerCase().split("-")[0], r = e.findIndex((e) => {
 			var n;
-			return (n = e.language) == null ? void 0 : n.toLowerCase().startsWith(t);
+			return ((n = e.language) == null ? void 0 : n.toLowerCase().split("-")[0]) === t;
 		});
 		if (r !== -1) return r;
 	}
