@@ -90,10 +90,16 @@ jobs:
 
   # phlix-contracts-037 optional half, SHIPPED BY REQUEST: the error-cite
   # tripwire gets a SCHEDULED REPORT so drift becomes visible without a
-  # human remembering. It stays REPORT-ONLY (continue-on-error) by policy:
-  # ci.yml's 'verify:cites is deliberately NOT a step here' refers to the
-  # PUSH-GATED suite staying unblocked by sibling-tree cite movement, and
-  # that decision stands — this job never reddens a PR or a push.
+  # human remembering. phlix-contracts-028 closed the hole in that design:
+  # the leg was report-only with its exit status swallowed, so a drift sweep
+  # printed 73 lines nobody was obliged to read and the run still reported
+  # green. It now HARD-FAILS — verify:cites exits 1 on problems>0, so drift
+  # reddens the
+  # scheduled run. The ci.yml doctrine is UNCHANGED: 'verify:cites is
+  # deliberately NOT a step here' (ci.yml:8) refers to the PUSH-GATED suite
+  # staying unblocked by sibling-tree cite movement, and that decision
+  # stands — this job fires only on the Monday schedule and manual dispatch
+  # (see the trigger block above), so it can never redden a PR or a push.
   cites-report:
     runs-on: ubuntu-26.04
     steps:
@@ -109,6 +115,8 @@ jobs:
             || { echo "::error::could not fetch phlix-server master"; exit 1; }
           git clone --depth 1 https://github.com/detain/phlix-hub.git ../phlix-hub \
             || { echo "::error::could not fetch phlix-hub master"; exit 1; }
-      - name: verify:cites (report-only)
-        continue-on-error: true
+      - name: verify:cites (hard fail on drift — phlix-contracts-028)
+        # No error-swallowing flag on this step: its exit status IS the job's
+        # verdict (verify:cites exits 1 when problems>0), so drift reddens the
+        # scheduled run instead of landing in a log nobody is obliged to read.
         run: npm run verify:cites

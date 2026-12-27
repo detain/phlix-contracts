@@ -8,8 +8,9 @@
  *  dispatch-only triggers (a currency gate that only runs on push misses
  *  its defect class), anonymous fail-loud sibling clones, the Node generator
  *  writing ONLY to RUNNER_TEMP (never overwriting committed src), every
- *  action full-SHA-pinned, the report-only cites job carrying
- *  continue-on-error, and — the keystone — the workflow's --expected-md5
+ *  action full-SHA-pinned, the scheduled cites job HARD-FAILING on drift
+ *  (phlix-contracts-028 — it used to carry continue-on-error), and — the
+ *  keystone — the workflow's --expected-md5
  *  literal EQUALS the md5 of the real committed dist JSON, so the pin can
  *  never rot silently (same computation as CS22 in routeManifest.test.ts).
  *
@@ -126,15 +127,22 @@ describe('route-currency workflow wiring (static pins)', () => {
     }
   });
 
-  it('keeps the cites job report-only and ci.yml doctrine intact', () => {
+  it('keeps the cites job HARD-FAILING on drift and ci.yml doctrine intact', () => {
+    // phlix-contracts-028: the leg shipped REPORT-ONLY (continue-on-error:
+    // true), which made the scheduled sweep ignorable — 73 drift lines
+    // printed and the run still reported green. The pin below is the mirror
+    // of that defect: it asserts the swallowing flag is GONE from the whole
+    // cites-report job, so the posture can never silently regress.
     const section = workflow.slice(workflow.indexOf('cites-report:'));
     expect(section.length).toBeGreaterThan(0);
-    expect(section).toContain('continue-on-error: true');
     expect(section).toContain('npm run verify:cites');
-    // phlix-contracts-037 ships its scheduled REPORT half; the push-gated
-    // 'not a step here' decision in ci.yml explicitly STANDS.
+    expect(section).not.toContain('continue-on-error');
+    // phlix-contracts-037's REPORT half still ships, and the push-gated
+    // 'not a step here' decision in ci.yml explicitly STANDS: the hard-fail
+    // leg lives in a schedule/dispatch-only workflow, never in push CI.
     const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
     expect(ci).toContain('deliberately NOT a step here');
+    expect(workflow).not.toMatch(/^ {2}(push|pull_request):$/m);
   });
 
   it('carries the anti-lookalike gate token in the script body', () => {
