@@ -118,7 +118,11 @@ export interface MediaItemRatingSource {
  */
 export function pickDisplayRating(item: MediaItemRatingSource): number | null {
   // P1-S1 denormalized column — preferred path, indexed for sort/filter
-  if (item.rating_score !== undefined && item.rating_score !== null) {
+  // Guard with a typeof check (contracts-013): a raw fetched row can smuggle a
+  // non-numeric value (e.g. an MPAA content-rating string like 'PG-13') into
+  // rating_score. Only a real number is accepted here; anything else falls
+  // through to the legacy arm and then null, keeping the number|null promise.
+  if (typeof item.rating_score === 'number') {
     return item.rating_score;
   }
 

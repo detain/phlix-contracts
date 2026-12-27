@@ -594,7 +594,7 @@ function ai(e) {
 // src/Rating.ts
 function oi(e) {
 	var t;
-	if (e.rating_score !== void 0 && e.rating_score !== null) return e.rating_score;
+	if (typeof e.rating_score == "number") return e.rating_score;
 	let n = (t = e.metadata_json) == null ? void 0 : t.rating;
 	return typeof n == "number" ? n : null;
 }

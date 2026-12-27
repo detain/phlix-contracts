@@ -162,6 +162,35 @@ describe('pickDisplayRating', () => {
     expect(result).toBeNull();
   });
 
+  it('falls through to metadata_json.rating when rating_score smuggles an MPAA string (contracts-013)', () => {
+    // Arrange — a raw fetched row can carry a content rating in the denormalized
+    // column. The typeof guard on the primary arm must reject it so the legacy
+    // arm still gets its turn. Cast because the signature promises number|null.
+    const item = {
+      rating_score: 'PG-13',
+      metadata_json: { rating: 7.2 },
+    } as unknown as MediaItemRatingSource;
+
+    // Act
+    const result = pickDisplayRating(item);
+
+    // Assert
+    expect(result).toBe(7.2);
+  });
+
+  it('returns null when rating_score smuggles an MPAA string and there is no numeric metadata (contracts-013)', () => {
+    // Arrange — the string must not escape under the number|null signature.
+    const item = {
+      rating_score: 'PG-13',
+    } as unknown as MediaItemRatingSource;
+
+    // Act
+    const result = pickDisplayRating(item);
+
+    // Assert
+    expect(result).toBeNull();
+  });
+
   it('skips non-numeric values in metadata_json.rating (e.g. boolean)', () => {
     // Arrange — deliberately pass a boolean to verify it is rejected at runtime.
     // Use `as unknown as` because the type intentionally excludes boolean; the
