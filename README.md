@@ -80,7 +80,7 @@ const errorCodes = require('@phlix/contracts/dist/error-codes.json');
 - **`@phlix/contracts/routeManifest` ships the full bundle, not a standalone
   chunk.** Its `import`/`require` conditions resolve to the same whole-package
   bundles the root export uses (`dist/phlix-contracts.js` — 44,063 B at this
-  writing — and `dist/phlix-contracts.umd.cjs`), because the build has one
+  writing — and `dist/phlix-contracts.cjs`), because the build has one
   lib entry; an `isServedRoute` import therefore references the module graph
   that carries the full 436-tuple table. Bundler consumers tree-shake the
   unused exports away; unbundled Node/CJS and Metro consumers pay the real
@@ -204,7 +204,7 @@ Registry provenance, deliberately:
   entries that move registry bytes carry this standing line.
 - **Emitted-bundle syntax ceiling**: `vite.config.ts` pins
   `build.target: 'es2019'`, so `dist/phlix-contracts.js` and
-  `dist/phlix-contracts.umd.cjs` never exceed ES2019 syntax — TV webview
+  `dist/phlix-contracts.cjs` never exceed ES2019 syntax — TV webview
   consumers may load the committed `dist/` bundles directly.
 - `src/routeManifest.generated.ts`, `dist/mcp-scopes.json`,
   `dist/error-codes.json` and

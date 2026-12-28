@@ -35,7 +35,7 @@ export default defineConfig({
       entry: resolve(configDir, 'src/index.ts'),
       name: 'PhlixContracts',
       formats: ['es', 'cjs'],
-      fileName: (format) => `phlix-contracts.${format === 'es' ? 'js' : 'umd.cjs'}`,
+      fileName: (format) => `phlix-contracts.${format === 'es' ? 'js' : 'cjs'}`,
     },
     sourcemap: true,
   },

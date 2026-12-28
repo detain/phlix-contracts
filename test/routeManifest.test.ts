@@ -553,7 +553,7 @@ describe('isServedRoute — packaged surface (exports hygiene, LW-070)', () => {
     expect(entry, 'package.json exports is missing the ./routeManifest subpath').toBeDefined();
     expect(entry.types).toBe('./dist/routeManifest.d.ts');
     expect(entry.import).toBe('./dist/phlix-contracts.js');
-    expect(entry.require).toBe('./dist/phlix-contracts.umd.cjs');
+    expect(entry.require).toBe('./dist/phlix-contracts.cjs');
     for (const rel of [entry.types, entry.import, entry.require]) {
       expect(rel && existsSync(resolve(__dirname, '..', rel)), `${rel} is not committed`).toBe(true);
     }

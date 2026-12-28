@@ -4,14 +4,14 @@
   "version": "0.5.9",
   "description": "Framework-agnostic TypeScript REST/wire DTO types + tiny pure helpers for Phlix — the single source of truth for media, playback, auth, hub, library, and event shapes, the estate error-code registry, the server route manifest, and MCP scopes, shared across every Phlix client and both servers. Mirrors detain/phlix-shared and the server's JSON response shapes. No Vue/React/axios.",
   "type": "module",
-  "main": "./dist/phlix-contracts.umd.cjs",
+  "main": "./dist/phlix-contracts.cjs",
   "module": "./dist/phlix-contracts.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/phlix-contracts.js",
-      "require": "./dist/phlix-contracts.umd.cjs"
+      "require": "./dist/phlix-contracts.cjs"
     },
     "./dist/error-codes.json": "./dist/error-codes.json",
     "./dist/mcp-scopes.json": "./dist/mcp-scopes.json",
@@ -19,7 +19,7 @@
     "./routeManifest": {
       "types": "./dist/routeManifest.d.ts",
       "import": "./dist/phlix-contracts.js",
-      "require": "./dist/phlix-contracts.umd.cjs"
+      "require": "./dist/phlix-contracts.cjs"
     },
     "./package.json": "./package.json"
   },

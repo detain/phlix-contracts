@@ -18,6 +18,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- 🟠 **Changed** — the CJS artifact is renamed to tell the truth about its
+  format: `dist/phlix-contracts.umd.cjs` (+ `.map`) →
+  `dist/phlix-contracts.cjs` (+ `.map`) (contracts-021 /
+  phlix-contracts::S-ctr-013). The bundle was never UMD — `build.lib.formats`
+  emits `['es', 'cjs']`, so vite writes a plain CommonJS file and the only
+  global-ish token in it is the `name` field of the lib config, which is inert
+  for a `cjs` output. The `.umd.cjs` suffix therefore claimed a
+  global/AMD-capable artifact that no consumer could ever load as one, and
+  Node's own `require` condition does not care about the suffix. The rename is
+  a **public-surface** change: `package.json` `main` and both `exports`
+  `require` targets (`.` and `./routeManifest`) now name
+  `./dist/phlix-contracts.cjs`, `vite.config.ts` `fileName` emits it, and the
+  in-repo pin in `test/routeManifest.test.ts` was rotated with it so the
+  exports-map test cannot go green on a stale filename.
+  - Consumers: nothing to do. Nobody imports the literal filename — an estate
+    grep for `phlix-contracts\.umd` (excluding this repo, `node_modules` and
+    `reviews/`) finds only stale prose in `phlix-docs/docs/old/` and a
+    `.caliber` cache artifact, no importer — and every CJS consumer reaches the
+    file through `main`/`exports`, which moved in the same commit. A hidden
+    consumer that hard-codes the old path breaks loudly at resolution rather
+    than silently. The `import` condition, the `.d.ts` files and the
+    owner-frozen JSON trio are byte-untouched.
+  - Known pre-existing red, untouched and out of this step's Files: the same
+    dev-host-only `test/checkErrorCites.test.ts` stamped-totals leg recorded
+    above. This step renames build output and its pins; it neither causes nor
+    cures the cite drift.
+
 - 🟠 **Changed** — `isServedRoute` now mirrors the server's GET→HEAD dispatch
   fallback, and OPTIONS is documented as middleware-served (contracts-002 /
   phlix-contracts::S-ctr-002). The predicate consults a `METHOD_EQUIVALENCE`
