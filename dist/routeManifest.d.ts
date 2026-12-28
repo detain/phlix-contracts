@@ -19,6 +19,18 @@
  * `isServedRoute` below. Routing only — a listed tuple never means the caller
  * is PERMITTED; see the generated file's header.
  *
+ * Two verbs the server answers WITHOUT registering a tuple, so the predicate
+ * carries their law rather than the table (phlix-contracts-002). `HEAD` is
+ * genuinely served: `Router::dispatch()` falls back to the GET match and
+ * suppresses the body, so `isServedRoute('HEAD', path)` mirrors GET — the
+ * `METHOD_EQUIVALENCE` const below holds that law with its server-side
+ * coordinates. `OPTIONS` is NOT served by routing at all: `CorsManager::
+ * preflightResponse()` answers an allowlisted-origin preflight with a 204
+ * BEFORE dispatch, so OPTIONS is middleware-served and never manifest-served.
+ * The two therefore read differently: a `HEAD` `false` means the path is not
+ * served, while an `OPTIONS` `false` is the correct manifest answer and says
+ * nothing about whether the server replies to the verb.
+ *
  * @copyright 2026 Joe Huss <detain@interserver.net>
  * @license MIT
  */
@@ -33,10 +45,12 @@ export { SERVER_ROUTE_MANIFEST, SERVER_ROUTE_MANIFEST_PROVENANCE, } from './rout
  * `GET /api/v1/media/{id}/not-a-route` (sibling-wildcard absorption: the
  * S276/S279/S280 defect family this package exists to prevent).
  *
- * A `method` the manifest never registers (an empty group, or a value
- * outside `HttpMethod` arriving from an untyped caller) serves nothing and
- * returns false — the same answer the pre-grouping-free scan gave; the
- * exhaustive differential pin in `test/routeManifest.test.ts` is what keeps
- * the grouping from ever changing that meaning.
+ * A `method` the manifest never registers — an empty group, or a value
+ * outside `HttpMethod` arriving from an untyped caller — serves nothing and
+ * returns false, except where `METHOD_EQUIVALENCE` resolves it to a verb that
+ * does (HEAD→GET, the one arm that reads the server's dispatch law rather
+ * than its tuple list). Every other answer is the one the pre-grouping-free
+ * scan gave; the exhaustive differential pin in `test/routeManifest.test.ts`
+ * is what keeps the grouping and the equivalence from ever changing it.
  */
 export declare function isServedRoute(method: HttpMethod, concretePath: string): boolean;

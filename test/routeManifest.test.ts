@@ -337,8 +337,14 @@ describe('isServedRoute — method-keyed pre-grouping agrees with the full-table
     return anchored;
   }
   function oracleIsServed(method: HttpMethod, concretePath: string): boolean {
+    // The SERVER's law restated from scratch, sharing nothing with src's
+    // `METHOD_EQUIVALENCE` map: Router.php answers a HEAD by re-running the
+    // GET match with the body suppressed, so a HEAD probe is asked here as a
+    // GET probe. OPTIONS is deliberately NOT folded in — CorsManager answers
+    // preflight before routing, so no tuple serves it (phlix-contracts-002).
+    const routed: HttpMethod = method === 'HEAD' ? 'GET' : method;
     return SERVER_ROUTE_MANIFEST.some(
-      ([m, template]) => m === method && oracleAnchored(template).test(concretePath),
+      ([m, template]) => m === routed && oracleAnchored(template).test(concretePath),
     );
   }
 
@@ -412,6 +418,120 @@ describe('isServedRoute — method-keyed pre-grouping agrees with the full-table
     const unregistered = 'TRACE' as unknown as HttpMethod;
     for (const [, template] of SERVER_ROUTE_MANIFEST) {
       expect(isServedRoute(unregistered, template)).toBe(false);
+    }
+  });
+});
+
+describe('isServedRoute — HEAD mirrors GET; OPTIONS is middleware-served, never manifest-served (phlix-contracts-002)', () => {
+  // The server registers neither verb, so the table alone answers both
+  // WRONG in opposite directions. Router.php's dispatch() falls through to
+  // dispatchAsHead() from its no-group arm (:337-338) and its
+  // no-pattern-matched arm (:365-366), so every GET path really is served
+  // under HEAD; CorsManager::preflightResponse() (:169-181) answers an
+  // allowlisted-origin OPTIONS with a 204 BEFORE routing, so OPTIONS is
+  // answered out-of-band and never by a tuple. Clients existence-gate on
+  // this predicate, which is why the difference has to be pinned here rather
+  // than left to each consumer's paraphrase.
+  const GET_TEMPLATES = new Set(
+    SERVER_ROUTE_MANIFEST.filter(([m]) => m === 'GET').map(([, template]) => template),
+  );
+
+  it('registers neither HEAD nor OPTIONS — the equivalence is the only HEAD authority', () => {
+    // Shape guard, not decoration: if a future regen ever emits HEAD tuples,
+    // src's GET→HEAD arm stops being the sole reason HEAD answers true and a
+    // double-served verb needs re-reading rather than both rules firing. The
+    // committed manifest is contract-frozen byte-ident (a03f7dfd), so this
+    // also proves the cure changed the MATCHING law and not the wire table.
+    // Collected as strings because the table's own literal union already
+    // excludes both verbs — `m === 'HEAD'` is a TS2367 here, which is the
+    // compile-time face of the same fact asserted at runtime.
+    const registered = new Set<string>(SERVER_ROUTE_MANIFEST.map(([m]) => m));
+    expect([...registered].sort()).toEqual(['DELETE', 'GET', 'PATCH', 'POST', 'PUT']);
+    expect(registered.has('HEAD')).toBe(false);
+    expect(registered.has('OPTIONS')).toBe(false);
+  });
+
+  it('answers HEAD exactly as it answers GET on every registered path', () => {
+    // The seat's differential pin, stated universally rather than per-verb so
+    // a HEAD that leaks onto a POST-only path fails here, not in a client.
+    for (const [, template] of SERVER_ROUTE_MANIFEST) {
+      expect(isServedRoute('HEAD', template), template).toBe(isServedRoute('GET', template));
+    }
+  });
+
+  it('serves every GET tuple under HEAD (the 404s this seat exists to kill)', () => {
+    expect(GET_TEMPLATES.size).toBeGreaterThan(0);
+    for (const template of GET_TEMPLATES) {
+      expect(isServedRoute('HEAD', template), template).toBe(true);
+    }
+  });
+
+  it('never answers HEAD true where GET answers false, across the whole probe corpus', () => {
+    // The seat's "false HEADs only where GET is false" clause. Stated as an
+    // implication over every path the predicate can be asked about, NOT as
+    // "POST/PUT/PATCH/DELETE tuple paths are HEAD-false": that premise is
+    // simply wrong on this manifest. `/api/v1/admin/plugins/install` is a POST
+    // tuple, yet GET serves it too because the GET tuple
+    // `/api/v1/admin/plugins/{id}` matches it as a concrete path — the same
+    // trap the oracle describe warns about ("a variant genuinely IS served by
+    // some other tuple"). So HEAD may legitimately be true on a path
+    // registered under another verb; what it may never do is exceed GET.
+    const corpus = new Set<string>([...GET_TEMPLATES]);
+    for (const [, template] of SERVER_ROUTE_MANIFEST) {
+      corpus.add(template);
+      for (const variant of [`${template}/NOT-A-ROUTE`, `${template}/`, `${template}//`]) {
+        corpus.add(variant);
+      }
+    }
+    for (const path of ['', '/', '//', '/api', '/api/', 'api/v1', '/health/', '?x=1']) {
+      corpus.add(path);
+    }
+    let headTrue = 0;
+    let getTrue = 0;
+    for (const path of corpus) {
+      const get = isServedRoute('GET', path);
+      const head = isServedRoute('HEAD', path);
+      expect(head, path).toBe(get);
+      if (get) {
+        getTrue += 1;
+      }
+      if (head) {
+        headTrue += 1;
+      }
+    }
+    // Both arms must actually be exercised, or the equivalence is vacuous: a
+    // corpus of nothing but unserved paths would pass a stub that always
+    // returned false, and one that always returned true would pass too.
+    expect(getTrue).toBeGreaterThan(0);
+    expect(corpus.size - getTrue).toBeGreaterThan(0);
+    expect(headTrue).toBe(getTrue);
+  });
+
+  it('keeps the absorbing shapes unserved under HEAD exactly as under GET', () => {
+    // The equivalence must not smuggle back the S276/S279/S280 defect family:
+    // `{param}` still spans one segment when HEAD arrives.
+    for (const template of GET_TEMPLATES) {
+      for (const path of [
+        `${template}/NOT-A-ROUTE`,
+        `${template}/deeper/still`,
+        `${template}/`,
+        `${template}//`,
+      ]) {
+        expect(isServedRoute('HEAD', path), path).toBe(isServedRoute('GET', path));
+      }
+    }
+  });
+
+  it('serves nothing under OPTIONS: preflight is CorsManager, not routing', () => {
+    // The documented out-of-band arm. `isServedRoute('OPTIONS', …)` answers a
+    // MANIFEST question and stays false for every path; whether the server
+    // replies to the verb is decided by the origin allowlist upstream, which
+    // this package must not pretend to model.
+    for (const [, template] of SERVER_ROUTE_MANIFEST) {
+      expect(isServedRoute('OPTIONS', template), template).toBe(false);
+    }
+    for (const path of ['', '/', '/api/v1/media/item-1', '/health']) {
+      expect(isServedRoute('OPTIONS', path), path).toBe(false);
     }
   });
 });

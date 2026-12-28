@@ -19,6 +19,18 @@
  * `isServedRoute` below. Routing only — a listed tuple never means the caller
  * is PERMITTED; see the generated file's header.
  *
+ * Two verbs the server answers WITHOUT registering a tuple, so the predicate
+ * carries their law rather than the table (phlix-contracts-002). `HEAD` is
+ * genuinely served: `Router::dispatch()` falls back to the GET match and
+ * suppresses the body, so `isServedRoute('HEAD', path)` mirrors GET — the
+ * `METHOD_EQUIVALENCE` const below holds that law with its server-side
+ * coordinates. `OPTIONS` is NOT served by routing at all: `CorsManager::
+ * preflightResponse()` answers an allowlisted-origin preflight with a 204
+ * BEFORE dispatch, so OPTIONS is middleware-served and never manifest-served.
+ * The two therefore read differently: a `HEAD` `false` means the path is not
+ * served, while an `OPTIONS` `false` is the correct manifest answer and says
+ * nothing about whether the server replies to the verb.
+ *
  * @copyright 2026 Joe Huss <detain@interserver.net>
  * @license MIT
  */
@@ -68,6 +80,28 @@ for (const [method, template] of SERVER_ROUTE_MANIFEST) {
 }
 
 /**
+ * Verbs the server serves through a mechanism the tuple table cannot record,
+ * stated as the method whose group they share (phlix-contracts-002).
+ *
+ * `HEAD` is the only entry, and it is a genuine "served", not a courtesy:
+ * phlix-server registers ZERO HEAD tuples, yet `src/Server/Http/Router.php`
+ * answers HEAD for every GET path — `dispatch()` falls through to
+ * `dispatchAsHead()` from BOTH the no-group arm (:337-338) and the
+ * no-pattern-matched arm (:365-366), re-running the GET match with the body
+ * suppressed per RFC 7231. Read straight from the table, HEAD was `false` for
+ * all 238 GET tuples while GET was `true`: an existence-gate that told
+ * clients a route their HEAD request would reach did not exist.
+ *
+ * `OPTIONS` is deliberately ABSENT rather than mapped. `CorsManager::
+ * preflightResponse()` (:169-181) answers an allowlisted-origin preflight
+ * with a 204 BEFORE routing, so OPTIONS is middleware-served and has no
+ * manifest group to share; pointing it at GET would invent tuples the server
+ * never registers and let the predicate claim routing serves a verb it does
+ * not. Its `false` is the honest manifest answer.
+ */
+const METHOD_EQUIVALENCE = new Map<HttpMethod, HttpMethod>([['HEAD', 'GET']]);
+
+/**
  * The client-side matching law: `concretePath` is served by the manifest
  * under `method` ONLY by a tuple-exact match — anchored, `{param}` spans
  * exactly one path segment, never a substring, never a prefix. This is what
@@ -75,14 +109,16 @@ for (const [method, template] of SERVER_ROUTE_MANIFEST) {
  * `GET /api/v1/media/{id}/not-a-route` (sibling-wildcard absorption: the
  * S276/S279/S280 defect family this package exists to prevent).
  *
- * A `method` the manifest never registers (an empty group, or a value
- * outside `HttpMethod` arriving from an untyped caller) serves nothing and
- * returns false — the same answer the pre-grouping-free scan gave; the
- * exhaustive differential pin in `test/routeManifest.test.ts` is what keeps
- * the grouping from ever changing that meaning.
+ * A `method` the manifest never registers — an empty group, or a value
+ * outside `HttpMethod` arriving from an untyped caller — serves nothing and
+ * returns false, except where `METHOD_EQUIVALENCE` resolves it to a verb that
+ * does (HEAD→GET, the one arm that reads the server's dispatch law rather
+ * than its tuple list). Every other answer is the one the pre-grouping-free
+ * scan gave; the exhaustive differential pin in `test/routeManifest.test.ts`
+ * is what keeps the grouping and the equivalence from ever changing it.
  */
 export function isServedRoute(method: HttpMethod, concretePath: string): boolean {
-  const templates = ROUTES_BY_METHOD.get(method);
+  const templates = ROUTES_BY_METHOD.get(METHOD_EQUIVALENCE.get(method) ?? method);
   if (templates === undefined) {
     return false;
   }

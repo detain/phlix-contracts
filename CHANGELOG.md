@@ -18,6 +18,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- 🟠 **Changed** — `isServedRoute` now mirrors the server's GET→HEAD dispatch
+  fallback, and OPTIONS is documented as middleware-served (contracts-002 /
+  phlix-contracts::S-ctr-002). The predicate consults a `METHOD_EQUIVALENCE`
+  lookup before reading a method's group, so `isServedRoute('HEAD', path)`
+  returns exactly what GET returns. Before this, a `HEAD` probe fell into the
+  never-registered-method arm and answered `false` for all 238 GET tuples while
+  the server genuinely serves each of them: `Router::dispatch()` falls through
+  to `dispatchAsHead()` from both its no-group arm
+  (`src/Server/Http/Router.php:337-338`) and its no-pattern-matched arm
+  (`:365-366`). Clients existence-gate on this predicate, so every one of them
+  was told a reachable route did not exist.
+  - `OPTIONS` is deliberately NOT folded in. `CorsManager::preflightResponse()`
+    (`src/Server/Http/Middleware/CorsManager.php:169-181`) answers an
+    allowlisted-origin preflight with a 204 BEFORE routing, so OPTIONS is
+    middleware-served and never manifest-served; mapping it onto GET would
+    invent tuples the server does not register. Its `false` stays the honest
+    manifest answer and the module docblock now says so.
+  - Tests: the pre-grouping oracle in `test/routeManifest.test.ts` restates the
+    server's law independently (HEAD asked as GET), so the existing
+    `ALL_METHODS` sweep pins the fallback instead of contradicting it. Six new
+    rows cover the seat's differential pin, the HEAD/OPTIONS-absent shape guard
+    and the absorbing shapes under HEAD. One expectation was corrected while
+    writing them: a path registered only under POST can still be GET-served by
+    another tuple's `{param}`, so "HEAD false on non-GET tuples" is a false
+    premise — the pin is stated as "HEAD never exceeds GET".
+  - NOTE-contract kept: `dist/server-route-manifest.json` is byte-ident
+    (`a03f7dfd`, 436 tuples, zero HEAD/OPTIONS) — the cure is in the
+    hand-written companion only, no new wire codes, and consumers need no code
+    change. Regenerated `dist/` in the same commit carries the widened
+    predicate in both bundles, their maps and `routeManifest.d.ts`.
+  - Known pre-existing red, untouched and out of this step's Files: the
+    dev-host-only `test/checkErrorCites.test.ts` stamped-totals leg reports 73
+    DRIFT lines because the sibling hub/srv checkouts on this host have moved
+    past the `src/errors.ts` cite stamps. That leg self-skips without the
+    checkouts (CI is unaffected), it is the banked S-contracts-19 / WAVE-3
+    cite duty first recorded in `e7df2894`, and `src/errors.ts` is locked by
+    S-ctr-012 — so it is not this row's to cure.
+
 - 🔴 **BREAKING** — `removed`: the fabricated DB-mirror pair `AudioTrack.ts` /
   `SubtitleTrack.ts` is deleted outright, taking the exported
   `StreamAudioTrack` / `StreamSubtitleTrack` interfaces and their
