@@ -160,7 +160,14 @@ export interface JwtClaims {
     exp: number;
     /** Not-before, UNIX seconds. Optional. */
     nbf?: number | null;
-    type: string;
+    /**
+     * Closed token kind (S-ctr-003 / contracts-010): one of {@link JwtType}.
+     * Server evidence: `phlix-shared/src/Auth/JwtClaims.php:92-93` declares only
+     * `TYPE_ACCESS`/`TYPE_REFRESH`, and every mint site in both servers passes
+     * one of them (`phlix-server/src/Auth/JwtHandler.php:299,337`;
+     * `phlix-hub/src/Auth/JwtHandler.php:291,323`).
+     */
+    type: JwtType;
     /** Refresh-only token identifier. Optional. */
     jti?: string | null;
     /** Permissions list, e.g. `["library:read","playback:write"]`. */

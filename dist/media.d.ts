@@ -66,6 +66,22 @@ export interface ProductionCompany {
 /** Ordered key set of {@link ProductionCompany} (S-contracts-02 / -002). */
 export declare const PRODUCTION_COMPANY_KEYS: readonly ["name", "logo_url", "origin_country"];
 /**
+ * The closed `media_streams.stream_type` vocabulary (S-ctr-003 /
+ * contracts-010). Membership is the server ENUM verbatim —
+ * `migrations/001_initial_schema.sql:62`: `ENUM('video','audio','subtitle')`,
+ * never widened by any later migration — and every writer confirms it: the
+ * scanner drops anything outside these three before INSERT
+ * (`src/Media/Library/MediaScanner.php:2677-2679`, "data/attachment streams
+ * have no playable track") and the subtitle fetcher writes `'subtitle'`
+ * (`src/Media/Subtitles/SubtitleFetchService.php:362`).
+ *
+ * Landmine: DISTINCT from `StreamType` in `StreamSession.ts` — that names the
+ * `active_streams.stream_type` ENUM (`direct`/`transcode`/`relay`, delivery
+ * mode), a different column on a different table. Do not conflate.
+ */
+export declare const MEDIA_STREAM_TYPES: readonly ["video", "audio", "subtitle"];
+export type MediaStreamType = (typeof MEDIA_STREAM_TYPES)[number];
+/**
  * A media stream row (video/audio/subtitle) from the `media_streams` table,
  * surfaced verbatim on the DETAIL endpoint under `streams[]`.
  */
@@ -73,8 +89,8 @@ export interface MediaStream {
     id: string;
     media_item_id: string;
     stream_index: number;
-    /** e.g. "video" | "audio" | "subtitle" (server `stream_type` column). */
-    stream_type: string;
+    /** Closed ENUM: `video` | `audio` | `subtitle` (see {@link MediaStreamType}). */
+    stream_type: MediaStreamType;
     codec: string;
     language: string | null;
     bitrate: number | null;

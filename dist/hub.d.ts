@@ -64,8 +64,15 @@ export interface ServerInfoDto {
     version: string;
     /** UNIX seconds. Null when never reached out. */
     lastSeenAt: number | null;
-    /** One of ServerStatus. */
-    status: string;
+    /**
+     * Closed hub ENUM (S-ctr-003 / contracts-010): one of {@link ServerStatus}.
+     * Server evidence: `phlix-hub/migrations/002_servers.sql:18` declares
+     * `status ENUM('online','offline','claiming','disabled')` — the four
+     * `ServerInfoDto::STATUS_*` members verbatim — and `toPayload()` surfaces
+     * that column. (The PHP `fromPayload()` treats STATUS_* as conventions, not
+     * gates; the column is the gate.)
+     */
+    status: ServerStatus;
     /** Last known reachable hostnames. */
     hostnameCandidates: string[];
     /** Whether a WSS reverse tunnel is currently open. */

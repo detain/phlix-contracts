@@ -12,6 +12,7 @@
  *     plugin aliases.
  * @copyright 2026 Joe Huss <detain@interserver.net>
  */
+import type { MediaType } from './media.js';
 /** Common base every PSR-14 event carries (`AbstractEvent::$timestamp`). */
 export interface PhlixEvent {
     /** UNIX seconds at event construction time. */
@@ -66,7 +67,17 @@ export interface MediaItemAddedEvent extends PhlixEvent {
     mediaItemId: string;
     libraryId: string;
     path: string;
-    type: string;
+    /**
+     * Closed union (S-ctr-003 / contracts-010): the `media_items.type` ENUM the
+     * scanner dispatches verbatim. Server evidence: both dispatch sites pass the
+     * persisted row's type (`phlix-server/src/Media/Library/MediaScanner.php:3815`,
+     * `src/Media/Music/MusicLibraryScanner.php:4001`), and that column's ENUM —
+     * `migrations/001_initial_schema.sql:45` widened by `011_music_library.sql:18`
+     * and `034_media_items_type_audiobook.sql:41` — is exactly the 13
+     * {@link MediaType} members. The PHP docblock's `image` is the scanner-side
+     * label that never reaches the wire (see the media.ts landmine / server#527).
+     */
+    type: MediaType;
 }
 export interface MediaItemUpdatedEvent extends PhlixEvent {
     mediaItemId: string;

@@ -167,6 +167,45 @@ export interface TranscodeSubtitleTrack {
 }
 
 /**
+ * The closed `transcode_jobs.status` vocabulary (S-ctr-003 / contracts-010).
+ * Membership is the server ENUM verbatim — `phlix-server`
+ * `migrations/001_initial_schema.sql:120`: `ENUM('queued','running',
+ * 'completed','failed','cancelled')` — mirrored by `TranscodeManager::STATUS_*`
+ * (`src/Media/Transcoding/TranscodeManager.php:717-721`).
+ *
+ * Disposition notes from the class's own SH-022 table (verified at execution
+ * against the const block, :700-721): `'queued'` is the enum DEFAULT but is
+ * never written by current code (the on-demand INSERT seeds `'completed'`
+ * directly); `'running'` is read-side today (cache normalisation default in
+ * `statusOf()`, the reaper's predecessor guard); `'cancelled'` is an enum
+ * member with no writer yet, pre-armed for a future cancel flow. PHP's
+ * `STATUS_PENDING = 'pending'` is deliberately NOT a member here: 'pending'
+ * is not in the column ENUM and nothing writes or reads it — it "cannot
+ * reach the wire" (the class keeps the constant for external API stability
+ * only, per its own comment).
+ */
+export const TRANSCODE_JOB_STATUS = {
+  QUEUED: 'queued',
+  RUNNING: 'running',
+  COMPLETED: 'completed',
+  FAILED: 'failed',
+  CANCELLED: 'cancelled',
+} as const;
+export type TranscodeJobStatus =
+  (typeof TRANSCODE_JOB_STATUS)[keyof typeof TRANSCODE_JOB_STATUS];
+
+/**
+ * What a `GET /api/v1/transcode/{jobId}/status` poll can report: every
+ * {@link TranscodeJobStatus} plus the documented `'not_found'` arm —
+ * `TranscodeManager::getJobReadiness()` returns `status: 'not_found'` when the
+ * job row does not exist (`src/Media/Transcoding/TranscodeManager.php:5652-5661`),
+ * a 200 readout, not an error envelope. The START response never carries it:
+ * `ensureHlsJob()` always returns a live (or freshly created) job row, so its
+ * `status` stays on the closed enum.
+ */
+export type TranscodeStatusReadout = TranscodeJobStatus | 'not_found';
+
+/**
  * Response from `POST /api/v1/media/{id}/transcode` (start / ensure job).
  * `variants` is the playable quality ladder; `null` only for a legacy pre-ABR
  * job (explicit key, so a client checks `!= null` rather than key absence).
@@ -186,7 +225,8 @@ export interface TranscodeStartResponse {
   hls_url: string;
   /** Signed DASH manifest URL, or null when the job published no manifest. */
   dash_url: string | null;
-  status: string;
+  /** Closed ENUM: the job row's status (see {@link TranscodeJobStatus}). */
+  status: TranscodeJobStatus;
   reused: boolean;
   subtitles: TranscodeSubtitleTrack[];
   variants: Rendition[] | null;
@@ -202,7 +242,8 @@ export interface TranscodeStartResponse {
  */
 export interface TranscodeStatusResponse {
   job_id: string;
-  status: string;
+  /** Job status plus the `'not_found'` readout arm — see {@link TranscodeStatusReadout}. */
+  status: TranscodeStatusReadout;
   segments: number;
   playlist_ready: boolean;
   progress: number;

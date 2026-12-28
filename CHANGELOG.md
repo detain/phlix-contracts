@@ -18,6 +18,68 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- 🟠 **Changed** — five open-string wire fields are narrowed to their closed
+  unions (contracts-010 / phlix-contracts::S-ctr-003). Type-level narrowing is
+  consumer-visible breaking under the `src/errors.ts` union-growth law, so each
+  field is disclosed below with the server evidence that fixes its membership.
+  No runtime code changed — these are `type`-position edits and the three
+  constant objects added alongside them are additive exports.
+  - `MediaStream.stream_type: string` → `MediaStreamType` (`'video' | 'audio' |
+    'subtitle'`). Server evidence: the `media_streams.stream_type` column is
+    `ENUM('video','audio','subtitle')` (`migrations/001_initial_schema.sql:62`)
+    and no later migration widens it; the scanner filters every other
+    `codec_type` out before INSERT (`src/Media/Library/MediaScanner.php:2677-
+    2679` — "data/attachment streams have no playable track") and the subtitle
+    fetcher writes `'subtitle'` (`src/Media/Subtitles/SubtitleFetchService.php:
+    362`). New `MEDIA_STREAM_TYPES` const carries the same set.
+  - `MediaItemAddedEvent.type: string` → `MediaType` (the 13-member union).
+    Server evidence: both dispatch sites pass the persisted row's type
+    (`src/Media/Library/MediaScanner.php:3815`,
+    `src/Media/Music/MusicLibraryScanner.php:4001`) and the
+    `media_items.type` ENUM those rows are written against is exactly the 13
+    members (`001_initial_schema.sql:45`, widened by `011_music_library.sql:18`
+    and `034_media_items_type_audiobook.sql:41`). The PHP constructor docblock's
+    `image` is a scanner-side label that never reaches the wire (server#527), so
+    it is not a member here either.
+  - `ServerInfoDto.status: string` → `ServerStatus` (`online | offline |
+    claiming | disabled`). Server evidence: the hub `servers.status` column is
+    `ENUM('online','offline','claiming','disabled')`
+    (`phlix-hub/migrations/002_servers.sql:18`) — the four
+    `ServerInfoDto::STATUS_*` members verbatim. (The PHP `fromPayload()` calls
+    STATUS_* "conventions, not gates"; the column is the gate.)
+  - `JwtClaims.type: string` → `JwtType` (`access | refresh`). Server evidence:
+    `phlix-shared/src/Auth/JwtClaims.php:92-93` declares only `TYPE_ACCESS` /
+    `TYPE_REFRESH`, and every mint in both servers passes one of them
+    (`phlix-server/src/Auth/JwtHandler.php:299,337`;
+    `phlix-hub/src/Auth/JwtHandler.php:291,323`).
+  - `TranscodeStartResponse.status` → `TranscodeJobStatus` and
+    `TranscodeStatusResponse.status` → `TranscodeStatusReadout` (that union plus
+    the documented `'not_found'` arm). Server evidence: the `transcode_jobs`
+    column is `ENUM('queued','running','completed','failed','cancelled')`
+    (`migrations/001_initial_schema.sql:120`), mirrored by
+    `TranscodeManager::STATUS_*` (`src/Media/Transcoding/TranscodeManager.php:
+    717-721`). The two shapes are deliberately NOT the same type:
+    `getJobReadiness()` returns `status: 'not_found'` for a missing job row
+    (`:5652-5661`) — a 200 readout, not an error envelope — while
+    `ensureHlsJob()` always answers with a live or freshly created row, so the
+    START shape never carries it. PHP's `STATUS_PENDING = 'pending'` is NOT a
+    member of either union: `'pending'` is unrepresentable in the column ENUM
+    and nothing reads or writes it (the class keeps the constant for external
+    API stability only, per its own SH-022 table). New `TRANSCODE_JOB_STATUS`
+    const carries the five enum members.
+  - Consumers: a variable of type `string` can no longer be assigned to these
+    fields, and an exhaustive `switch` on them now sees the closed set. Reading
+    them is unchanged. The registry, the route manifest, the MCP-scope trio and
+    the owner-frozen JSON artifacts are untouched.
+  - Justified keeps, deliberately NOT narrowed (the seat names them):
+    `Library.type` stays open (it mirrors the separate `libraries.type` ENUM, a
+    different vocabulary from `MediaType`), and the `Name | (string & {})`
+    autocomplete idiom is intentional, not debt.
+  - Known pre-existing red, untouched and out of this step's Files: the same
+    dev-host-only `test/checkErrorCites.test.ts` stamped-totals leg recorded
+    below (`ok=351 problems=73`). This step narrows type positions; it neither
+    causes nor cures the cite drift.
+
 - 🟠 **Changed** — the CJS artifact is renamed to tell the truth about its
   format: `dist/phlix-contracts.umd.cjs` (+ `.map`) →
   `dist/phlix-contracts.cjs` (+ `.map`) (contracts-021 /

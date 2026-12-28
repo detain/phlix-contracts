@@ -44,6 +44,7 @@ import {
   MEDIA_ITEM_KEYS,
   MEDIA_ITEM_USER_DATA_KEYS,
   MEDIA_STREAM_KEYS,
+  MEDIA_STREAM_TYPES,
   MEDIA_PERSON_KEYS,
   PRODUCTION_COMPANY_KEYS,
   MEDIA_FILE_ENTRY_KEYS,
@@ -55,6 +56,19 @@ import {
   MEDIA_ITEM_RESPONSE_KEYS,
   MEDIA_KEY_TIES,
 } from '../src/media';
+import type { MediaStreamType, MediaType } from '../src/media';
+import { SERVER_STATUS } from '../src/hub';
+import type { ServerInfoDto } from '../src/hub';
+import { JWT_TYPE } from '../src/auth';
+import type { MediaItemAddedEvent } from '../src/events';
+import type { JwtClaims } from '../src/auth';
+
+/** `true` only when `A` and `B` are the SAME type (helper as renditions.test.ts). */
+type Exact<A, B> =
+  (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
+function assertExact<T extends true>(value: T): T {
+  return value;
+}
 import { HUB_KEY_TIES } from '../src/hub';
 import { CHAPTER_KEY_TIES } from '../src/Chapter';
 import { MARKER_KEY_TIES, MARKER_TYPES } from '../src/Marker';
@@ -224,6 +238,50 @@ describe('media wire-parity — TS-side (always runs)', () => {
 
   it('the marker vocabulary const stays the closed four-family set', () => {
     expect([...MARKER_TYPES].sort()).toEqual(['ad', 'credits', 'intro', 'outro']);
+  });
+
+  it('the five formerly-open wire fields are narrowed to their closed unions (S-ctr-003)', () => {
+    // contracts-010: MediaStream.stream_type, MediaItemAddedEvent.type,
+    // ServerInfoDto.status and JwtClaims.type were `string` (the seat's
+    // open-string wire fields; the transcode status pair is pinned in
+    // renditions.test.ts). Each leg below is a compile-level conviction: the
+    // Exact<> pins reddens a re-widening back to `string`, and the
+    // expect-error lines below redden a typo literal.
+
+    // MediaStream.stream_type ↔ the media_streams.stream_type ENUM
+    // (001_initial_schema.sql:62) — membership pinned vs the server enum.
+    expect(assertExact<Exact<MediaStreamType, 'video' | 'audio' | 'subtitle'>>(true)).toBe(true);
+    expect([...MEDIA_STREAM_TYPES].sort()).toEqual(['audio', 'subtitle', 'video']);
+    // @ts-expect-error — 'mvoie' is a typo; the wire spells it 'video'.
+    const bogusStreamType: MediaStreamType = 'mvoie';
+    expect(bogusStreamType).toBe('mvoie');
+
+    // MediaItemAddedEvent.type is the full MediaType union (the scanner
+    // dispatches the persisted media_items.type verbatim).
+    expect(assertExact<Exact<MediaItemAddedEvent['type'], MediaType>>(true)).toBe(true);
+    // @ts-expect-error — 'mvoie' is not a MediaType either.
+    const bogusEventType: MediaItemAddedEvent['type'] = 'mvoie';
+    expect(bogusEventType).toBe('mvoie');
+
+    // ServerInfoDto.status ↔ the hub servers ENUM (002_servers.sql:18) = the
+    // four SERVER_STATUS members.
+    expect(assertExact<Exact<ServerInfoDto['status'], (typeof SERVER_STATUS)[keyof typeof SERVER_STATUS]>>(true)).toBe(true);
+    expect(Object.values(SERVER_STATUS).sort()).toEqual(['claiming', 'disabled', 'offline', 'online']);
+    // @ts-expect-error — 'complete' is not a ServerStatus (it isn't a lifecycle word).
+    const bogusServerStatus: ServerInfoDto['status'] = 'complete';
+    expect(bogusServerStatus).toBe('complete');
+
+    // JwtClaims.type ↔ JwtClaims::TYPE_ACCESS/TYPE_REFRESH (the only two mints
+    // in either server).
+    expect(assertExact<Exact<JwtClaims['type'], (typeof JWT_TYPE)[keyof typeof JWT_TYPE]>>(true)).toBe(true);
+    expect(Object.values(JWT_TYPE).sort()).toEqual(['access', 'refresh']);
+    // @ts-expect-error — 'acces' is a typo of 'access'.
+    const bogusJwtType: JwtClaims['type'] = 'acces';
+    expect(bogusJwtType).toBe('acces');
+
+    // Justified keeps stay open (the seat names them): Library.type is the
+    // libraries.type ENUM, a DIFFERENT vocabulary, and the Name|(string&{})
+    // idiom is deliberate — neither was touched by this step.
   });
 });
 

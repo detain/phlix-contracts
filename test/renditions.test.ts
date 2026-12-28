@@ -13,7 +13,9 @@ import type {
   Rendition,
   RenditionId,
   QualitySelection,
+  TranscodeJobStatus,
   TranscodeStartResponse,
+  TranscodeStatusReadout,
   TranscodeStatusResponse,
   PlaybackInfo,
 } from '../src/playback';
@@ -181,6 +183,47 @@ describe('rendition wire-shape smoke', () => {
     expect(legacy.progress).toBe(42.5);
     expect(start.dash_url).toContain('/dash/j1/manifest.mpd');
     expect(legacy.dash_url).toBeNull();
+  });
+
+  it('pins the transcode status fields to their closed unions (S-ctr-003 / contracts-010)', () => {
+    // The seat: `Transcode{Start,Status}Response.status` left the open-string
+    // world for `TranscodeJobStatus` (the `transcode_jobs.status` ENUM, mirrored
+    // by `TranscodeManager::STATUS_*`) and `TranscodeStatusReadout` (that union
+    // plus the documented `'not_found'` arm `getJobReadiness()` returns for a
+    // missing job row). These pins are the consumer-visible half of that law:
+    // the Exact<> legs convict a re-widening to `string`, the
+    // expect-error legs convict a typo literal, and the start/status
+    // split-legality pins convict `'not_found'` sliding onto the START shape
+    // (where no server arm emits it) or being lost from the STATUS shape.
+
+    // Field identity: each response's `status` is EXACTLY its union — not a
+    // wider string, not the two unions swapped.
+    expect(assertExact<Exact<TranscodeStartResponse['status'], TranscodeJobStatus>>(true)).toBe(true);
+    expect(assertExact<Exact<TranscodeStatusResponse['status'], TranscodeStatusReadout>>(true)).toBe(true);
+    // The readout is the enum plus exactly one arm — and the enum survives
+    // widening the readout (a status-response status is still assignable to
+    // the start shape's narrower field type).
+    expect(assertExact<Exact<Exclude<TranscodeStatusReadout, TranscodeJobStatus>, 'not_found'>>(true)).toBe(true);
+
+    // Typo literals must not compile. `TranscodeJobStatus` is the closed
+    // vocabulary: 'complete' (missing -d) and 'pending' (PHP's dead constant,
+    // NOT in the column ENUM) are rejected exactly like a stray word.
+    // @ts-expect-error — 'complete' is not a TranscodeJobStatus; the wire says 'completed'.
+    const typoStart: TranscodeStartResponse['status'] = 'complete';
+    // @ts-expect-error — 'pending' is unrepresentable: the ENUM has no such member (SH-022).
+    const pendingStatus: TranscodeJobStatus = 'pending';
+    // @ts-expect-error — 'not_found' belongs to the STATUS readout only; ensureHlsJob always has a row.
+    const notFoundOnStart: TranscodeStartResponse['status'] = 'not_found';
+    expect([typoStart, pendingStatus, notFoundOnStart].length).toBe(3);
+
+    // The legal arms: every enum member compiles on both shapes, and
+    // 'not_found' compiles on the STATUS shape.
+    const allStatuses: TranscodeStatusReadout[] = [
+      'queued', 'running', 'completed', 'failed', 'cancelled', 'not_found',
+    ];
+    expect(allStatuses).toHaveLength(6);
+    const completedOnStart: TranscodeStartResponse['status'] = 'completed';
+    expect(completedOnStart).toBe('completed');
   });
 
   it('accepts a sub-240p fallback rung id (`${number}p`, e.g. 144p) as a valid RenditionId', () => {
