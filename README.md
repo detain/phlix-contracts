@@ -31,9 +31,13 @@ Phlix client and both servers, so they stop redeclaring divergent local types.
 ## Install
 
 `@phlix/contracts` is distributed as a **git-tagged dependency** (not published to
-npm). Pin an exact tag — the current release at this writing (the
+npm). Pin an exact tag — the pin below names it: `v0.5.9`, the newest release tag
+as of the last currency pass over this figure (every tag-bound number in this
+README re-states the tag it was measured from, so a reader can tell a stale
+sentence from a wrong one). The
 [tags page](https://github.com/detain/phlix-contracts/tags) is the authority
-for the newest one):
+for the newest one, and `git ls-remote --tags origin` is the same answer from a
+checkout:
 
 ```jsonc
 // package.json
@@ -79,15 +83,22 @@ const errorCodes = require('@phlix/contracts/dist/error-codes.json');
   `routeManifest.ts`, also importable as `@phlix/contracts/routeManifest`).
 - **`@phlix/contracts/routeManifest` ships the full bundle, not a standalone
   chunk.** Its `import`/`require` conditions resolve to the same whole-package
-  bundles the root export uses (`dist/phlix-contracts.js` — 44,063 B at this
-  writing — and `dist/phlix-contracts.cjs`), because the build has one
-  lib entry; an `isServedRoute` import therefore references the module graph
-  that carries the full 436-tuple table. Bundler consumers tree-shake the
-  unused exports away; unbundled Node/CJS and Metro consumers pay the real
-  bytes. The layout is a deliberate watch item, not an oversight (CTR-16 note
-  in `CHANGELOG.md`). If a consumer only needs the route data, read the
-  `./dist/server-route-manifest.json` subpath directly instead of importing
-  the matcher.
+  bundles the root export uses (`dist/phlix-contracts.js` and
+  `dist/phlix-contracts.cjs`), because the build has one lib entry; an
+  `isServedRoute` import therefore references the module graph that carries the
+  ENTIRE tuple table — all `SERVER_ROUTE_MANIFEST.length` entries, a number
+  `test/routeManifest.test.ts` pins equal to `provenance.total` in
+  `dist/server-route-manifest.json`, so the table's size is never something a
+  reader takes from prose. Bundler consumers tree-shake the unused exports
+  away; unbundled Node/CJS and Metro consumers pay the real bytes. For a
+  load-size figure, measure the artifact you actually installed, because the
+  bytes move with every route regen: `v0.5.9` ships `dist/phlix-contracts.js`
+  at 43,363 B, and the same file measured 44,143 B on master at commit
+  `bd0cf83` (the post-tag regens are the delta — see the `CHANGELOG.md`
+  `[Unreleased]` block). The layout is a deliberate watch item, not an
+  oversight (CTR-16 note in `CHANGELOG.md`). If a consumer only needs the route
+  data, read the `./dist/server-route-manifest.json` subpath directly instead
+  of importing the matcher.
 - **PHP-side vendoring idiom** (as phlix-server and phlix-hub do): copy the
   registry JSON into the repo's contract-test fixture path and keep that
   repo's `ErrorCodesContractTest` byte-pin green — the pin test is the
@@ -133,7 +144,7 @@ The root barrel (`src/index.ts`) re-exports all 25 modules below.
 | `media.ts`    | `MediaType`, `ContentRating`, `MediaItem`, `MediaPerson`, `ProductionCompany`, `MediaStream`, `MediaItemUserData`, `UserData`, `Library`, `LibrariesResponse`, `LibraryResponse`, `MediaItemsResponse`, `PagedMediaItemsResponse`, `MediaItemResponse`, `Series`, `Movie`, `Season`, `Episode`, `OtherMediaItem`, `AnyMediaItem` |
 | `playback.ts` | `StreamProtocol`, `StreamInfo`, `MediaSource`, `CanonicalRenditionId`/`RenditionId`, `AUTO_QUALITY`/`AutoQuality`/`QualitySelection`, `Rendition`/`RENDITION_KEYS`, `TranscodeSubtitleTrack`, `TranscodeStartResponse`, `TranscodeStatusResponse`, `pickDefaultRendition`, `SubtitleTrack`, `AudioTrack`, `SUBTITLE_TRACK_KEYS`/`AUDIO_TRACK_KEYS`/`TRACK_KEY_TIES`, `DeviceProfile`, `WindowsDeviceProfile`, `SkipButtonSpec`/`SKIP_BUTTON_SPEC_KEYS`, `SkipMarkers`/`PlaybackMarkers`, `TimeMarker`/`TIME_MARKER_KEYS`, `PlaybackInfoChapter`/`PLAYBACK_INFO_CHAPTER_KEYS`, `Crossfade`/`CROSSFADE_KEYS`, `PlaybackConstraints`/`PLAYBACK_CONSTRAINTS_KEYS`, `PlaybackInfo` (`quality_ladder` key always present, value `Rendition[] \| null` — LW-069), `PlaybackInfoBase`/`PLAYBACK_INFO_KEYS`, `PLAYBACK_INFO_KEY_TIES` (+ the `*KeysTied` compile-time tie types), `PlaybackBundle`, `PlaybackInfoResponse`, `PlaybackStartResponse`, `PlaybackProgress`, `PlaybackSession` |
 | `auth.ts`     | `User`, `UserInfo`, `AuthResult`, `ProviderAuthResult`, `Session`, `JwtClaims`, `JWT_ISS`/`JWT_AUD`/`JWT_TYPE` (+ `JwtIssuer`/`JwtAudience`/`JwtType`), `COOKIE_MODE`/`CookieMode` (since v0.5.8; absent from the `v0.5.7` tag) — token custody modes (COOKIE-DESIGN.md §2.1 — estate workspace-root doc, `../COOKIE-DESIGN.md` one directory above every `phlix-*` checkout, not vendored here: `cookie` = browser class, `bearer` = device class + http-LAN fallback) |
-| `hub.ts`      | `HeartbeatDto`, `HeartbeatLibrary`, `ServerInfoDto`, `ClaimRequest`, `ClaimResponse`, `SERVER_STATUS`/`ServerStatus` |
+| `hub.ts`      | `HeartbeatDto`, `HeartbeatLibrary`, `ServerInfoDto`, `ClaimRequest`, `ClaimResponse`, `SERVER_STATUS`/`ServerStatus`, `HEARTBEAT_LIBRARY_KEYS`/`HEARTBEAT_DTO_KEYS`/`SERVER_INFO_DTO_KEYS`/`CLAIM_REQUEST_KEYS`/`CLAIM_RESPONSE_KEYS`, `HUB_KEY_TIES` (+ the `*KeysTied` compile-time tie types) |
 | `library.ts`  | `LibraryQuery`, `LibrarySort`, `SortOrder`, `ServerSettings`, `SignupMode` |
 | `events.ts`   | event payload interfaces (`PhlixEvent` base + per-event `*Event`) + `PLUGIN_EVENT`/`PluginEventName`, `WEBHOOK_EVENT`/`WebhookEventType`, `WEBHOOK_EVENT_RESERVED`, `EVENT` |
 | `mcp.ts`      | `MCP_SCOPE`, `McpScope`, `MCP_SCOPES`, `MCP_TOKEN_PREFIX` (mirrored to `dist/mcp-scopes.json`) |
@@ -271,7 +282,16 @@ php scripts/dump-server-playback-info-vectors.php /path/to/phlix-server \
   > test/fixtures/playback-info-vectors.json         # same THROWAWAY MySQL env
 php scripts/dump-server-stream-session-vectors.php /path/to/phlix-server \
   > test/fixtures/stream-session-vectors.json        # same THROWAWAY MySQL env
-  # (both refuse a checkout not at their recorded authority sha)
+  # THREE of the four hard-refuse a checkout that is not at their recorded
+  # authority sha — dump-server-syncplay-vectors.php (the S415 ruling
+  # authority), dump-server-playback-info-vectors.php (LW-069) and
+  # dump-server-stream-session-vectors.php (LW-065) each compare
+  # `git rev-parse HEAD` to their AUTHORITY_SHA and exit 1 on drift. The
+  # fourth, dump-server-track-vectors.php, is RECORD-ONLY: it refuses a
+  # checkout that cannot yield a full 40-char sha, but never compares that sha
+  # to any recorded authority — it only stamps what it resolved into the
+  # fixture provenance, so keeping that dumper honest is the operator's duty
+  # (dump it against the sha the wave records, never against an arbitrary tip).
 
 # regenerate src/routeManifest.generated.ts from a phlix-server checkout
 node scripts/generate-server-route-manifest.mjs <phlix-server-checkout>

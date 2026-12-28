@@ -83,12 +83,48 @@ Re-run all four `*ShapeParity` suites after (`trackShapeParity`,
    master` to confirm you sit atop the tip, ff-only push, then cut the
    annotated tag `vX.Y.Z` and push the tag.
 5. **Consumer pin rotation** — the same day, every consumer moves its pin to
-   the new tag: phlix-server and phlix-hub (`web-ui`-style JSON dep +
-   lockwalk), phlix-tizen / phlix-windows / phlix-mobile / phlix-console /
-   phlix-roku (`package.json` `github:` tag pin + surgical lock edit where
-   the repo carries one). Tag-form pins only (S181). Each consumer's own
-   pin-truth tests (contracts-pin/lockwalk/hoist-era checks) rotate in the
-   same commit, from measured reds.
+   the new tag. The consumer set is TWO disjoint groups, and the old sentence
+   here conflated them (contracts-015; estate state stamped 2026-12-28 against
+   `phlix-contracts` `bd0cf83`):
+
+   - **Direct npm pinners** — five `package.json` files declare
+     `@phlix/contracts` and must move to the new tag, each with a surgical
+     lock edit where the repo carries one: `phlix-ui/package.json`
+     (dependencies), `phlix-mobile-client/package.json` (dependencies),
+     `phlix-tizen-client/package.json` (dependencies),
+     `phlix-windows-client/package.json` (devDependencies), and
+     `phlix-syncplay/package.json` (devDependencies pin + the `"*"`
+     `peerDependencies` range, which stays `"*"` because a semver range cannot
+     match the `github:` protocol — the exact tag lives in the dev pin and each
+     consumer pins contracts directly).
+   - **JSON-fixture custodians** — the PHP side never npm-installs this
+     package; it vendors registry bytes and byte-pins them. `phlix-server` and
+     `phlix-hub` do NOT declare `@phlix/contracts` in their `web-ui` manifests
+     at all (they see it only transitively in their lockfiles, through the
+     `@phlix/ui` tarball pin), so what rotates on a registry-byte release is
+     their vendored fixtures and pin files:
+     `phlix-server/tests/Fixtures/Contracts/error-codes.json` +
+     `error-codes.pin.txt` (gated by
+     `phlix-server/tests/Unit/Contracts/ErrorCodesContractTest.php`),
+     `phlix-hub/tests/fixtures/contracts/error-codes.json` + `error-codes.PIN`
+     and `mcp-scopes.json` + `PIN` (gated by
+     `phlix-hub/tests/Unit/Contracts/ErrorCodesContractTest.php` and
+     `phlix-hub/tests/Unit/Mcp/McpScopesContractTest.php`), and
+     `phlix-hub/tests/Unit/Http/Controllers/Fixtures/contracts-server-route-manifest.json`
+     (gated by `S280ContractsRouteManifestParityTest.php`). Each pin file
+     carries the tag stamp the bytes came from — re-vendor and re-stamp in the
+     same commit, never re-type the fixture.
+
+   Pin FORM is governed by the hub's S181 pin-skew gate
+   (`phlix-hub/scripts/report-ui-pin-skew.php`), which classifies exactly two
+   tag-bound syntaxes as known — the `github:detain/<repo>#<tag>` shorthand and
+   the archive-tarball URL `https://github.com/detain/<repo>/archive/refs/tags/<tag>.tar.gz`
+   — and escalates anything else as `UNMATCHED`. So a tarball-at-a-tag pin is
+   SANCTIONED, not a migration target: `phlix-server/web-ui/package.json` and
+   `phlix-hub/web-ui/package.json` pin `@phlix/ui` that way lawfully, and the
+   rule to keep is *tag-bound, never a branch or a bare commit sha*. Each
+   consumer's own pin-truth tests (contracts-pin/lockwalk/hoist-era checks)
+   rotate in the same commit, from measured reds.
 6. Record the cascade's provenance shas in the CHANGELOG release entry's
    consumer-target paragraph — downstream lanes trust disk, not prose, but
    the prose should still point at the right disks.

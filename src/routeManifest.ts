@@ -62,12 +62,19 @@ function anchoredTemplate(pathTemplate: string): RegExp {
 
 /**
  * Method-keyed pre-grouping (phlix-contracts-019): a lookup scans ONE
- * method's templates, never all 418 tuples. Eager at module scope — the
- * manifest is immutable, so one O(418) pass per process replaces a 418-row
- * scan per call, with no lazy-init state inside the predicate. Grouping
- * narrows WHICH templates a lookup tests; HOW a template is tested stays
- * entirely behind the `ANCHORED` memo above (regex build still happens at
- * most once per template, per process).
+ * method's templates, never the whole `SERVER_ROUTE_MANIFEST`. Eager at module
+ * scope — the manifest is immutable, so one pass over
+ * `SERVER_ROUTE_MANIFEST.length` tuples per process replaces a full-table scan
+ * per call, with no lazy-init state inside the predicate. Grouping narrows
+ * WHICH templates a lookup tests; HOW a template is tested stays entirely
+ * behind the `ANCHORED` memo above (regex build still happens at most once per
+ * template, per process). Counts are stated relative to the array on purpose:
+ * a frozen tuple count in this comment is the stale-magic-number class this
+ * file's own LW-070 story warns about, and the table moves on every regen.
+ *
+ * `sideEffects: false` in `package.json` is earned by exactly this shape: both
+ * module-scope constructions mutate only module-local `Map`s and never an
+ * export binding, so an unused export drops the whole graph safely.
  */
 const ROUTES_BY_METHOD = new Map<HttpMethod, string[]>();
 for (const [method, template] of SERVER_ROUTE_MANIFEST) {
