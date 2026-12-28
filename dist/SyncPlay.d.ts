@@ -136,7 +136,15 @@ export interface SyncPlayGroupListItem {
     current_media: string | null;
     is_playing: boolean;
 }
-/** @deprecated Use SyncPlayGroup. The server route is /syncplay/groups. */
+/**
+ * @deprecated Use SyncPlayGroup. The server route is /syncplay/groups.
+ * Removal target: the `v0.6.0` breaking window (0.x minors may break),
+ * no earlier than 2027-03-31. Zero estate importers as of the 2026-12-27
+ * consumer census (ui's same-named symbol is its own local interface at
+ * `phlix-ui/src/types/syncplay.ts`, not a contracts import); the removal
+ * lands with a consumer-target note in that release's CHANGELOG entry per
+ * the release law in CONTRIBUTING.md.
+ */
 export type SyncPlayRoom = SyncPlayGroup;
 /**
  * `GET /api/v1/syncplay/groups` — the list envelope. Every element is a

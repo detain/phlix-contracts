@@ -8,8 +8,15 @@
 Framework-agnostic TypeScript REST/wire DTO types **plus** a handful of tiny
 pure helpers for Phlix. This is the single source of truth for the
 media / playback / auth / hub / library / event shapes, the estate error-code
-registry, the server route manifest, and MCP scopes — shared across every
-Phlix client and both servers, so they stop redeclaring divergent local types.
+registry, the server route manifest, and MCP scopes — the **wire SSOT and
+parity oracle** for every Phlix client and both servers. Client *type
+adoption* is partial, not universal: the registries and the shapes clients
+already import are consumed directly, but ui keeps local media and hub graphs
+rather than importing this package's DTOs, so a server shape change can rotate
+here without ui's type-checker ever seeing it. The per-module truth — consumed,
+parity-only, or unadopted — is the Consumer status table under Modules; the
+"stop redeclaring divergent local types" outcome is the adoption duty, tracked
+row by row there, not a present fact.
 
 - **No runtime framework deps** — no Vue, React, axios, or Pinia. Types + pure
   functions only.
@@ -137,7 +144,18 @@ const label = formatRuntime(runtimeTicks); // "1h 30m"
 
 ## Modules
 
-The root barrel (`src/index.ts`) re-exports all 25 modules below.
+The root barrel (`src/index.ts`) re-exports all 23 modules below (`internal/
+wireKeys.ts` is the shared internal helper they build on — not a consumer
+surface, so it is listed in the Consumer status table but not in the export
+index). Each row's estate adoption is the Consumer status table beneath it:
+`consumed:` names the repos with a direct `@phlix/contracts` import of that
+module's symbols, `parity-only` means the module is enforced by this repo's
+own shape-parity suites (and, for `routeManifest.ts`, vendored as JSON) but
+imported by no client, and `unadopted` means no estate importer exists today —
+the shape is wire-truthful and safe to take, it is simply not taken yet. The
+census below is a 2026-12-27 direct-import sweep over every consumer repo's
+`src/` and `test(s)/` trees; a hand-rolled local look-alike is named as such
+because it is the adoption gap, not a consumer.
 
 | Module        | Exports |
 |---------------|---------|
@@ -155,7 +173,6 @@ The root barrel (`src/index.ts`) re-exports all 25 modules below.
 | `Chapter.ts`  | `ChapterMarker`, `ChapterTrack`, `ChapterInfo`, `TrickplaySprite`, `TrickplayInfo`, `SkipConfig`, `MarkerTimeline` |
 | `Marker.ts`   | `MarkerType`, `Marker`, `PlayerPrefs` |
 | `Audio.ts`    | `pickDefaultAudio` (takes the wire `AudioTrack` from `playback.ts`) |
-| `AudioTrack.ts` / `SubtitleTrack.ts` | `StreamAudioTrack`, `StreamSubtitleTrack` (DB-row mirrors, not the playback-info wire) |
 | `SimilarItem.ts` | `SimilarItem` |
 | `Recommendation.ts` | `UserRecommendation`, `RecommendationList` |
 | `Collection.ts` | `CollectionBoxSet`, `CollectionMember` |
@@ -163,8 +180,48 @@ The root barrel (`src/index.ts`) re-exports all 25 modules below.
 | `ProfileTag.ts` | `ProfileTag` |
 | `StreamSession.ts` | `ProfileStreamLimit`/`PROFILE_STREAM_LIMIT_KEYS`, `StreamType`, `ActiveStream`/`ACTIVE_STREAM_KEYS`, `STREAM_SESSION_KEY_TIES` (+ `*KeysTied` tie types) |
 | `Music.ts`    | `MusicArtist`, `MusicAlbum`, `MusicTrack`, `AudioPreferences` |
-| `SyncPlay.ts` | `SyncPlayRole`, `SyncPlayPermission`, `SyncPlayMember`/`SyncPlayMembersDict`, `SyncPlayQueueItem`, `SyncPlayGroup` (`SyncPlayRoom` is a deprecated alias), `SyncPlayGroupListItem`, the REST envelopes (`SyncPlayListGroupsResponse`, `SyncPlayCreateGroupResponse`, `SyncPlayGetGroupResponse`, `SyncPlayJoinGroupResponse`, `SyncPlayLeaveGroupResponse`, `SyncPlayErrorResponse`), `SYNC_PLAY_*_KEYS`, `SYNC_PLAY_KEY_TIES` — REST-side only: the WebSocket frame/message types ship from `detain/phlix-syncplay` |
+| `SyncPlay.ts` | `SyncPlayRole`, `SyncPlayPermission`, `SyncPlayMember`/`SyncPlayMembersDict`, `SyncPlayQueueItem`, `SyncPlayGroup` (`SyncPlayRoom` is a deprecated alias — dated removal target `v0.6.0` / 2027-03-31, see the Consumer status table), `SyncPlayGroupListItem`, the REST envelopes (`SyncPlayListGroupsResponse`, `SyncPlayCreateGroupResponse`, `SyncPlayGetGroupResponse`, `SyncPlayJoinGroupResponse`, `SyncPlayLeaveGroupResponse`, `SyncPlayErrorResponse`), `SYNC_PLAY_*_KEYS`, `SYNC_PLAY_KEY_TIES` — REST-side only: the WebSocket frame/message types ship from `detain/phlix-syncplay` |
 | `routeManifest.ts` | `isServedRoute` (the client-side tuple-exact match law), plus `SERVER_ROUTE_MANIFEST`, `SERVER_ROUTE_MANIFEST_PROVENANCE` re-exported unchanged from `routeManifest.generated.ts` (generated, never hand-edited — see `scripts/generate-server-route-manifest.mjs`); also importable via the `@phlix/contracts/routeManifest` subpath — the subpath resolves to the full package bundle, see Consuming the registries |
+
+### Consumer status
+
+Per-module estate adoption, measured 2026-12-27 by sweeping every direct
+`from '@phlix/contracts'` import statement in each consumer repo's `src/`,
+`test/` and `tests/` trees (`node_modules` and build output excluded). The
+five `github:detain/phlix-contracts#v0.5.9` pinners are `phlix-ui`,
+`phlix-windows-client`, `phlix-tizen-client`, `phlix-mobile-client` and
+`phlix-syncplay`; `phlix-server`, `phlix-hub` and `phlix-console-client`
+consume the emitted `dist/` registries as vendored JSON fixtures, never as TS.
+A `parity-only` or `unadopted` row is a wire-truthful shape nobody imports
+yet — the release ritual still prices the whole surface as live, so this table
+is the honest index of what a change here actually breaks downstream.
+
+| Module | Status | Grep evidence (2026-12-27) |
+|--------|--------|----------------------------|
+| `media.ts` | consumed: ui, mobile — `MediaType` only | the only media.ts name in any import statement is `MediaType` (`phlix-ui/src/types/media-item.ts:19`, `phlix-mobile-client/src/types/media.ts:41`); ui hand-rolls its own media graph (`MediaItem = MediaDetail` at `phlix-ui/src/types/media-item.ts:320`) — the ui migration is a phlix-ui lane, not this repo's |
+| `playback.ts` | consumed: tizen, mobile | `AudioTrack`/`SubtitleTrack` + `AUDIO_TRACK_KEYS`/`SUBTITLE_TRACK_KEYS` (`phlix-tizen-client/src/components/AudioTrackList.vue:23`, `tests/unit/TrackWireShape.test.ts:20`); `Rendition`/`QualitySelection`/`AUTO_QUALITY` (`phlix-mobile-client/src/types/playback.ts:18`, `src/components/player/quality.ts:19`) |
+| `auth.ts` | consumed: ui — `CookieMode` only | `phlix-ui/src/api/tokenStore.ts:31`; `User`/`Session`/`JwtClaims` have no direct importer |
+| `hub.ts` | parity-only | zero direct importers estate-wide; ui hand-rolls its hub graphs (`interface HubShare` at `phlix-ui/src/pages/ManageSharesPage.vue:45`, `interface HubServer` at `src/pages/MyServersPage.vue:59`) — the adopt-or-delete pair is a phlix-ui lane |
+| `library.ts` | unadopted | zero direct importers; ui hand-rolls `LibraryQuery` (`phlix-ui/src/types/library-query.ts:8`), mobile hand-rolls `ServerSettings` (`phlix-mobile-client/src/types/admin.ts:257`) |
+| `events.ts` | unadopted | zero direct importers of `WEBHOOK_EVENT`/`PLUGIN_EVENT`/`EVENT`; the webhook vocabulary ships as the vendored `test/fixtures/webhook-events.json` schema mirror instead; the legacy `MEDIA_ADDED` alias carries a dated removal clock — `v0.6.0` / no earlier than 2027-03-31, zero estate importers (`src/events.ts:161-166`) |
+| `mcp.ts` | consumed: ui | `MCP_SCOPES`/`MCP_TOKEN_PREFIX` (`phlix-ui/src/api/mcp-tokens.test.ts:47`) |
+| `errors.ts` | consumed: ui, mobile, syncplay (+ PHP-side JSON vendoring) | ui derives its lookup from `ERROR_CODES` (`phlix-ui/src/i18n/errors.ts:61`); syncplay re-exports `SyncPlayErrorCode` (`phlix-syncplay/src/messages.ts:689`); mobile imports the syncplay code lists (`phlix-mobile-client/src/__tests__/syncplay/syncplayErrors.test.ts:18`); server/hub/console byte-pin `dist/error-codes.json` (`phlix-server/tests/Fixtures/Contracts/`, `phlix-hub/tests/fixtures/contracts/`, `phlix-console-client/tests/fixtures/contracts-error-codes.json`) |
+| `headers.ts` | consumed: windows, tizen, mobile | `buildPhlixHeaders`/`DeviceType` (`phlix-windows-client/src/renderer/main.ts:23`, `phlix-tizen-client/src/main.ts:18`); mobile re-exports the four `X_PHLIX_*` consts + `BuildPhlixHeadersOptions` (`phlix-mobile-client/src/types/contracts.ts:51-58`) |
+| `ticks.ts` | consumed: mobile | `phlix-mobile-client/src/types/contracts.ts:62-68` |
+| `Rating.ts` | consumed: mobile | `MediaRatings` (`phlix-mobile-client/src/components/RatingBadge.tsx:11`, `src/api/FavoritesManager.ts:11`) |
+| `Chapter.ts` | consumed: tizen | `ChapterMarker` (`phlix-tizen-client/src/components/ChapterList.vue:24`, `src/pages/ChaptersPage.vue:20`) |
+| `Marker.ts` | unadopted | zero direct importers (`MarkerType`/`Marker`/`PlayerPrefs` name-grep: 0 hits in all five pinners' sources) |
+| `Audio.ts` | unadopted | `pickDefaultAudio` has zero estate callers |
+| `internal/wireKeys.ts` | internal | not barrel-exported — the shared helper behind every `*_KEYS` const; consumers see it only through those consts and the parity suites |
+| `SimilarItem.ts` | unadopted | zero direct importers; mobile hand-rolls `SimilarItem` (`phlix-mobile-client/src/types/media.ts:245`) |
+| `Recommendation.ts` | consumed: tizen, mobile | `UserRecommendation` (`phlix-tizen-client/src/components/RecommendationCard.vue:19`); mobile re-export (`phlix-mobile-client/src/types/contracts.ts:74`) |
+| `Collection.ts` | unadopted | zero direct importers (`CollectionBoxSet`/`CollectionMember`: 0 hits) |
+| `AccessSchedule.ts` | consumed: tizen, mobile | `AccessSchedule`/`DayOfWeek` (`phlix-tizen-client/src/parentalScheduleRows.ts:36`, `phlix-mobile-client/src/api/ParentalControlsManager.ts:12`) |
+| `ProfileTag.ts` | consumed: tizen, mobile | `phlix-tizen-client/src/pages/ParentalControlsPage.vue:30`; mobile re-export (`phlix-mobile-client/src/types/parental.ts:37`) |
+| `SyncPlay.ts` | consumed: ui, tizen | `SyncPlayRole`/`SyncPlayPermission`/`SyncPlayGroup` (`phlix-ui/src/types/syncplay.ts:23`, `src/api/syncplay.ts:24`, `phlix-tizen-client/src/stores/useSyncPlayStore.ts:134`); the `@deprecated` `SyncPlayRoom` alias carries a dated removal clock — `v0.6.0` / no earlier than 2027-03-31, zero estate importers (`src/SyncPlay.ts:184-193`) |
+| `StreamSession.ts` | consumed: tizen, mobile | `ProfileStreamLimit` (`phlix-tizen-client/src/pages/ParentalControlsPage.vue:30`, `phlix-mobile-client/src/types/parental.ts:37`) |
+| `Music.ts` | unadopted | zero direct importers; ui hand-rolls its music graph (`interface MusicAlbum` at `phlix-ui/src/types/music.ts:28`) |
+| `routeManifest.ts` | parity-only (JSON channel) | zero direct TS importers of `SERVER_ROUTE_MANIFEST`/`isServedRoute`; consumption is the vendored `dist/server-route-manifest.json` copies — console, roku, tizen, mobile, hub fixtures + ui's route-gate harness (`phlix-ui/src/api/test/server-route-manifest.json`) — rotated by the S-ctr-019 cascade |
 
 Registry provenance, deliberately:
 

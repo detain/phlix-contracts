@@ -18,6 +18,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Fixed (consumer truth, contracts-003/-011/-016/-017 /
+  phlix-contracts::S-ctr-012)** — documentation pass, no wire bytes. README's
+  opening SSOT claim is scoped to what it has always been true about — the
+  **wire SSOT + parity oracle** — and states plainly that client *type
+  adoption* is partial, naming ui's local media/hub graphs as the known
+  non-adopter (the ui `media-item.ts` migration and the ui HubShare/HubServer
+  adopt-or-delete pair are phlix-ui lanes, not this repo's). A new README
+  `### Consumer status` table labels every `src/` module
+  `consumed: <repos>` | `parity-only` | `unadopted`, each row carrying the
+  2026-12-27 direct-import grep evidence (`from '@phlix/contracts'` sweep over
+  all five pinners' `src/`+`test(s)/` trees, `node_modules` and build output
+  excluded); the export table's `AudioTrack.ts`/`SubtitleTrack.ts` row — a
+  phantom since S-ctr-001 deleted the pair — is gone and the barrel count
+  reads 23. `src/errors.ts` `isErrorCode` re-voices its adoption narrative to
+  disk truth: the "ui re-implements the set privately; ui adopts at the next
+  tag" warning is closed — ui imports `ERROR_CODES`
+  (`phlix-ui/src/i18n/errors.ts:61`) and derives its lookup from it, leaving
+  only the thin local wrapper `isRegisteredErrorCode()`; the predicate itself
+  still has no estate importer. The two `@deprecated` aliases get dated
+  removal clocks per the CONTRIBUTING.md consumer-target law: `SyncPlayRoom`
+  and `WEBHOOK_EVENT.MEDIA_ADDED` both target the `v0.6.0` breaking window,
+  no earlier than 2027-03-31, each recorded zero-estate-importer so the clock
+  can be honoured without a consumer cascade. Comment/docblock-only source
+  edits: the trio is byte-frozen and re-echoed unchanged (`error-codes.json`
+  `5d1783a7`, `mcp-scopes.json` `8c92c070`, `server-route-manifest.json`
+  `a03f7dfd`); `dist/SyncPlay.d.ts`, `dist/errors.d.ts` and `dist/events.d.ts`
+  move because tsc preserves the re-written JSDoc in the declaration emit, and
+  both bundle maps move with their `sourcesContent` — regenerated in this same
+  commit per the freshness-gate law, the bundles themselves unmoved.
+
 - 🟠 **Changed** — five open-string wire fields are narrowed to their closed
   unions (contracts-010 / phlix-contracts::S-ctr-003). Type-level narrowing is
   consumer-visible breaking under the `src/errors.ts` union-growth law, so each

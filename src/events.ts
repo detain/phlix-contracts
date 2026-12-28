@@ -159,7 +159,11 @@ export type PluginEventName = (typeof PLUGIN_EVENT)[keyof typeof PLUGIN_EVENT];
  * schema does not list `media.added`, and the server normalizes it to
  * `library.updated` via `WebhookEventCatalog::LEGACY_ALIASES`.
  * Prefer `LIBRARY_UPDATED`; removal of `MEDIA_ADDED` is a breaking change
- * reserved for a tag-wave decision.
+ * reserved for a tag-wave decision — removal target: the `v0.6.0` breaking
+ * window (0.x minors may break), no earlier than 2027-03-31. Zero estate
+ * importers of the alias as of the 2026-12-27 consumer census; the removal
+ * lands with a consumer-target note in that release's CHANGELOG entry per
+ * the release law in CONTRIBUTING.md.
  */
 export const WEBHOOK_EVENT = {
   PLAYBACK_STARTED: 'playback.started',
