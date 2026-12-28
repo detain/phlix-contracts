@@ -26,8 +26,6 @@ export * from './Rating.js';
 export * from './Chapter.js';
 export * from './Marker.js';
 export * from './Audio.js';
-export * from './AudioTrack.js';
-export * from './SubtitleTrack.js';
 export * from './SimilarItem.js';
 export * from './Recommendation.js';
 export * from './Collection.js';

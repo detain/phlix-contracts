@@ -18,6 +18,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- 🔴 **BREAKING** — `removed`: the fabricated DB-mirror pair `AudioTrack.ts` /
+  `SubtitleTrack.ts` is deleted outright, taking the exported
+  `StreamAudioTrack` / `StreamSubtitleTrack` interfaces and their
+  `index.ts` re-exports with it (contracts-001 / phlix-contracts::S-ctr-001).
+  These types claimed to mirror the server's `media_streams` rows, but the
+  columns never matched the real schema (`language VARCHAR(10)`, no forced
+  column) and the pair had ZERO importers estate-wide — the only module
+  referring to them was `index.ts` itself. The playback-info WIRE pair in
+  `playback.ts` (`AudioTrack`/`SubtitleTrack`, S404 authority ruling) is
+  untouched and remains the single correct way to type track data.
+  - Break-on-upgrade: consumers pin by git tag, so this is inert until the
+    pin is deliberately bumped; a client that re-pins and imports
+    `StreamAudioTrack`/`StreamSubtitleTrack` from `@phlix/contracts` fails
+    `tsc` with a missing-export error. If any lane objects, the documented
+    fallback is to re-derive the fields column-by-column against the real
+    schema with a key-list const + `WireKeysExact` tie + fixture test, like
+    the `playback.ts` pair.
+  - `dist/` regen in the same commit: `dist/AudioTrack.d.ts` and
+    `dist/SubtitleTrack.d.ts` removed, `dist/index.d.ts` re-exports dropped;
+    both bundles and the maps are byte-identical (the pair was type-only, so
+    it never entered the runtime graph) and the frozen trio is unmoved
+    (error-codes `5d1783a7`, mcp-scopes `8c92c070`, route-manifest
+    `a03f7dfd`). Residue deliberately left outside this step's Files:
+    `README.md:147` still lists the pair in the module table (locked by
+    S-ctr-012, whose prereq this row now satisfies), and the historical
+    S404 prose in `src/Audio.ts` / `src/playback.ts` comments names the
+    deleted mirrors as the vocabulary they were retyped away from.
+
 - **Cite currency (dep-wave closeout, 2026-12-16)**: re-verified every
   `src/errors.ts` source coordinate against the wave-final consumer tips
   hub `cc1dc9d` and server `735dba9b` — `npm run verify:cites` reports
