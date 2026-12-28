@@ -94,12 +94,12 @@ jobs:
   # the leg was report-only with its exit status swallowed, so a drift sweep
   # printed 73 lines nobody was obliged to read and the run still reported
   # green. It now HARD-FAILS — verify:cites exits 1 on problems>0, so drift
-  # reddens the
-  # scheduled run. The ci.yml doctrine is UNCHANGED: 'verify:cites is
-  # deliberately NOT a step here' (ci.yml:8) refers to the PUSH-GATED suite
-  # staying unblocked by sibling-tree cite movement, and that decision
-  # stands — this job fires only on the Monday schedule and manual dispatch
-  # (see the trigger block above), so it can never redden a PR or a push.
+  # reddens the scheduled run. The ci.yml doctrine is UNCHANGED: the
+  # 'verify:cites is deliberately NOT a step here' note (ci.yml:8) refers to
+  # the PUSH-GATED suite staying unblocked by sibling-tree cite movement.
+  # That decision stands — this job fires only on the Monday schedule and
+  # manual dispatch (see the trigger block above), so it can never redden a
+  # PR or a push.
   cites-report:
     runs-on: ubuntu-26.04
     steps:
