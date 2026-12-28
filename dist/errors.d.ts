@@ -47,14 +47,17 @@
  * M-CONTRACTS-01/06 forward-correction entry (2026-10-30) and the README
  * Conventions break-on-upgrade bullet.
  *
- * COORDINATE CURRENCY: the current re-sweep ran on 2026-12-16 at the
- * dep-wave final consumer tips hub cc1dc9daae61b7fc37c62c195a05d467bf7e1a4e /
- * server 735dba9b3a05c901864abe093df5d83d8a89175e with the default
- * nearest-line window — the dev-only tripwire exits 0 there (ok 424,
- * problems 0) with ZERO re-anchors: every coordinate the 2026-12-11
- * PLATE-wave sweep settled held through the whole dep-wave chain (the
- * hub psalm-absorb and vite regen, the server logger-routing, S120 and
- * action-seat eras — none moved an emit line a parsed cite reads). The
+ * COORDINATE CURRENCY: the current re-sweep ran on 2026-12-28 at the
+ * consumer tips hub db54d32318a1f82541af3e2ec5a114d2678b5cc3 / server
+ * a58e8ef22f5805eb3a91625794a375148507dbf4 with the default nearest-line
+ * window — the dev-only tripwire exits 0 there (ok 424, problems 0).
+ * The 2026-12-16 dep-wave stamp did not survive the hub tunnel era: the
+ * enrollment handlers gained the `enrollmentRejection` classifier and the
+ * S-tunnel-023 INVALID twin arm, the Alexa middleware reflowed and grew
+ * the S-tunnel-019 coroutine-fetch refusal, the claim handler grew the
+ * S-tunnel-020 alg guard, and the proxy/relay/router files renumbered —
+ * 73 parsed coords drifted and every one was re-anchored to the re-read
+ * emit site (the S-ctr-020 cure wave). The
  * parsed set stays 424 of the historical 435: the eleven vanished
  * surfaces remain recorded coord-free rather than pinned to a lie —
  * the hub ACME 501 frame (deleted with its unrouted route in the
@@ -169,7 +172,7 @@
  *    `Messages::error` docblock examples `GROUP_FULL`/`INVALID_PASSWORD`.
  *  - Text words that are display aliases of ALREADY-registered codes — the
  *    hub W3 emit-wave co-emits them with their twins, no new vocabulary:
- *    `SERVER_NOT_FOUND` (hub ServerController.php:208,262, and the
+ *    `SERVER_NOT_FOUND` (hub ServerController.php:226,291, and the
  *    hub SubdomainController.php:162 allocation 404 where hub #322 landed the
  *    dual placement — dotted on `code`, legacy literal parked in `error`
  *    TEXT; clients may match either) → `server.not_found`;
@@ -218,13 +221,13 @@ declare const CODES: {
      * emit-wave will promote them.
      */
     readonly auth: {
-        /** srv AuthMiddleware.php:62 (+24 controller/helper sites) · hub AuthMiddleware.php:145 */
+        /** srv AuthMiddleware.php:62 (+24 controller/helper sites) · hub AuthMiddleware.php:159 */
         readonly REQUIRED: "auth.required";
-        /** srv AdminMiddleware.php:101 (+9) · hub AdminMiddleware.php:57 */
+        /** srv AdminMiddleware.php:101 (+9) · hub AdminMiddleware.php:66 */
         readonly NOT_ADMIN: "auth.not_admin";
-        /** hub AuthMiddleware.php:150, McpController.php:357 */
+        /** hub AuthMiddleware.php:164, McpController.php:368 */
         readonly INVALID_TOKEN: "auth.invalid_token";
-        /** hub AuthMiddleware.php:200 — token subject has no user row */
+        /** hub AuthMiddleware.php:214 — token subject has no user row */
         readonly USER_NOT_FOUND: "auth.user_not_found";
         /**
          * srv SignupDisabledException.php:28 → srv AuthController.php:223
@@ -255,9 +258,10 @@ declare const CODES: {
          * expiry reaches the `expired()` helper (:81-83), which emits the dotted
          * forward form on the `code` channel with the
          * SCREAMING `ENROLLMENT_TOKEN_EXPIRED` parked in the `error` TEXT
-         * (W3 dual placement); hub ServerController.php:258-263 mapError arm does
-         * the same (throw sources: DeregisterHandler.php:99,
-         * RenewHandler.php:108, HeartbeatHandler.php:143,147).
+         * (W3 dual placement); hub ServerController.php:274-279 mapError arm does
+         * the same (throw sources — each composes its message through the
+         * handler's `enrollmentRejection()` classifier: DeregisterHandler.php:114,
+         * RenewHandler.php:113, HeartbeatHandler.php:224,228).
          */
         readonly ENROLLMENT_EXPIRED: "auth.enrollment_expired";
         /**
@@ -333,19 +337,19 @@ declare const CODES: {
     readonly claim: {
         /**
          * hub ServerClaimController.php:268 (404 arm 266-271) ← throws at
-         * hub ClaimRequestHandler.php:362,403 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:431,472 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_NOT_FOUND` parked in `error` text (dual).
          */
         readonly CODE_NOT_FOUND: "claim.code_not_found";
         /**
          * hub ServerClaimController.php:274 (410 arm 272-277) ← throw at
-         * hub ClaimRequestHandler.php:416 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:485 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_EXPIRED` parked in `error` text (dual).
          */
         readonly CODE_EXPIRED: "claim.code_expired";
         /**
          * hub ServerClaimController.php:280 (409 arm 278-283) ← throw at
-         * hub ClaimRequestHandler.php:425 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:494 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_ALREADY_CLAIMED` parked in `error` text (dual).
          */
         readonly CODE_ALREADY_CLAIMED: "claim.code_already_claimed";
@@ -353,7 +357,7 @@ declare const CODES: {
     /** Hub-side server lookup/tunnel failures (phlix-hub). */
     readonly server: {
         /**
-         * hub ServerProxyController.php:1098 (+4 controllers). REUSE TARGET —
+         * hub ServerProxyController.php:1102 (+4 controllers). REUSE TARGET —
          * LANDED (hub #322): hub SubdomainController.php:162 — the
          * subdomain-allocation 404 now carries `server.not_found` on the `code`
          * channel with the legacy SCREAMING `SERVER_NOT_FOUND` parked
@@ -370,13 +374,13 @@ declare const CODES: {
         readonly NOT_OWNED: "server.not_owned";
         /** hub ServerProxyController.php:1142 — relay tunnel not connected */
         readonly RELAY_UNAVAILABLE: "server.relay_unavailable";
-        /** hub ServerProxyController.php:1149, RelayProxyManager.php:817 */
+        /** hub ServerProxyController.php:1149, RelayProxyManager.php:927 */
         readonly OFFLINE: "server.offline";
-        /** hub RelayProxyManager.php:333 */
+        /** hub RelayProxyManager.php:375 */
         readonly NO_TUNNEL: "server.no_tunnel";
         /**
          * hub ServerClaimController.php:319 (400 arm 319-324) ← throws at
-         * hub ClaimRequestHandler.php:802,802,802,802,802 — the server's Ed25519
+         * hub ClaimRequestHandler.php:893,896,899,902,906-914 — the server's Ed25519
          * key failed validation during claim. Hub W3 promoted: dotted rides
          * `code`, the SCREAMING `SERVER_KEY_INVALID` is parked in the `error`
          * TEXT (dual placement; clients may match either).
@@ -432,7 +436,7 @@ declare const CODES: {
     };
     /** Hub→server upstream gateway failures. */
     readonly gateway: {
-        /** hub ServerProxyController.php:1362, RelayProxyManager.php:966, RelayProxyBridge.php:421 */
+        /** hub ServerProxyController.php:1362, RelayProxyManager.php:1076, RelayProxyBridge.php:421 */
         readonly TIMEOUT: "gateway.timeout";
     };
     /** Hub relay endpoint-shape refusals. */
@@ -441,7 +445,7 @@ declare const CODES: {
         readonly CLIENT_WS_ENDPOINT: "relay.client_ws_endpoint";
         /** hub RelayController.php:146,173 — HTTP hit on the server WS endpoint */
         readonly WS_HTTP_ENDPOINT: "relay.ws_http_endpoint";
-        /** hub RelayProxyManager.php:395 */
+        /** hub RelayProxyManager.php:460 */
         readonly ENCODE_ERROR: "relay.encode_error";
     };
     /** Hub MCP-surface tool-protocol failures (machine `code`, not JSON-RPC numbers). */
@@ -450,11 +454,11 @@ declare const CODES: {
         readonly UNKNOWN_TOOL: "mcp.unknown_tool";
         /** hub McpToolRegistry.php:166 */
         readonly SCOPE_DENIED: "mcp.scope_denied";
-        /** hub McpToolContext.php:231 */
+        /** hub McpToolContext.php:236 */
         readonly STREAMING_UNSUPPORTED: "mcp.streaming_unsupported";
-        /** hub McpController.php:247 */
+        /** hub McpController.php:256 */
         readonly SSE_NOT_ACCEPTABLE: "mcp.sse_not_acceptable";
-        /** hub McpController.php:310 */
+        /** hub McpController.php:321 */
         readonly UNSUPPORTED_PROTOCOL_VERSION: "mcp.unsupported_protocol_version";
     };
     /** Hub MCP personal-access-token CRUD. */
@@ -469,98 +473,98 @@ declare const CODES: {
      * updated post-hub-W3): the fourteen signature-verification entries below
      * used to ride the `code` channel in SCREAMING form — every
      * `AlexaSignatureMiddleware` reject() payload carried `'code' => 'ALEXA_*'`.
-     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:1022-1048)
-     * maps each legacy literal through `REJECTION_CODE_MAP` (:247-261), putting
+     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:1108-1134)
+     * maps each legacy literal through `REJECTION_CODE_MAP` (:254-268), putting
      * the dotted form on `code` and parking the `ALEXA_*` literal byte-identical
      * in the `error` TEXT (dual placement; clients may match either). An
      * unmapped literal now fails fast with a `LogicException` inside reject() —
      * the registry is load-bearing there.
      */
     readonly alexa: {
-        /** hub AlexaMediaGateway.php:203 — 501 payload */
+        /** hub AlexaMediaGateway.php:247 — 501 payload */
         readonly STREAMING_UNSUPPORTED: "alexa.streaming_unsupported";
         /** hub AlexaSkillController.php:215 */
         readonly MALFORMED_ENVELOPE: "alexa.malformed_envelope";
         /**
-         * hub AlexaSignatureMiddleware.php:357 — fail-closed catch around
+         * hub AlexaSignatureMiddleware.php:373 — fail-closed catch around
          * verification itself. W3 dual placement: dotted on `code`, legacy
-         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :248).
+         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :255).
          */
         readonly VERIFICATION_ERROR: "alexa.verification_error";
         /**
-         * hub AlexaSignatureMiddleware.php:373 — no cert-chain-Url header.
-         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :249).
+         * hub AlexaSignatureMiddleware.php:386 — no cert-chain-Url header.
+         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :256).
          */
         readonly MISSING_CERT_CHAIN_URL: "alexa.missing_cert_chain_url";
         /**
-         * hub AlexaSignatureMiddleware.php:378 — no Signature header.
-         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :250).
+         * hub AlexaSignatureMiddleware.php:391 — no Signature header.
+         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :257).
          */
         readonly MISSING_SIGNATURE_HEADER: "alexa.missing_signature_header";
         /**
-         * hub AlexaSignatureMiddleware.php:383 — empty request body.
-         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :251).
+         * hub AlexaSignatureMiddleware.php:396 — empty request body.
+         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :258).
          */
         readonly EMPTY_BODY: "alexa.empty_body";
         /**
-         * hub AlexaSignatureMiddleware.php:386 — cert URL outside the Amazon
-         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :252).
+         * hub AlexaSignatureMiddleware.php:402 — cert URL outside the Amazon
+         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :259).
          */
         readonly CERT_URL_REJECTED: "alexa.cert_url_rejected";
         /**
-         * hub AlexaSignatureMiddleware.php:574 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — Amazon cert fetch
-         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :253).
+         * hub AlexaSignatureMiddleware.php:602 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — Amazon cert fetch
+         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :260).
          */
         readonly CERT_FETCH_FAILED: "alexa.cert_fetch_failed";
         /**
-         * hub AlexaSignatureMiddleware.php:416 + `errorCode()`-forwarded arms
-         * :722,728,735,762,768 (via :405) — `ALEXA_CERT_CHAIN_MALFORMED`
-         * parked in TEXT (map row :254), plus the hub ChainVerification.php:97
+         * hub AlexaSignatureMiddleware.php:429 + `errorCode()`-forwarded arms
+         * :811,817,824,851,858 (via :418) — `ALEXA_CERT_CHAIN_MALFORMED`
+         * parked in TEXT (map row :261), plus the hub ChainVerification.php:97
          * fallback.
          */
         readonly CERT_CHAIN_MALFORMED: "alexa.cert_chain_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:411,420 — signature check failed.
-         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :255).
+         * hub AlexaSignatureMiddleware.php:424,433 — signature check failed.
+         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :262).
          */
         readonly SIGNATURE_INVALID: "alexa.signature_invalid";
         /**
-         * hub AlexaSignatureMiddleware.php:722 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — cert validity
-         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :256).
+         * hub AlexaSignatureMiddleware.php:830 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — cert validity
+         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :263).
          */
         readonly CERT_EXPIRED: "alexa.cert_expired";
         /**
-         * hub AlexaSignatureMiddleware.php:748 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — cert SAN is not an
+         * hub AlexaSignatureMiddleware.php:837 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — cert SAN is not an
          * Alexa domain. `ALEXA_CERT_SAN_MISMATCH` parked in TEXT
-         * (map row :257).
+         * (map row :264).
          */
         readonly CERT_SAN_MISMATCH: "alexa.cert_san_mismatch";
         /**
-         * hub AlexaSignatureMiddleware.php:736 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — chain does not anchor
+         * hub AlexaSignatureMiddleware.php:844 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — chain does not anchor
          * on the Amazon root. `ALEXA_CERT_CHAIN_UNTRUSTED` parked
-         * in TEXT (map row :258).
+         * in TEXT (map row :265).
          */
         readonly CERT_CHAIN_UNTRUSTED: "alexa.cert_chain_untrusted";
         /**
-         * hub AlexaSignatureMiddleware.php:895,910,916 (`rejectTimestamp`) —
+         * hub AlexaSignatureMiddleware.php:984,999,1005 (`rejectTimestamp`) —
          * Timestamp header unparseable. `ALEXA_TIMESTAMP_MALFORMED` parked in
-         * TEXT (map row :259).
+         * TEXT (map row :266).
          */
         readonly TIMESTAMP_MALFORMED: "alexa.timestamp_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:903,908 (`rejectTimestamp`) — no
+         * hub AlexaSignatureMiddleware.php:989,994 (`rejectTimestamp`) — no
          * Timestamp header. `ALEXA_TIMESTAMP_MISSING` parked in TEXT (map row
-         * :260).
+         * :267).
          */
         readonly TIMESTAMP_MISSING: "alexa.timestamp_missing";
         /**
-         * hub AlexaSignatureMiddleware.php:922 (`rejectTimestamp`) — timestamp
+         * hub AlexaSignatureMiddleware.php:1011 (`rejectTimestamp`) — timestamp
          * older than the skew window. `ALEXA_TIMESTAMP_STALE` parked in TEXT
-         * (map row :261).
+         * (map row :268).
          */
         readonly TIMESTAMP_STALE: "alexa.timestamp_stale";
     };
@@ -774,7 +778,7 @@ declare const CODES: {
          * LIVE on the wire. Minted RESERVED at v0.5.5 on the hub's request
          * (R-HUB-W2-C1) as the shared generic-404 rail; the hub flipped both
          * producers onto this word in `e5aa57e2`. The emit sites:
-         * hub AuthController.php:114 · Router.php:753.
+         * hub AuthController.php:114 · Router.php:760.
          * AuthController's arm is the `default =>` of the `/auth/{action}`
          * dispatcher; Router's is `notFound()`, the unmatched-route fallback.
          * Both now speak the unified member-facing envelope the mint's ruling
@@ -912,7 +916,7 @@ declare const CODES: {
      */
     readonly updates: {
         /**
-         * srv AdminUpdatesController.php:232 — 503 when `checkNow()` throws
+         * srv AdminUpdatesController.php:236 — 503 when `checkNow()` throws
          * synchronously on POST /admin/updates/check
          */
         readonly CHECK_DISPATCH_FAILED: "update_check_dispatch_failed";
@@ -1260,13 +1264,13 @@ export declare const ERROR_CODE: {
      * emit-wave will promote them.
      */
     readonly auth: {
-        /** srv AuthMiddleware.php:62 (+24 controller/helper sites) · hub AuthMiddleware.php:145 */
+        /** srv AuthMiddleware.php:62 (+24 controller/helper sites) · hub AuthMiddleware.php:159 */
         readonly REQUIRED: "auth.required";
-        /** srv AdminMiddleware.php:101 (+9) · hub AdminMiddleware.php:57 */
+        /** srv AdminMiddleware.php:101 (+9) · hub AdminMiddleware.php:66 */
         readonly NOT_ADMIN: "auth.not_admin";
-        /** hub AuthMiddleware.php:150, McpController.php:357 */
+        /** hub AuthMiddleware.php:164, McpController.php:368 */
         readonly INVALID_TOKEN: "auth.invalid_token";
-        /** hub AuthMiddleware.php:200 — token subject has no user row */
+        /** hub AuthMiddleware.php:214 — token subject has no user row */
         readonly USER_NOT_FOUND: "auth.user_not_found";
         /**
          * srv SignupDisabledException.php:28 → srv AuthController.php:223
@@ -1297,9 +1301,10 @@ export declare const ERROR_CODE: {
          * expiry reaches the `expired()` helper (:81-83), which emits the dotted
          * forward form on the `code` channel with the
          * SCREAMING `ENROLLMENT_TOKEN_EXPIRED` parked in the `error` TEXT
-         * (W3 dual placement); hub ServerController.php:258-263 mapError arm does
-         * the same (throw sources: DeregisterHandler.php:99,
-         * RenewHandler.php:108, HeartbeatHandler.php:143,147).
+         * (W3 dual placement); hub ServerController.php:274-279 mapError arm does
+         * the same (throw sources — each composes its message through the
+         * handler's `enrollmentRejection()` classifier: DeregisterHandler.php:114,
+         * RenewHandler.php:113, HeartbeatHandler.php:224,228).
          */
         readonly ENROLLMENT_EXPIRED: "auth.enrollment_expired";
         /**
@@ -1375,19 +1380,19 @@ export declare const ERROR_CODE: {
     readonly claim: {
         /**
          * hub ServerClaimController.php:268 (404 arm 266-271) ← throws at
-         * hub ClaimRequestHandler.php:362,403 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:431,472 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_NOT_FOUND` parked in `error` text (dual).
          */
         readonly CODE_NOT_FOUND: "claim.code_not_found";
         /**
          * hub ServerClaimController.php:274 (410 arm 272-277) ← throw at
-         * hub ClaimRequestHandler.php:416 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:485 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_EXPIRED` parked in `error` text (dual).
          */
         readonly CODE_EXPIRED: "claim.code_expired";
         /**
          * hub ServerClaimController.php:280 (409 arm 278-283) ← throw at
-         * hub ClaimRequestHandler.php:425 — dotted on `code`, SCREAMING
+         * hub ClaimRequestHandler.php:494 — dotted on `code`, SCREAMING
          * `CLAIM_CODE_ALREADY_CLAIMED` parked in `error` text (dual).
          */
         readonly CODE_ALREADY_CLAIMED: "claim.code_already_claimed";
@@ -1395,7 +1400,7 @@ export declare const ERROR_CODE: {
     /** Hub-side server lookup/tunnel failures (phlix-hub). */
     readonly server: {
         /**
-         * hub ServerProxyController.php:1098 (+4 controllers). REUSE TARGET —
+         * hub ServerProxyController.php:1102 (+4 controllers). REUSE TARGET —
          * LANDED (hub #322): hub SubdomainController.php:162 — the
          * subdomain-allocation 404 now carries `server.not_found` on the `code`
          * channel with the legacy SCREAMING `SERVER_NOT_FOUND` parked
@@ -1412,13 +1417,13 @@ export declare const ERROR_CODE: {
         readonly NOT_OWNED: "server.not_owned";
         /** hub ServerProxyController.php:1142 — relay tunnel not connected */
         readonly RELAY_UNAVAILABLE: "server.relay_unavailable";
-        /** hub ServerProxyController.php:1149, RelayProxyManager.php:817 */
+        /** hub ServerProxyController.php:1149, RelayProxyManager.php:927 */
         readonly OFFLINE: "server.offline";
-        /** hub RelayProxyManager.php:333 */
+        /** hub RelayProxyManager.php:375 */
         readonly NO_TUNNEL: "server.no_tunnel";
         /**
          * hub ServerClaimController.php:319 (400 arm 319-324) ← throws at
-         * hub ClaimRequestHandler.php:802,802,802,802,802 — the server's Ed25519
+         * hub ClaimRequestHandler.php:893,896,899,902,906-914 — the server's Ed25519
          * key failed validation during claim. Hub W3 promoted: dotted rides
          * `code`, the SCREAMING `SERVER_KEY_INVALID` is parked in the `error`
          * TEXT (dual placement; clients may match either).
@@ -1474,7 +1479,7 @@ export declare const ERROR_CODE: {
     };
     /** Hub→server upstream gateway failures. */
     readonly gateway: {
-        /** hub ServerProxyController.php:1362, RelayProxyManager.php:966, RelayProxyBridge.php:421 */
+        /** hub ServerProxyController.php:1362, RelayProxyManager.php:1076, RelayProxyBridge.php:421 */
         readonly TIMEOUT: "gateway.timeout";
     };
     /** Hub relay endpoint-shape refusals. */
@@ -1483,7 +1488,7 @@ export declare const ERROR_CODE: {
         readonly CLIENT_WS_ENDPOINT: "relay.client_ws_endpoint";
         /** hub RelayController.php:146,173 — HTTP hit on the server WS endpoint */
         readonly WS_HTTP_ENDPOINT: "relay.ws_http_endpoint";
-        /** hub RelayProxyManager.php:395 */
+        /** hub RelayProxyManager.php:460 */
         readonly ENCODE_ERROR: "relay.encode_error";
     };
     /** Hub MCP-surface tool-protocol failures (machine `code`, not JSON-RPC numbers). */
@@ -1492,11 +1497,11 @@ export declare const ERROR_CODE: {
         readonly UNKNOWN_TOOL: "mcp.unknown_tool";
         /** hub McpToolRegistry.php:166 */
         readonly SCOPE_DENIED: "mcp.scope_denied";
-        /** hub McpToolContext.php:231 */
+        /** hub McpToolContext.php:236 */
         readonly STREAMING_UNSUPPORTED: "mcp.streaming_unsupported";
-        /** hub McpController.php:247 */
+        /** hub McpController.php:256 */
         readonly SSE_NOT_ACCEPTABLE: "mcp.sse_not_acceptable";
-        /** hub McpController.php:310 */
+        /** hub McpController.php:321 */
         readonly UNSUPPORTED_PROTOCOL_VERSION: "mcp.unsupported_protocol_version";
     };
     /** Hub MCP personal-access-token CRUD. */
@@ -1511,98 +1516,98 @@ export declare const ERROR_CODE: {
      * updated post-hub-W3): the fourteen signature-verification entries below
      * used to ride the `code` channel in SCREAMING form — every
      * `AlexaSignatureMiddleware` reject() payload carried `'code' => 'ALEXA_*'`.
-     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:1022-1048)
-     * maps each legacy literal through `REJECTION_CODE_MAP` (:247-261), putting
+     * Hub W3 landed the flip: reject() (hub AlexaSignatureMiddleware.php:1108-1134)
+     * maps each legacy literal through `REJECTION_CODE_MAP` (:254-268), putting
      * the dotted form on `code` and parking the `ALEXA_*` literal byte-identical
      * in the `error` TEXT (dual placement; clients may match either). An
      * unmapped literal now fails fast with a `LogicException` inside reject() —
      * the registry is load-bearing there.
      */
     readonly alexa: {
-        /** hub AlexaMediaGateway.php:203 — 501 payload */
+        /** hub AlexaMediaGateway.php:247 — 501 payload */
         readonly STREAMING_UNSUPPORTED: "alexa.streaming_unsupported";
         /** hub AlexaSkillController.php:215 */
         readonly MALFORMED_ENVELOPE: "alexa.malformed_envelope";
         /**
-         * hub AlexaSignatureMiddleware.php:357 — fail-closed catch around
+         * hub AlexaSignatureMiddleware.php:373 — fail-closed catch around
          * verification itself. W3 dual placement: dotted on `code`, legacy
-         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :248).
+         * `ALEXA_VERIFICATION_ERROR` parked in `error` TEXT (map row :255).
          */
         readonly VERIFICATION_ERROR: "alexa.verification_error";
         /**
-         * hub AlexaSignatureMiddleware.php:373 — no cert-chain-Url header.
-         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :249).
+         * hub AlexaSignatureMiddleware.php:386 — no cert-chain-Url header.
+         * `ALEXA_MISSING_CERT_CHAIN_URL` parked in TEXT (map row :256).
          */
         readonly MISSING_CERT_CHAIN_URL: "alexa.missing_cert_chain_url";
         /**
-         * hub AlexaSignatureMiddleware.php:378 — no Signature header.
-         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :250).
+         * hub AlexaSignatureMiddleware.php:391 — no Signature header.
+         * `ALEXA_MISSING_SIGNATURE_HEADER` parked in TEXT (map row :257).
          */
         readonly MISSING_SIGNATURE_HEADER: "alexa.missing_signature_header";
         /**
-         * hub AlexaSignatureMiddleware.php:383 — empty request body.
-         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :251).
+         * hub AlexaSignatureMiddleware.php:396 — empty request body.
+         * `ALEXA_EMPTY_BODY` parked in TEXT (map row :258).
          */
         readonly EMPTY_BODY: "alexa.empty_body";
         /**
-         * hub AlexaSignatureMiddleware.php:386 — cert URL outside the Amazon
-         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :252).
+         * hub AlexaSignatureMiddleware.php:402 — cert URL outside the Amazon
+         * allowlist. `ALEXA_CERT_URL_REJECTED` parked in TEXT (map row :259).
          */
         readonly CERT_URL_REJECTED: "alexa.cert_url_rejected";
         /**
-         * hub AlexaSignatureMiddleware.php:574 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — Amazon cert fetch
-         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :253).
+         * hub AlexaSignatureMiddleware.php:602 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — Amazon cert fetch
+         * failed. `ALEXA_CERT_FETCH_FAILED` parked in TEXT (map row :260).
          */
         readonly CERT_FETCH_FAILED: "alexa.cert_fetch_failed";
         /**
-         * hub AlexaSignatureMiddleware.php:416 + `errorCode()`-forwarded arms
-         * :722,728,735,762,768 (via :405) — `ALEXA_CERT_CHAIN_MALFORMED`
-         * parked in TEXT (map row :254), plus the hub ChainVerification.php:97
+         * hub AlexaSignatureMiddleware.php:429 + `errorCode()`-forwarded arms
+         * :811,817,824,851,858 (via :418) — `ALEXA_CERT_CHAIN_MALFORMED`
+         * parked in TEXT (map row :261), plus the hub ChainVerification.php:97
          * fallback.
          */
         readonly CERT_CHAIN_MALFORMED: "alexa.cert_chain_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:411,420 — signature check failed.
-         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :255).
+         * hub AlexaSignatureMiddleware.php:424,433 — signature check failed.
+         * `ALEXA_SIGNATURE_INVALID` parked in TEXT (map row :262).
          */
         readonly SIGNATURE_INVALID: "alexa.signature_invalid";
         /**
-         * hub AlexaSignatureMiddleware.php:722 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — cert validity
-         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :256).
+         * hub AlexaSignatureMiddleware.php:830 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — cert validity
+         * window. `ALEXA_CERT_EXPIRED` parked in TEXT (map row :263).
          */
         readonly CERT_EXPIRED: "alexa.cert_expired";
         /**
-         * hub AlexaSignatureMiddleware.php:748 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — cert SAN is not an
+         * hub AlexaSignatureMiddleware.php:837 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — cert SAN is not an
          * Alexa domain. `ALEXA_CERT_SAN_MISMATCH` parked in TEXT
-         * (map row :257).
+         * (map row :264).
          */
         readonly CERT_SAN_MISMATCH: "alexa.cert_san_mismatch";
         /**
-         * hub AlexaSignatureMiddleware.php:736 (`ChainVerification::rejected`
-         * arm, forwarded at the `errorCode()` site :405) — chain does not anchor
+         * hub AlexaSignatureMiddleware.php:844 (`ChainVerification::rejected`
+         * arm, forwarded at the `errorCode()` site :418) — chain does not anchor
          * on the Amazon root. `ALEXA_CERT_CHAIN_UNTRUSTED` parked
-         * in TEXT (map row :258).
+         * in TEXT (map row :265).
          */
         readonly CERT_CHAIN_UNTRUSTED: "alexa.cert_chain_untrusted";
         /**
-         * hub AlexaSignatureMiddleware.php:895,910,916 (`rejectTimestamp`) —
+         * hub AlexaSignatureMiddleware.php:984,999,1005 (`rejectTimestamp`) —
          * Timestamp header unparseable. `ALEXA_TIMESTAMP_MALFORMED` parked in
-         * TEXT (map row :259).
+         * TEXT (map row :266).
          */
         readonly TIMESTAMP_MALFORMED: "alexa.timestamp_malformed";
         /**
-         * hub AlexaSignatureMiddleware.php:903,908 (`rejectTimestamp`) — no
+         * hub AlexaSignatureMiddleware.php:989,994 (`rejectTimestamp`) — no
          * Timestamp header. `ALEXA_TIMESTAMP_MISSING` parked in TEXT (map row
-         * :260).
+         * :267).
          */
         readonly TIMESTAMP_MISSING: "alexa.timestamp_missing";
         /**
-         * hub AlexaSignatureMiddleware.php:922 (`rejectTimestamp`) — timestamp
+         * hub AlexaSignatureMiddleware.php:1011 (`rejectTimestamp`) — timestamp
          * older than the skew window. `ALEXA_TIMESTAMP_STALE` parked in TEXT
-         * (map row :261).
+         * (map row :268).
          */
         readonly TIMESTAMP_STALE: "alexa.timestamp_stale";
     };
@@ -1816,7 +1821,7 @@ export declare const ERROR_CODE: {
          * LIVE on the wire. Minted RESERVED at v0.5.5 on the hub's request
          * (R-HUB-W2-C1) as the shared generic-404 rail; the hub flipped both
          * producers onto this word in `e5aa57e2`. The emit sites:
-         * hub AuthController.php:114 · Router.php:753.
+         * hub AuthController.php:114 · Router.php:760.
          * AuthController's arm is the `default =>` of the `/auth/{action}`
          * dispatcher; Router's is `notFound()`, the unmatched-route fallback.
          * Both now speak the unified member-facing envelope the mint's ruling
@@ -1954,7 +1959,7 @@ export declare const ERROR_CODE: {
      */
     readonly updates: {
         /**
-         * srv AdminUpdatesController.php:232 — 503 when `checkNow()` throws
+         * srv AdminUpdatesController.php:236 — 503 when `checkNow()` throws
          * synchronously on POST /admin/updates/check
          */
         readonly CHECK_DISPATCH_FAILED: "update_check_dispatch_failed";
