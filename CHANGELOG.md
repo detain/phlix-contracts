@@ -18,6 +18,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.10] - 2026-12-28
+
+Release cut (phlix-contracts::S-ctr-018) over the `v0.5.9` base: absorbs the
+whole untagged delta — 20 `dist/` files, +800/−668 vs `v0.5.9`, across the 27
+commits since that cut. The wave is the S-ctr set: the fabricated DB-mirror
+deletion (S-ctr-001), the GET→HEAD matcher (S-ctr-002), the five open-string
+union narrowings (S-ctr-003), the `pickDefaultAudio` subtag fix (S-ctr-004),
+the `pickDisplayRating` type guard (S-ctr-005), the tracked wire-parity rules
+doc (S-ctr-006), the scheduled golden-vector + webhook-schema currency legs
+(S-ctr-007), the mechanical-coupling guards (S-ctr-009), the hard-fail cites
+leg (S-ctr-010), the tag-bound figure pass (S-ctr-011), the consumer-truth
+README wave (S-ctr-012), the CJS artifact rename (S-ctr-013), the `.opencode/`
+ignore (S-ctr-015), the runtime key pins (S-ctr-016), the verb-set
+single-sourcing (S-ctr-017), the dep-wave CI/action-pin and dist re-publish
+legs, and the 73-cite re-anchor cure (S-ctr-020) whose red baseline held this
+row until today.
+
+- ⚠ **Numbered as a patch, but BREAKING for typed consumers** — the deleted
+  `AudioTrack.ts`/`SubtitleTrack.ts` pair and the five
+  open-string→closed-union narrowings. The number understates it, per this
+  repo's own 0.3.12 precedent wording and the CONTRIBUTING "Type-level break
+  callout" law. Consumers pin by git tag, so both are inert until a pin is
+  deliberately bumped; a consumer that re-pins and imports the deleted
+  interfaces, or that had exhaustively switched on the old string fields,
+  fails `tsc` — that red type-check is the gate doing its job. The dated
+  `v0.6.0` breaking window is NOT opened by this cut: neither
+  `SyncPlayRoom` nor `WEBHOOK_EVENT.MEDIA_ADDED` is removed here, and both
+  clocks stay no earlier than 2027-03-31.
+- Registry trio at the cut, byte-identical through it (frozen since `v0.5.5`,
+  zero new wire codes): `dist/error-codes.json` `5d1783a7` (205 codes, held),
+  `dist/mcp-scopes.json` `8c92c070` (held),
+  `dist/server-route-manifest.json` `a03f7dfd` (436 tuples @ server
+  `7c78e57a4` — regen #43, provenance-only; the bytes this tag ships).
+- Bundles at the tag: `dist/phlix-contracts.js` 44,358 B,
+  `dist/phlix-contracts.cjs` 40,612 B. `v0.5.9` shipped the ES bundle at
+  43,363 B; the 995 B delta is the post-tag runtime-bearing regens named
+  above, not route-table movement (436 tuples held). Whole-dist aggregate md5
+  (`find dist -type f | sort | xargs md5sum | md5sum`): `56fda474` (`v0.5.9`)
+  -> `aadc3de6` (`v0.5.10`).
+- Gates at the cut: `npm run lint` 0, `npm run typecheck` 0,
+  `npm run verify:cites` 0 (ok 424 / problems 0 at hub `db54d323` / server
+  `a58e8ef2`, the tips the `src/errors.ts` COORDINATE CURRENCY stamp names),
+  `npm run test:run` 23 files / 353 tests green. `npm run build` re-emits
+  `dist/` byte-identically — the committed tree is fresh before and after this
+  release commit (`git status --porcelain` empty post-build), which is why the
+  trio md5s cannot drift across the bump.
+- Consumer duty at re-pin, deliberately NOT taken by this commit: the five
+  direct npm pinners move to `#v0.5.10` and the server/hub vendored
+  route-manifest copies and error-code tag stamps re-echo in
+  phlix-contracts::S-ctr-019 and phlix-contracts::S-ctr-020.
+
 - **Added (scheduled golden-vector + webhook-schema currency, contracts-009 /
   contracts-029 / phlix-contracts::S-ctr-007)** — gate-only CI change; no
   fixture, script or src byte moves. The `route-currency.yml` workflow gains

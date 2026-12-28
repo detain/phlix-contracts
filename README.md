@@ -38,7 +38,7 @@ row by row there, not a present fact.
 ## Install
 
 `@phlix/contracts` is distributed as a **git-tagged dependency** (not published to
-npm). Pin an exact tag — the pin below names it: `v0.5.9`, the newest release tag
+npm). Pin an exact tag — the pin below names it: `v0.5.10`, the newest release tag
 as of the last currency pass over this figure (every tag-bound number in this
 README re-states the tag it was measured from, so a reader can tell a stale
 sentence from a wrong one). The
@@ -50,7 +50,7 @@ checkout:
 // package.json
 {
   "dependencies": {
-    "@phlix/contracts": "github:detain/phlix-contracts#v0.5.9"
+    "@phlix/contracts": "github:detain/phlix-contracts#v0.5.10"
   }
 }
 ```
@@ -99,10 +99,9 @@ const errorCodes = require('@phlix/contracts/dist/error-codes.json');
   reader takes from prose. Bundler consumers tree-shake the unused exports
   away; unbundled Node/CJS and Metro consumers pay the real bytes. For a
   load-size figure, measure the artifact you actually installed, because the
-  bytes move with every route regen: `v0.5.9` ships `dist/phlix-contracts.js`
-  at 43,363 B, and the same file measured 44,143 B on master at commit
-  `bd0cf83` (the post-tag regens are the delta — see the `CHANGELOG.md`
-  `[Unreleased]` block). The layout is a deliberate watch item, not an
+  bytes move with every route regen: `v0.5.10` ships `dist/phlix-contracts.js`
+  at 44,358 B (`v0.5.9` shipped the same file at 43,363 B — the delta is the
+  post-tag regens, disclosed in the `0.5.10` section of `CHANGELOG.md`). The layout is a deliberate watch item, not an
   oversight (CTR-16 note in `CHANGELOG.md`). If a consumer only needs the route
   data, read the `./dist/server-route-manifest.json` subpath directly instead
   of importing the matcher.
