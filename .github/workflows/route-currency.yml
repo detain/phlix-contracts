@@ -88,6 +88,131 @@ jobs:
         # The serial-execution law: vitest never file-parallel in this repo.
         run: npx vitest run test/routeCurrencyWiring.test.ts --no-file-parallelism
 
+  # --------------------------------------------------------------------------
+  # golden-vectors — scheduled currency for the four golden-vector fixtures
+  # and the vendored webhook schema (contracts-009 + contracts-029 /
+  # phlix-contracts::S-ctr-007).
+  #
+  # WHY A SCHEDULE HERE TOO: test/fixtures/{stream-track,playback-info,
+  # stream-session,syncplay-envelope}-vectors.json are dumps of REAL server
+  # emissions taken at pinned authority commits, and
+  # test/fixtures/webhook-events.json is a byte-copy of phlix-shared's
+  # schemas/webhook-events.json — every one of these fixtures can only go
+  # stale when a SIBLING repo moves, so a check that runs when THIS repo
+  # moves misses the defect class entirely (same doctrine as the job above).
+  # Before this leg the vector fixtures' currency was fully manual (an
+  # upstream key rename reddened nothing until a human thought to re-dump)
+  # and the webhook vocabulary had no automated leg at all (an 11th event
+  # minted upstream kept the suite green).
+  #
+  # POSTURE — WARN, NEVER GATE, NEVER WRITE: a conviction prints ::warning::
+  # and the run stays green, because the fix for vector drift is a human
+  # re-verification of the ruling followed by a rotation commit that moves
+  # fixture + AUTHORITY_SHA + SCHEMA_MD5 + the parity suite TOGETHER — the
+  # rotate-in-the-same-commit law mechanicalCouplings.test.ts defends, and
+  # CI is structurally incapable of the re-verification half. The dumper
+  # scripts' own authority refusals ARE the drift report for the three
+  # sha-guarded fixtures (server master ≠ provenance sha); the unguarded
+  # track leg re-emits at master and the cmp convicts renames byte-for-byte.
+  # Fresh dumps land ONLY in $RUNNER_TEMP — test/fixtures/ is read-only in
+  # this job — and every sibling clone is anonymous + fail-loud: a leg that
+  # compared NOTHING must say so loudly, never read as a clean sweep.
+  golden-vectors:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    services:
+      # Throwaway MySQL for the three legs that need a scratch database
+      # (playback-info, stream-session, syncplay). Fresh container per job
+      # run; each dumper DROPs/CREATEs its own named scratch schema — estate
+      # data is unreachable from the runner by construction.
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      PHLIX_VEC_MYSQL_HOST: 127.0.0.1
+      PHLIX_VEC_MYSQL_PORT: '3306'
+      PHLIX_VEC_MYSQL_USER: root
+      PHLIX_VEC_MYSQL_PASSWORD: root
+    steps:
+      # Full-SHA pins, same supply-chain posture as every other job here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # v2.40.0
+        with:
+          # The server's composer floor; the dumpers are plain PHP CLIs.
+          php-version: '8.3'
+          extensions: ctype, curl, dom, exif, fileinfo, filter, gd, hash, iconv, ldap, libxml, mbstring, openssl, pcntl, pdo, pdo_mysql, posix, random, simplexml, sockets, sodium, zip
+      - name: Clone phlix-server master (read-only, anonymous)
+        run: |
+          git clone --depth 1 https://github.com/detain/phlix-server.git ../phlix-server \
+            || { echo "::error::could not fetch phlix-server master — nothing was compared"; exit 1; }
+      - name: Clone phlix-shared master (read-only, anonymous — hosts the webhook schema)
+        run: |
+          git clone --depth 1 https://github.com/detain/phlix-shared.git ../phlix-shared \
+            || { echo "::error::could not fetch phlix-shared master — the webhook schema was unavailable"; exit 1; }
+
+      - name: Webhook-schema currency leg (byte-compare vs phlix-shared master)
+        # contracts-029. The fixture is vendored byte-identical from shared
+        # 9cc4083e (SCHEMA_MD5 in test/constants.test.ts pins the vendored
+        # bytes against local corruption on push); this leg is the missing
+        # UPSTREAM half — live master bytes vs the vendored copy, warn on
+        # any difference. The warning names both members a human PR must
+        # rotate together.
+        run: |
+          SHARED_SHA="$(git -C ../phlix-shared rev-parse HEAD)"
+          if cmp -s test/fixtures/webhook-events.json ../phlix-shared/schemas/webhook-events.json; then
+            echo "OK  webhook-events.json byte-matches phlix-shared schemas/webhook-events.json at $SHARED_SHA"
+          else
+            echo "::warning::test/fixtures/webhook-events.json drifted from phlix-shared master ($SHARED_SHA): vendored md5 $(md5sum test/fixtures/webhook-events.json | cut -d' ' -f1) vs live md5 $(md5sum ../phlix-shared/schemas/webhook-events.json | cut -d' ' -f1). Re-vendor the bytes AND rotate SCHEMA_MD5 in test/constants.test.ts in the same human PR — this job never writes the fixture."
+            diff -u test/fixtures/webhook-events.json ../phlix-shared/schemas/webhook-events.json | head -40
+          fi
+
+      - name: Install server dependencies (three of the four dumpers boot through vendor/autoload)
+        run: composer install --no-interaction --prefer-dist --no-progress --working-dir=../phlix-server
+
+      - name: Golden-vector currency legs (re-dump at latest server, diff committed fixtures)
+        # contracts-009. Each script is run against LATEST server master and
+        # its stdout byte-compared against the committed fixture. A non-zero
+        # exit is itself the report: the guarded dumpers refuse any checkout
+        # that is not their provenance authority, so "server moved past the
+        # fixture" convicts HERE, on the schedule, instead of silently.
+        run: |
+          set -u
+          SERVER_SHA="$(git -C ../phlix-server rev-parse HEAD)"
+          while read -r script fixture; do
+            out="$RUNNER_TEMP/$fixture"
+            err="$RUNNER_TEMP/$fixture.err"
+            if php "scripts/$script" ../phlix-server >"$out" 2>"$err" </dev/null; then
+              if cmp -s "$out" "test/fixtures/$fixture"; then
+                echo "OK  $fixture byte-matches a fresh $script dump at server master ($SERVER_SHA)"
+              else
+                echo "::warning::$fixture drifted: $script re-emitted different bytes at server master ($SERVER_SHA) than the committed fixture — the EMISSION moved. Re-verify the ruling, then rotate fixture + AUTHORITY_SHA + the parity suite in one human PR; this job never writes the fixture."
+                diff -u "test/fixtures/$fixture" "$out" | head -40
+              fi
+            else
+              echo "::warning::$script refused or failed against server master ($SERVER_SHA) — nothing was compared for $fixture. An AUTHORITY_SHA refusal means server has moved past the fixture's provenance commit: re-verify the ruling and rotate fixture + AUTHORITY_SHA + the parity suite in one human PR."
+              head -10 "$err"
+            fi
+          done <<'PAIRS'
+          dump-server-track-vectors.php stream-track-vectors.json
+          dump-server-playback-info-vectors.php playback-info-vectors.json
+          dump-server-stream-session-vectors.php stream-session-vectors.json
+          dump-server-syncplay-vectors.php syncplay-envelope-vectors.json
+          PAIRS
+          # WARN posture by design (see the job header): the legs above
+          # convict with ::warning:: and this step ends 0 — drift is a human
+          # rotation duty, never a red that hides the sweep's other verdicts.
+          # "Nothing compared" still never reads as a clean sweep: every
+          # refusal prints its warning WITH the script's stderr head.
+          exit 0
+
   # phlix-contracts-037 optional half, SHIPPED BY REQUEST: the error-cite
   # tripwire gets a SCHEDULED REPORT so drift becomes visible without a
   # human remembering. phlix-contracts-028 closed the hole in that design:

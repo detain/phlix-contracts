@@ -18,6 +18,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Added (scheduled golden-vector + webhook-schema currency, contracts-009 /
+  contracts-029 / phlix-contracts::S-ctr-007)** — gate-only CI change; no
+  fixture, script or src byte moves. The `route-currency.yml` workflow gains
+  a third job, `golden-vectors`, on the same schedule/dispatch triggers (push
+  CI topology unchanged — the cites job and every pin above it stand):
+  a weekly leg re-runs the four `scripts/dump-server-*.php` against latest
+  phlix-server master (throwaway `mysql:8.0` service for the three
+  scratch-DB legs; server deps installed for their autoload) and
+  byte-compares each fresh dump, written only to `$RUNNER_TEMP`, against the
+  committed fixture; plus a leg that clones phlix-shared master and
+  `cmp`s `test/fixtures/webhook-events.json` against the live
+  `schemas/webhook-events.json` — closing contracts-029's missing upstream
+  half. Posture is the WARN ladder: drift and authority refusals print
+  `::warning::` naming the rotation duty (fixture + `AUTHORITY_SHA` +
+  `SCHEMA_MD5` + the parity suite, together, in one human PR) and the step
+  exits 0 — the rotate-in-the-same-commit law is structurally beyond CI, so
+  this job never writes a fixture; a dead sibling clone still fails LOUD
+  (`exit 1`, "nothing was compared"). The guarded dumpers' own authority
+  refusals are the report for the three sha-pinned fixtures; the unguarded
+  track leg re-emits at master and the `cmp` convicts renames byte-for-byte.
+  `test/routeCurrencyWiring.test.ts` pins the new job statically (pair
+  integrity script↔fixture verified against on-disk files, RUNNER_TEMP-only
+  writes, warn posture, MySQL env, the webhook `cmp`, and the push-suite
+  `SCHEMA_MD5` == fixture-bytes keystone) so the wiring can never rot
+  silently; no PHP/MySQL/network is needed in push CI for the pins.
+
 - **Fixed (consumer truth, contracts-003/-011/-016/-017 /
   phlix-contracts::S-ctr-012)** — documentation pass, no wire bytes. README's
   opening SSOT claim is scoped to what it has always been true about — the

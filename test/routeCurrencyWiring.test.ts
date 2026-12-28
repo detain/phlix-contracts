@@ -28,7 +28,7 @@
 
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -149,6 +149,125 @@ describe('route-currency workflow wiring (static pins)', () => {
     expect(scriptText).toContain(GATE_TOKEN);
     expect(srcCorpus.length).toBeGreaterThan(400);
     expect(SRC_SHA).toMatch(/^[0-9a-f]{40}$/);
+  });
+});
+
+/* ------------------------------------------- golden-vector + webhook legs (S-ctr-007) */
+
+/**
+ * The scheduled currency for the five hand-provenance fixtures
+ * (contracts-009 + contracts-029 / phlix-contracts::S-ctr-007). These pins
+ * are push-CI-side only — they read the YAML as text and the fixtures as
+ * bytes, so no PHP, no MySQL and no network is needed to prove the wiring.
+ */
+const VEC_JOB = 'golden-vectors:';
+const vecSection = (): string => {
+  const at = workflow.indexOf(`  ${VEC_JOB}`);
+  return at === -1 ? '' : workflow.slice(at, workflow.indexOf('cites-report:'));
+};
+
+const VECTOR_DUMPS: ReadonlyArray<readonly [string, string]> = [
+  ['dump-server-track-vectors.php', 'stream-track-vectors.json'],
+  ['dump-server-playback-info-vectors.php', 'playback-info-vectors.json'],
+  ['dump-server-stream-session-vectors.php', 'stream-session-vectors.json'],
+  ['dump-server-syncplay-vectors.php', 'syncplay-envelope-vectors.json'],
+];
+
+describe('golden-vector + webhook-schema currency legs (static pins)', () => {
+  it('ships a scheduled-only job that owns the vector fixtures', () => {
+    expect(vecSection().length).toBeGreaterThan(0);
+    // Same trigger doctrine as the route ladder: a currency gate for bytes
+    // that only move when a SIBLING moves can never be push/PR-gated.
+    expect(workflow).not.toMatch(/^ {2}(push|pull_request):$/m);
+  });
+
+  it('re-dumps every one of the four vector fixtures against server master', () => {
+    const section = vecSection();
+    for (const [script, fixture] of VECTOR_DUMPS) {
+      expect(section).toContain(script);
+      expect(section).toContain(fixture);
+      // The pairing must be real on disk both ways: a renamed script or a
+      // renamed fixture would silently drop its leg, so each side of every
+      // pair is pinned to an existing file.
+      expect(existsSync(join(ROOT, 'scripts', script))).toBe(true);
+      expect(existsSync(join(ROOT, 'test', 'fixtures', fixture))).toBe(true);
+      // The script's own usage line must name the fixture the leg diffs.
+      expect(readFileSync(join(ROOT, 'scripts', script), 'utf8')).toContain(fixture);
+    }
+  });
+
+  it('byte-compares the fresh dumps against the committed fixtures, never overwrites them', () => {
+    const section = vecSection();
+    // Fresh output lands in RUNNER_TEMP and is cmp'd against test/fixtures/.
+    expect(section).toMatch(/out="\$RUNNER_TEMP\/\$fixture"/);
+    expect(section).toMatch(/cmp -s "\$out" "test\/fixtures\/\$fixture"/);
+    // Nothing in this job writes the fixture surface — the rotation is a
+    // human PR that moves fixture + AUTHORITY_SHA + SCHEMA_MD5 together.
+    expect(section).not.toMatch(/test\/fixtures\/\$fixture"\s*>/);
+    expect(section).toContain('this job never writes the fixture');
+  });
+
+  it('keeps the vector legs in the WARN ladder posture (report, never gate, never swallow silently)', () => {
+    const section = vecSection();
+    // Drift and refusal BOTH print a ::warning:: naming the rotation duty.
+    expect(section.match(/::warning::/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
+    expect(section).toContain('AUTHORITY_SHA');
+    expect(section).toContain('nothing was compared');
+    // The warn posture is explicit and terminal: the step ends 0 on drift.
+    expect(section).toMatch(/\n {10}exit 0\n/);
+    // …but a dead sibling clone is NOT a warning — it fails LOUD.
+    expect(section).toMatch(
+      /git clone --depth 1 https:\/\/github\.com\/detain\/phlix-server\.git \.\.\/phlix-server/,
+    );
+    expect(section).toMatch(/exit 1; \}/);
+  });
+
+  it('drives the three scratch-DB dumpers through a throwaway MySQL service', () => {
+    const section = vecSection();
+    expect(section).toMatch(/^ {4}services:$/m);
+    expect(section).toMatch(/image: mysql:8\.0/);
+    // Every env var the guarded scripts require (all four, or they refuse
+    // with "No partial fixtures") is supplied by the job.
+    for (const v of ['PHLIX_VEC_MYSQL_HOST', 'PHLIX_VEC_MYSQL_PORT', 'PHLIX_VEC_MYSQL_USER', 'PHLIX_VEC_MYSQL_PASSWORD']) {
+      expect(section).toContain(v);
+    }
+    // The scratch schemas are the dumpers' own fixed names — asserted here
+    // so a leg can never quietly point at estate data.
+    const scriptTexts = VECTOR_DUMPS.map(([s]) => readFileSync(join(ROOT, 'scripts', s), 'utf8'));
+    const scratchDbs = scriptTexts
+      .map((t) => t.match(/const SCRATCH_DB = '([^']+)'/)?.[1])
+      .filter((n): n is string => n !== undefined);
+    expect(scratchDbs.length).toBe(3);
+    expect(scratchDbs.every((n) => n.startsWith('phlix_'))).toBe(true);
+  });
+
+  it('gives the vendored webhook schema its missing upstream currency leg', () => {
+    const section = vecSection();
+    expect(section).toContain('Webhook-schema currency leg');
+    expect(section).toMatch(
+      /git clone --depth 1 https:\/\/github\.com\/detain\/phlix-shared\.git \.\.\/phlix-shared/,
+    );
+    expect(section).toContain('the webhook schema was unavailable');
+    expect(section).toMatch(
+      /cmp -s test\/fixtures\/webhook-events\.json \.\.\/phlix-shared\/schemas\/webhook-events\.json/,
+    );
+    // Warn posture, and it names the second member of the rotation pair.
+    expect(section).toContain('SCHEMA_MD5 in test/constants.test.ts');
+    // The fixture this leg guards is byte-identical to the SCHEMA_MD5 the
+    // push suite pins locally — the two halves of the same contract.
+    const schemaMd5 = readFileSync(join(ROOT, 'test', 'constants.test.ts'), 'utf8').match(
+      /SCHEMA_MD5 = '([0-9a-f]{32})'/,
+    )?.[1] ?? '';
+    expect(schemaMd5).toMatch(/^[0-9a-f]{32}$/);
+    expect(schemaMd5).toBe(createHash('md5').update(readFileSync(join(ROOT, 'test', 'fixtures', 'webhook-events.json'))).digest('hex'));
+  });
+
+  it('installs server deps and a PHP at the server floor for the dumpers', () => {
+    const section = vecSection();
+    expect(section).toContain('composer install');
+    expect(section).toMatch(/php-version: '8\.3'/);
+    // pdo_mysql is the extension the guarded dumpers' PDO bootstrap needs.
+    expect(section).toContain('pdo_mysql');
   });
 });
 
