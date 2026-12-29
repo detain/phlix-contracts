@@ -109,6 +109,15 @@ const errorCodes = require('@phlix/contracts/dist/error-codes.json');
   registry JSON into the repo's contract-test fixture path and keep that
   repo's `ErrorCodesContractTest` byte-pin green — the pin test is the
   rotation authority, never a silent overwrite of the vendored copy.
+- **Source maps ship in the published artifact, deliberately.** The build
+  emits `dist/phlix-contracts.js.map` and `dist/phlix-contracts.cjs.map`
+  (`vite.config.ts` `build.sourcemap: true`) and both ride in the tagged
+  tarball. This is a public-source project — the `src/` those maps point
+  into is already published on `github.com/detain` — so shipping them
+  discloses nothing new and makes consumer stack traces land on real source
+  lines. The owner ruling of 2026-12-29 (phlix-contracts::S-ctr-021,
+  finding contracts-024) keeps emission ungated; the disclosure is recorded
+  in the `[Unreleased]` section of `CHANGELOG.md`.
 
 ## Usage
 

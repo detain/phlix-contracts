@@ -18,6 +18,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Disclosed (shipped source maps, contracts-024 /
+  phlix-contracts::S-ctr-021)** — docs-only; no `dist/` byte moves, no trio
+  md5 change. `vite.config.ts` sets `build.sourcemap: true`, so
+  `dist/phlix-contracts.js.map` and `dist/phlix-contracts.cjs.map` ride in
+  every tagged tarball beside the bundles they map. Owner ruling 2026-12-29
+  (steer n31): the DISCLOSE route, not an env gate — this package's sources
+  are already public on the detain estate, so the maps disclose nothing
+  `src/` does not, while gating emission would move shipped payload, force
+  a release cut with build determinism re-proved, and collide with
+  S-ctr-013/-014 on `vite.config.ts`. The README artifact list now states
+  the maps ship and why.
+
 ## [0.5.10] - 2026-12-28
 
 Release cut (phlix-contracts::S-ctr-018) over the `v0.5.9` base: absorbs the
