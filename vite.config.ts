@@ -61,6 +61,23 @@ export default defineConfig({
       reporter: ['text-summary', 'text', 'html', 'lcov'],
       include: ['src/**/*.ts'],
       exclude: ['**/*.test.ts', 'src/index.ts'],
+      // Ratchet-only floor (phlix-contracts::S-ctr-014, finding contracts-027):
+      // perFile line/function thresholds pinned to the floor MEASURED at
+      // commit 5e49ee7 — lines 100, functions 100 (vitest 5 `text` table,
+      // `npm run test:run -- --coverage`; every src file with executable
+      // code is at 100/100). The five type-only files that the text report
+      // shows as 0% (AccessSchedule.ts, Music.ts, ProfileTag.ts,
+      // library.ts, internal/wireKeys.ts) contain zero executable
+      // statements, so their summary is percent(0,0) = 100 and they pass
+      // vacuously; a NEW src file with real code and no test drops below
+      // 100 and reddens the run. Raise-only: lower a number here only with
+      // a ruling. branches/statements are deliberately unchecked — the
+      // seat's floor is line+function.
+      thresholds: {
+        perFile: true,
+        lines: 100,
+        functions: 100,
+      },
     },
   },
 });
